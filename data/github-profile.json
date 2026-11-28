@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-11-28",
+  "snapshotDate": "2026-11-29",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -34,6 +34,18 @@
       "isFork": false,
       "isArchived": false,
       "pushedAt": "2026-11-13T02:41:38Z",
+      "isProfile": false
+    },
+    {
+      "name": "Bifrost",
+      "description": "Native Windows collaboration between Codex and Antigravity over MCP and A2A.",
+      "url": "https://github.com/nisconder/Bifrost",
+      "stars": 1,
+      "forks": 0,
+      "language": "C#",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-11-28T09:02:31Z",
       "isProfile": false
     },
     {
@@ -117,7 +129,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-23T12:19:15Z",
+      "pushedAt": "2026-11-28T10:36:30Z",
       "isProfile": false
     },
     {
@@ -316,10 +328,10 @@
     "truncated": false
   },
   "stats": {
-    "publicRepositories": 17,
-    "originalRepositories": 13,
-    "totalStars": 47,
-    "originalStars": 43,
+    "publicRepositories": 18,
+    "originalRepositories": 14,
+    "totalStars": 48,
+    "originalStars": 44,
     "totalForks": 1,
     "originalForks": 1
   },
