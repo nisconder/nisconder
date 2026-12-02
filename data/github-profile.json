@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-12-01",
+  "snapshotDate": "2026-12-02",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -45,7 +45,19 @@
       "language": "C#",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-28T09:02:31Z",
+      "pushedAt": "2026-12-02T02:02:59Z",
+      "isProfile": false
+    },
+    {
+      "name": "ccwhy",
+      "description": "Explain recorded C and C++ compile flags and compare candidate build contexts for a header.",
+      "url": "https://github.com/nisconder/ccwhy",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-02T02:04:39Z",
       "isProfile": false
     },
     {
@@ -141,7 +153,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-19T07:55:23Z",
+      "pushedAt": "2026-12-01T08:14:44Z",
       "isProfile": false
     },
     {
@@ -157,6 +169,18 @@
       "isProfile": false
     },
     {
+      "name": "open-math-agents",
+      "description": "Collaborative registry of open mathematical problems and AI-solved problems for multi-agent research (shipfastwith.me)",
+      "url": "https://github.com/nisconder/open-math-agents",
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "isFork": true,
+      "isArchived": false,
+      "pushedAt": "2026-12-02T02:13:39Z",
+      "isProfile": false
+    },
+    {
       "name": "pack-receipt",
       "description": "Inspect and compare npm tarballs locally. A browser-only release receipt with file diffs and a thermal-printer UI.",
       "url": "https://github.com/nisconder/pack-receipt",
@@ -165,7 +189,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-10T13:45:16Z",
+      "pushedAt": "2026-12-01T15:59:51Z",
       "isProfile": false
     },
     {
@@ -177,7 +201,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-13T02:42:48Z",
+      "pushedAt": "2026-12-01T15:59:36Z",
       "isProfile": false
     },
     {
@@ -189,7 +213,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-13T12:50:59Z",
+      "pushedAt": "2026-12-01T15:59:42Z",
       "isProfile": false
     },
     {
@@ -231,7 +255,8 @@
   ],
   "pinnedRepositories": [
     "npm-safe",
-    "portdoc"
+    "portdoc",
+    "Bifrost"
   ],
   "contributedRepositories": [
     {
@@ -328,8 +353,8 @@
     "truncated": false
   },
   "stats": {
-    "publicRepositories": 18,
-    "originalRepositories": 14,
+    "publicRepositories": 20,
+    "originalRepositories": 15,
     "totalStars": 50,
     "originalStars": 46,
     "totalForks": 1,
@@ -384,7 +409,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-19T07:55:23Z",
+      "pushedAt": "2026-12-01T08:14:44Z",
       "isProfile": false,
       "fullName": "nisconder/npm-safe",
       "owner": "nisconder",
@@ -444,7 +469,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-13T12:50:59Z",
+      "pushedAt": "2026-12-01T15:59:42Z",
       "isProfile": false,
       "fullName": "nisconder/portdoc",
       "owner": "nisconder",
@@ -459,7 +484,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-10T13:45:16Z",
+      "pushedAt": "2026-12-01T15:59:51Z",
       "isProfile": false,
       "fullName": "nisconder/pack-receipt",
       "owner": "nisconder",
@@ -474,7 +499,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-13T02:42:48Z",
+      "pushedAt": "2026-12-01T15:59:36Z",
       "isProfile": false,
       "fullName": "nisconder/paste-xray",
       "owner": "nisconder",

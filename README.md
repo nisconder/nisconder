@@ -24,20 +24,20 @@
 
 <!-- BEGIN:stats -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=321f587560">
-  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=e6b030ca70">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=1019675631">
-  <img src="assets/stats-dark.svg?v=adb82cde76" width="100%" alt="GitHub 公开数据：18 个公开仓库；自有非 Fork 仓库共 46 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-01。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=78351bb7c8">
+  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=90029652f2">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=5d2166845c">
+  <img src="assets/stats-dark.svg?v=4f931a2b1e" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 46 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-02。">
 </picture>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=221144b643">
-  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=13093859c1">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=675cbe1a85">
-  <img src="assets/activity-dark.svg?v=8cc6f01c88" width="100%" alt="GitHub 贡献日历：近一年 778 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-01。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=e1a0f4a5c3">
+  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=9445fca06c">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=197e77e580">
+  <img src="assets/activity-dark.svg?v=272b37de86" width="100%" alt="GitHub 贡献日历：近一年 795 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-02。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -63,10 +63,10 @@
 
 <a href="https://github.com/nisconder/npm-safe">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/npm-safe-mobile-light.svg?v=2a52b708c1">
-  <source media="(max-width: 640px)" srcset="assets/cards/npm-safe-mobile-dark.svg?v=808a45dc3c">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/npm-safe-light.svg?v=ae40bf2fa6">
-  <img src="assets/cards/npm-safe-dark.svg?v=7dd9c8aa5c" width="100%" alt="npm-safe（nisconder/npm-safe）：npm 供应链风险检查与证据追踪。 · 自有项目 · 10 Stars · 1 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/npm-safe-mobile-light.svg?v=d83bb5ba8a">
+  <source media="(max-width: 640px)" srcset="assets/cards/npm-safe-mobile-dark.svg?v=0e18190dd0">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/npm-safe-light.svg?v=4eac4a4383">
+  <img src="assets/cards/npm-safe-dark.svg?v=548ba0ea12" width="100%" alt="npm-safe（nisconder/npm-safe）：npm 供应链风险检查与证据追踪。 · 自有项目 · 10 Stars · 1 Forks">
 </picture>
 </a>
 
@@ -83,28 +83,28 @@
 
 <a href="https://github.com/nisconder/portdoc">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/portdoc-mobile-light.svg?v=7789eea19e">
-  <source media="(max-width: 640px)" srcset="assets/cards/portdoc-mobile-dark.svg?v=808e3c5325">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/portdoc-light.svg?v=4b1fbfa4f7">
-  <img src="assets/cards/portdoc-dark.svg?v=f7ac3c7153" width="100%" alt="portdoc（nisconder/portdoc）：对比 IPv4 / IPv6，定位本机监听项目。 · 自有项目 · 4 Stars · 0 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/portdoc-mobile-light.svg?v=b55b44b3aa">
+  <source media="(max-width: 640px)" srcset="assets/cards/portdoc-mobile-dark.svg?v=46e82ce11d">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/portdoc-light.svg?v=c8d0485e13">
+  <img src="assets/cards/portdoc-dark.svg?v=83e0d98c85" width="100%" alt="portdoc（nisconder/portdoc）：对比 IPv4 / IPv6，定位本机监听项目。 · 自有项目 · 4 Stars · 0 Forks">
 </picture>
 </a>
 
 <a href="https://github.com/nisconder/pack-receipt">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/pack-receipt-mobile-light.svg?v=35d309fd71">
-  <source media="(max-width: 640px)" srcset="assets/cards/pack-receipt-mobile-dark.svg?v=a0c9e18b93">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/pack-receipt-light.svg?v=2362234966">
-  <img src="assets/cards/pack-receipt-dark.svg?v=84170184f2" width="100%" alt="Pack Receipt（nisconder/pack-receipt）：在本地比较 npm 归档与版本文件差异。 · 自有项目 · 3 Stars · 0 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/pack-receipt-mobile-light.svg?v=86e2f459da">
+  <source media="(max-width: 640px)" srcset="assets/cards/pack-receipt-mobile-dark.svg?v=29b4ea30ed">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/pack-receipt-light.svg?v=3776611de3">
+  <img src="assets/cards/pack-receipt-dark.svg?v=823b1c640b" width="100%" alt="Pack Receipt（nisconder/pack-receipt）：在本地比较 npm 归档与版本文件差异。 · 自有项目 · 3 Stars · 0 Forks">
 </picture>
 </a>
 
 <a href="https://github.com/nisconder/paste-xray">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/paste-xray-mobile-light.svg?v=184745605c">
-  <source media="(max-width: 640px)" srcset="assets/cards/paste-xray-mobile-dark.svg?v=052f302050">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/paste-xray-light.svg?v=4e510b3471">
-  <img src="assets/cards/paste-xray-dark.svg?v=909ebc40c3" width="100%" alt="Paste X-Ray（nisconder/paste-xray）：显影粘贴文本中的隐形字符与隐藏 HTML。 · 自有项目 · 4 Stars · 0 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/paste-xray-mobile-light.svg?v=7cf28f4458">
+  <source media="(max-width: 640px)" srcset="assets/cards/paste-xray-mobile-dark.svg?v=11871dfe54">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/paste-xray-light.svg?v=dee605d721">
+  <img src="assets/cards/paste-xray-dark.svg?v=371d673d8a" width="100%" alt="Paste X-Ray（nisconder/paste-xray）：显影粘贴文本中的隐形字符与隐藏 HTML。 · 自有项目 · 4 Stars · 0 Forks">
 </picture>
 </a>
 <!-- END:projects -->
