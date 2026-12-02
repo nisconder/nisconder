@@ -26,6 +26,7 @@ PROJECT_ART = {
     "pack-receipt": "diff", "8086-step-lab": "bits",
     "npm-safe-forDSH": "harness", "nisconder.github.io": "notes",
     "ai-draw-guess": "guess",
+    "Bifrost": "handoff", "ccwhy": "compile",
     "Escap1ng/VisualLaTeX": "latex",
     "InfiniteScope/Keep-Vibe-Brot-Away": "cognition",
 }

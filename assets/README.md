@@ -37,10 +37,10 @@ The custom artwork shares graphite / silver, ice blue and pale gold palettes.
 - Each known project has its own functional diagram: package evidence, Harness
   installation hook, archive diff, IPv4/IPv6 probes, article outline, 8086
   instruction example, AI word clues, TeX-to-PDF editing and evidence-backed work
-  units. `scripts/project_art.py` supplies a shared coordinate
-  system and one primary motion per diagram. The effect illustrates a feature,
-  not a live result, security verdict or connection status. Reduced motion keeps
-  every essential label visible.
+  units. Bifrost shows the task and result paths between its two desktop hosts.
+  The ccwhy diagram follows the C17 and C++20 candidates in its public example.
+  `scripts/project_art.py` draws the examples in a shared coordinate system.
+  Every essential label stays visible with reduced motion.
 - Contribution values are derived from fetched GitHub data, with a visible
   update date. Desktop shows the full saved year; mobile shows the last 26
   calendar weeks and calculates its own total. The effect never changes values.

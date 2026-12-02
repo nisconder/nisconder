@@ -219,6 +219,36 @@ def _cognition(p):
     return content
 
 
+def _handoff(p):
+    content = f'''<g fill="{p['canvas']}" stroke="{p['line']}" stroke-width="1.5">
+      <rect x="4" y="37" width="89" height="58" rx="7"/>
+      <rect x="160" y="37" width="136" height="58" rx="7"/>
+    </g>
+    <g fill="none" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M98 54h56m-7-6 7 6-7 6" stroke="{p['ice']}"/>
+      <path d="M155 79H99m7-6-7 6 7 6" stroke="{p['copper']}"/>
+    </g>'''
+    content += _text(48, 73, "Codex", p['ink'], anchor="middle")
+    content += _text(228, 73, "Antigravity", p['ink'], anchor="middle")
+    content += _text(126, 35, "任务", p['ice'], anchor="middle")
+    content += _text(126, 113, "结果", p['copper'], anchor="middle")
+    return content
+
+
+def _compile(p):
+    content = f'''<path d="M7 39h78l22 22v40H7Zm78 0v22h22" fill="{p['canvas']}" stroke="{p['line']}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M107 74h23V52h29m-29 22v26h29" fill="none" stroke="{p['muted']}" stroke-width="1.5"/>
+    <g fill="{p['canvas']}" stroke="{p['line']}" stroke-width="1.5">
+      <rect x="160" y="35" width="134" height="34" rx="5"/>
+      <rect x="160" y="83" width="134" height="34" rx="5"/>
+    </g>'''
+    content += _text(57, 84, "widget.h", p['ink'], mono=True, anchor="middle")
+    content += _text(227, 24, "候选记录", p['muted'], anchor="middle")
+    content += _text(227, 58, "C17", p['ice'], mono=True, anchor="middle")
+    content += _text(227, 106, "C++20", p['copper'], mono=True, anchor="middle")
+    return content
+
+
 def _repo(p):
     content = f'''<path d="M10 17h35l10 10h56v39H10Z" fill="{p['canvas']}" stroke="{p['line']}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M56 66v49m0-28h34m-34 28h34" fill="none" stroke="{p['line']}" stroke-width="1.5"/>
@@ -235,7 +265,7 @@ def _repo(p):
 _RENDERERS = {
     "package": _package, "harness": _harness, "diff": _diff, "port": _port,
     "notes": _notes, "bits": _bits, "unicode": _unicode, "guess": _guess, "repo": _repo,
-    "latex": _latex, "cognition": _cognition,
+    "latex": _latex, "cognition": _cognition, "handoff": _handoff, "compile": _compile,
 }
 _LABELS = {
     "package": "npm 包静态扫描与脚本、文件、证据条目",
@@ -249,6 +279,8 @@ _LABELS = {
     "latex": "VisualLaTeX：TeX 代码页与 PDF 排版页示意，不表示实际编译结果",
     "cognition": "Coding Agent 事件归并为工作单元，再连接带证据条目的洞察示意；不表示告警级别或测试通过",
     "repo": "仓库文件目录",
+    "handoff": "Codex 向 Antigravity 派发任务，结果回到发起对话",
+    "compile": "示例头文件 widget.h 对应 C17 和 C++20 两条候选编译记录",
 }
 
 

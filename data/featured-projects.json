@@ -1,10 +1,10 @@
 {
   "projects": [
-    "Escap1ng/VisualLaTeX",
     "nisconder/npm-safe",
-    "InfiniteScope/Keep-Vibe-Brot-Away",
+    "nisconder/Bifrost",
     "nisconder/portdoc",
-    "nisconder/pack-receipt",
-    "nisconder/paste-xray"
+    "nisconder/ccwhy",
+    "Escap1ng/VisualLaTeX",
+    "InfiniteScope/Keep-Vibe-Brot-Away"
   ]
 }

@@ -6,7 +6,7 @@
   "user": {
     "login": "nisconder",
     "name": "Nisconder",
-    "bio": "构建本地优先的开发者工具，关注 npm 供应链安全、开发环境诊断与浏览器工具。",
+    "bio": "我写本地开发工具。npm-safe 在安装前检查 npm 包，portdoc 排查 Windows 和 WSL 的端口问题，Bifrost 让 Codex 和 Antigravity 交接任务。",
     "url": "https://github.com/nisconder",
     "followers": 5,
     "following": 5
@@ -362,6 +362,66 @@
   },
   "projects": [
     {
+      "name": "npm-safe",
+      "description": "Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills.",
+      "url": "https://github.com/nisconder/npm-safe",
+      "stars": 10,
+      "forks": 1,
+      "language": "TypeScript",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-01T08:14:44Z",
+      "isProfile": false,
+      "fullName": "nisconder/npm-safe",
+      "owner": "nisconder",
+      "relationship": "owner"
+    },
+    {
+      "name": "Bifrost",
+      "description": "Native Windows collaboration between Codex and Antigravity over MCP and A2A.",
+      "url": "https://github.com/nisconder/Bifrost",
+      "stars": 3,
+      "forks": 0,
+      "language": "C#",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-02T02:02:59Z",
+      "isProfile": false,
+      "fullName": "nisconder/Bifrost",
+      "owner": "nisconder",
+      "relationship": "owner"
+    },
+    {
+      "name": "portdoc",
+      "description": "Compare localhost, IPv4 and IPv6 across Windows and WSL. Identify listening projects and Docker Compose services.",
+      "url": "https://github.com/nisconder/portdoc",
+      "stars": 4,
+      "forks": 0,
+      "language": "JavaScript",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-01T15:59:42Z",
+      "isProfile": false,
+      "fullName": "nisconder/portdoc",
+      "owner": "nisconder",
+      "relationship": "owner"
+    },
+    {
+      "name": "ccwhy",
+      "description": "Explain recorded C and C++ compile flags and compare candidate build contexts for a header.",
+      "url": "https://github.com/nisconder/ccwhy",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-02T02:04:39Z",
+      "isProfile": false,
+      "fullName": "nisconder/ccwhy",
+      "owner": "nisconder",
+      "relationship": "owner"
+    },
+    {
       "name": "VisualLaTeX",
       "description": "Visual LaTeX editor with multi-file projects and click-to-edit formulas and references. Editing is fully offline; PDF preview and export use a loopback-only local service with Tectonic/XeLaTeX and Ghostscript.",
       "url": "https://github.com/Escap1ng/VisualLaTeX",
@@ -399,21 +459,6 @@
           }
         ]
       }
-    },
-    {
-      "name": "npm-safe",
-      "description": "Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills.",
-      "url": "https://github.com/nisconder/npm-safe",
-      "stars": 10,
-      "forks": 1,
-      "language": "TypeScript",
-      "isFork": false,
-      "isArchived": false,
-      "pushedAt": "2026-12-01T08:14:44Z",
-      "isProfile": false,
-      "fullName": "nisconder/npm-safe",
-      "owner": "nisconder",
-      "relationship": "owner"
     },
     {
       "name": "Keep-Vibe-Brot-Away",
@@ -459,51 +504,6 @@
           }
         ]
       }
-    },
-    {
-      "name": "portdoc",
-      "description": "Compare localhost, IPv4 and IPv6 across Windows and WSL. Identify listening projects and Docker Compose services.",
-      "url": "https://github.com/nisconder/portdoc",
-      "stars": 4,
-      "forks": 0,
-      "language": "JavaScript",
-      "isFork": false,
-      "isArchived": false,
-      "pushedAt": "2026-12-01T15:59:42Z",
-      "isProfile": false,
-      "fullName": "nisconder/portdoc",
-      "owner": "nisconder",
-      "relationship": "owner"
-    },
-    {
-      "name": "pack-receipt",
-      "description": "Inspect and compare npm tarballs locally. A browser-only release receipt with file diffs and a thermal-printer UI.",
-      "url": "https://github.com/nisconder/pack-receipt",
-      "stars": 3,
-      "forks": 0,
-      "language": "JavaScript",
-      "isFork": false,
-      "isArchived": false,
-      "pushedAt": "2026-12-01T15:59:51Z",
-      "isProfile": false,
-      "fullName": "nisconder/pack-receipt",
-      "owner": "nisconder",
-      "relationship": "owner"
-    },
-    {
-      "name": "paste-xray",
-      "description": "Inspect pasted text for invisible Unicode, zero-width characters, bidi controls, unusual whitespace, hidden HTML, and line-ending differences—entirely in your browser.",
-      "url": "https://github.com/nisconder/paste-xray",
-      "stars": 4,
-      "forks": 0,
-      "language": "JavaScript",
-      "isFork": false,
-      "isArchived": false,
-      "pushedAt": "2026-12-01T15:59:36Z",
-      "isProfile": false,
-      "fullName": "nisconder/paste-xray",
-      "owner": "nisconder",
-      "relationship": "owner"
     }
   ]
 }

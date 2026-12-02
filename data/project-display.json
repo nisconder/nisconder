@@ -9,6 +9,16 @@
     "summary": "AI 文字线索猜词，含生命值与连击机制。",
     "descriptionSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
+  "Bifrost": {
+    "title": "Bifrost",
+    "summary": "让 Codex 与 Antigravity 互派任务，回传结果。",
+    "descriptionSha256": "10111b70f0728c1adea8d94c6eca04066d61bab36eedc41a01b396ef66541721"
+  },
+  "ccwhy": {
+    "title": "ccwhy",
+    "summary": "列出头文件的候选编译记录，对照语言标准和宏。",
+    "descriptionSha256": "109cfb3b4b5a6c41cfa73ac4f2c358842073dc66571395c7959e8ce35aef9a4e"
+  },
   "nisconder.github.io": {
     "title": "技术笔记",
     "summary": "计算机系统与 8086 章节笔记和配套实验。",
@@ -16,7 +26,7 @@
   },
   "npm-safe": {
     "title": "npm-safe",
-    "summary": "npm 供应链风险检查与证据追踪。",
+    "summary": "在安装前检查 npm 包的脚本和文件，标出可疑之处。",
     "descriptionSha256": "3c35ab9581b86c68b5edf2d2d4f6febbeed841e564e3b75e11d9ceb887d53325"
   },
   "npm-safe-forDSH": {
@@ -36,7 +46,7 @@
   },
   "portdoc": {
     "title": "portdoc",
-    "summary": "对比 IPv4 / IPv6，定位本机监听项目。",
+    "summary": "对照 IPv4 和 IPv6，查出本机端口由谁监听。",
     "descriptionSha256": "f6f3339fb11d59c6ca9c8c3df1429d320cdff736d62865d4939ae9ab87a75931"
   },
   "Escap1ng/VisualLaTeX": {
