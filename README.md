@@ -50,10 +50,10 @@
 
 <a href="https://github.com/nisconder/ccwhy">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/ccwhy-mobile-light.svg?v=2f717bbfc6">
-  <source media="(max-width: 640px)" srcset="assets/cards/ccwhy-mobile-dark.svg?v=0c57274fa0">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/ccwhy-light.svg?v=6bc35be11c">
-  <img src="assets/cards/ccwhy-dark.svg?v=371f859171" width="100%" alt="ccwhy（nisconder/ccwhy）：列出头文件的候选编译记录，对照语言标准和宏。 · 自有项目 · 0 Stars · 0 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/ccwhy-mobile-light.svg?v=3925c3eb98">
+  <source media="(max-width: 640px)" srcset="assets/cards/ccwhy-mobile-dark.svg?v=d2df1890b4">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/ccwhy-light.svg?v=36f4c213eb">
+  <img src="assets/cards/ccwhy-dark.svg?v=2a401d59d3" width="100%" alt="ccwhy（nisconder/ccwhy）：列出头文件的候选编译记录，对照语言标准和宏。 · 自有项目 · 1 Stars · 0 Forks">
 </picture>
 </a>
 
@@ -100,20 +100,20 @@
 
 <!-- BEGIN:stats -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=78351bb7c8">
-  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=90029652f2">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=5d2166845c">
-  <img src="assets/stats-dark.svg?v=4f931a2b1e" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 46 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-02。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=cfbed1dfa0">
+  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=1873c39ac5">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=e86c28661f">
+  <img src="assets/stats-dark.svg?v=3688dbdf43" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 47 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-02。">
 </picture>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=e1a0f4a5c3">
-  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=9445fca06c">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=197e77e580">
-  <img src="assets/activity-dark.svg?v=272b37de86" width="100%" alt="GitHub 贡献日历：近一年 795 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-02。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=be943b8dd4">
+  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=7e8be5adc8">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=22d5f0a6c7">
+  <img src="assets/activity-dark.svg?v=3531df57cc" width="100%" alt="GitHub 贡献日历：近一年 796 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-02。">
 </picture>
 </a>
 <!-- END:activity -->
