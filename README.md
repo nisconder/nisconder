@@ -23,10 +23,10 @@
 
 <a href="https://github.com/nisconder/npm-safe">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/npm-safe-mobile-light.svg?v=d1b9861da2">
-  <source media="(max-width: 640px)" srcset="assets/cards/npm-safe-mobile-dark.svg?v=1223e1ade5">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/npm-safe-light.svg?v=fd16089885">
-  <img src="assets/cards/npm-safe-dark.svg?v=138a94d639" width="100%" alt="npm-safe（nisconder/npm-safe）：在安装前检查 npm 包的脚本和文件，标出可疑之处。 · 自有项目 · 10 Stars · 1 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/npm-safe-mobile-light.svg?v=ceaf06491c">
+  <source media="(max-width: 640px)" srcset="assets/cards/npm-safe-mobile-dark.svg?v=80cae752fb">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/npm-safe-light.svg?v=2d1cf4bd15">
+  <img src="assets/cards/npm-safe-dark.svg?v=247cc0e374" width="100%" alt="npm-safe（nisconder/npm-safe）：在安装前检查 npm 包的脚本和文件，标出可疑之处。 · 自有项目 · 10 Stars · 1 Forks">
 </picture>
 </a>
 
@@ -59,14 +59,14 @@
 
 <a href="https://github.com/Escap1ng/VisualLaTeX">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/upstream/Escap1ng/VisualLaTeX-mobile-light.svg?v=fb10093dc8">
-  <source media="(max-width: 640px)" srcset="assets/cards/upstream/Escap1ng/VisualLaTeX-mobile-dark.svg?v=f16c9cf62d">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/upstream/Escap1ng/VisualLaTeX-light.svg?v=5c95ee47fb">
-  <img src="assets/cards/upstream/Escap1ng/VisualLaTeX-dark.svg?v=efb1d85c6d" width="100%" alt="VisualLaTeX（Escap1ng/VisualLaTeX）：多文件 LaTeX 可视化编辑与本机 PDF 编译。 · 贡献者 · 已核验 3 个合并 PR · 5 Stars · 2 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/upstream/Escap1ng/VisualLaTeX-mobile-light.svg?v=31ad325d49">
+  <source media="(max-width: 640px)" srcset="assets/cards/upstream/Escap1ng/VisualLaTeX-mobile-dark.svg?v=f2d2410149">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/upstream/Escap1ng/VisualLaTeX-light.svg?v=bca317defd">
+  <img src="assets/cards/upstream/Escap1ng/VisualLaTeX-dark.svg?v=5a7859025c" width="100%" alt="VisualLaTeX（Escap1ng/VisualLaTeX）：多文件 LaTeX 可视化编辑与本机 PDF 编译。 · 贡献者 · 已核验 4 个合并 PR · 5 Stars · 2 Forks">
 </picture>
 </a>
 
-<p align="right">已核验的合并贡献：<a href="https://github.com/Escap1ng/VisualLaTeX/pull/1" title="修复 LaTeX 导入数据丢失与 HTML 注入，补充回归测试">#1</a> · <a href="https://github.com/Escap1ng/VisualLaTeX/pull/2" title="扩展可视化编辑、多文件工作区及 LaTeX / PostScript PDF 编译">#2</a> · <a href="https://github.com/Escap1ng/VisualLaTeX/pull/3" title="Fix Studio editing, project import, and compilation regressions">#3</a></p>
+<p align="right">已核验的合并贡献：<a href="https://github.com/Escap1ng/VisualLaTeX/pull/1" title="修复 LaTeX 导入数据丢失与 HTML 注入，补充回归测试">#1</a> · <a href="https://github.com/Escap1ng/VisualLaTeX/pull/2" title="扩展可视化编辑、多文件工作区及 LaTeX / PostScript PDF 编译">#2</a> · <a href="https://github.com/Escap1ng/VisualLaTeX/pull/3" title="Fix Studio editing, project import, and compilation regressions">#3</a> · <a href="https://github.com/Escap1ng/VisualLaTeX/pull/4" title="修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题">#4</a></p>
 
 <a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away">
 <picture>
@@ -100,20 +100,20 @@
 
 <!-- BEGIN:stats -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=f56eebe649">
-  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=f7d07e0aa2">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=ea78b78ef8">
-  <img src="assets/stats-dark.svg?v=6b6bfc21be" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 47 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-03。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=58cdea4b49">
+  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=01800f73be">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=10ba573b1d">
+  <img src="assets/stats-dark.svg?v=dbfe29f222" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 47 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-04。">
 </picture>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=37ce8e2e8a">
-  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=068c87b333">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=56dc2fe1e8">
-  <img src="assets/activity-dark.svg?v=71a40226ec" width="100%" alt="GitHub 贡献日历：近一年 798 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-03。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=e6f3bca507">
+  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=d23c547308">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=6e354900b8">
+  <img src="assets/activity-dark.svg?v=4f9f32fb09" width="100%" alt="GitHub 贡献日历：近一年 807 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-04。">
 </picture>
 </a>
 <!-- END:activity -->

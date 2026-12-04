@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-12-03",
+  "snapshotDate": "2026-12-04",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -33,7 +33,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-13T02:41:38Z",
+      "pushedAt": "2026-12-03T14:49:00Z",
       "isProfile": false
     },
     {
@@ -69,7 +69,7 @@
       "language": "Python",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-10-23T13:48:03Z",
+      "pushedAt": "2026-12-03T14:49:06Z",
       "isProfile": false
     },
     {
@@ -93,7 +93,7 @@
       "language": "Java",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-08-01T14:09:43Z",
+      "pushedAt": "2026-12-03T14:48:51Z",
       "isProfile": false
     },
     {
@@ -141,7 +141,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-03T04:23:22Z",
+      "pushedAt": "2026-12-04T05:37:10Z",
       "isProfile": false
     },
     {
@@ -153,7 +153,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-02T13:25:25Z",
+      "pushedAt": "2026-12-03T16:16:40Z",
       "isProfile": false
     },
     {
@@ -165,7 +165,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-14T11:48:25Z",
+      "pushedAt": "2026-12-03T16:24:23Z",
       "isProfile": false
     },
     {
@@ -249,7 +249,7 @@
       "language": null,
       "isFork": true,
       "isArchived": false,
-      "pushedAt": "2026-11-13T06:23:02Z",
+      "pushedAt": "2026-12-03T13:25:40Z",
       "isProfile": false
     }
   ],
@@ -268,13 +268,13 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-23T08:38:49Z",
+      "pushedAt": "2026-12-03T14:39:53Z",
       "isProfile": false,
       "fullName": "Escap1ng/VisualLaTeX",
       "owner": "Escap1ng",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 3,
+        "mergedPullRequests": 4,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -294,6 +294,12 @@
             "title": "Fix Studio editing, project import, and compilation regressions",
             "url": "https://github.com/Escap1ng/VisualLaTeX/pull/3",
             "mergedAt": "2026-11-13T12:38:24Z"
+          },
+          {
+            "number": 4,
+            "title": "修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题",
+            "url": "https://github.com/Escap1ng/VisualLaTeX/pull/4",
+            "mergedAt": "2026-12-03T14:39:53Z"
           }
         ]
       }
@@ -346,10 +352,10 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 8,
+    "totalMatches": 9,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 8,
+    "checkedPullRequests": 9,
     "truncated": false
   },
   "stats": {
@@ -370,7 +376,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-02T13:25:25Z",
+      "pushedAt": "2026-12-03T16:16:40Z",
       "isProfile": false,
       "fullName": "nisconder/npm-safe",
       "owner": "nisconder",
@@ -430,13 +436,13 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-23T08:38:49Z",
+      "pushedAt": "2026-12-03T14:39:53Z",
       "isProfile": false,
       "fullName": "Escap1ng/VisualLaTeX",
       "owner": "Escap1ng",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 3,
+        "mergedPullRequests": 4,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -456,6 +462,12 @@
             "title": "Fix Studio editing, project import, and compilation regressions",
             "url": "https://github.com/Escap1ng/VisualLaTeX/pull/3",
             "mergedAt": "2026-11-13T12:38:24Z"
+          },
+          {
+            "number": 4,
+            "title": "修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题",
+            "url": "https://github.com/Escap1ng/VisualLaTeX/pull/4",
+            "mergedAt": "2026-12-03T14:39:53Z"
           }
         ]
       }
