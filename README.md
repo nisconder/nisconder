@@ -100,20 +100,20 @@
 
 <!-- BEGIN:stats -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=1a20f71d68">
-  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=ea37e0811d">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=109de77344">
-  <img src="assets/stats-dark.svg?v=f940c8922d" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 47 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-06。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=9b3e1f772d">
+  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=298210059b">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=14fbe77664">
+  <img src="assets/stats-dark.svg?v=ce1575d9fc" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 47 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-07。">
 </picture>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=17ca3422c9">
-  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=94a1169fbf">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=2965a543ad">
-  <img src="assets/activity-dark.svg?v=5555f09b1d" width="100%" alt="GitHub 贡献日历：近一年 808 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-06。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=a6656a6fb2">
+  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=576cd524d4">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=9406b6ee94">
+  <img src="assets/activity-dark.svg?v=8a7c73a205" width="100%" alt="GitHub 贡献日历：近一年 808 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-07。">
 </picture>
 </a>
 <!-- END:activity -->
