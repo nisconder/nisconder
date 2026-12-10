@@ -23,10 +23,10 @@
 
 <a href="https://github.com/nisconder/npm-safe">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/npm-safe-mobile-light.svg?v=ceaf06491c">
-  <source media="(max-width: 640px)" srcset="assets/cards/npm-safe-mobile-dark.svg?v=80cae752fb">
-  <source media="(prefers-color-scheme: light)" srcset="assets/cards/npm-safe-light.svg?v=2d1cf4bd15">
-  <img src="assets/cards/npm-safe-dark.svg?v=247cc0e374" width="100%" alt="npm-safe（nisconder/npm-safe）：在安装前检查 npm 包的脚本和文件，标出可疑之处。 · 自有项目 · 10 Stars · 1 Forks">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/cards/npm-safe-mobile-light.svg?v=577cb0f9cf">
+  <source media="(max-width: 640px)" srcset="assets/cards/npm-safe-mobile-dark.svg?v=6fdc8d1329">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/npm-safe-light.svg?v=320acfdb75">
+  <img src="assets/cards/npm-safe-dark.svg?v=e408d2dd9c" width="100%" alt="npm-safe（nisconder/npm-safe）：在安装前检查 npm 包的脚本和文件，标出可疑之处。 · 自有项目 · 10 Stars · 1 Forks">
 </picture>
 </a>
 
@@ -100,20 +100,20 @@
 
 <!-- BEGIN:stats -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=a41dceaee4">
-  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=eadaf6d0f0">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=96aa185cfe">
-  <img src="assets/stats-dark.svg?v=406bee50a4" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 47 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-10。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/stats-mobile-light.svg?v=6fa7e54142">
+  <source media="(max-width: 640px)" srcset="assets/stats-mobile-dark.svg?v=f5b0d9ddb5">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg?v=1e4102ef35">
+  <img src="assets/stats-dark.svg?v=fc364f57d4" width="100%" alt="GitHub 公开数据：20 个公开仓库；自有非 Fork 仓库共 47 Stars、1 Forks；5 位关注者。每六小时自动更新，数据日期 2026-12-11。">
 </picture>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=74fca34d7f">
-  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=75cba3319b">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=3b8650a3d3">
-  <img src="assets/activity-dark.svg?v=4366aafa36" width="100%" alt="GitHub 贡献日历：近一年 808 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-10。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=f043ec2c1b">
+  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=950fca3bd5">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=46d2bc790e">
+  <img src="assets/activity-dark.svg?v=64a2146344" width="100%" alt="GitHub 贡献日历：近一年 808 次贡献；手机显示近半年。每六小时自动更新，数据日期 2026-12-11。">
 </picture>
 </a>
 <!-- END:activity -->
