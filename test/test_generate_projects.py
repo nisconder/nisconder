@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -112,6 +113,26 @@ class ProjectStripTests(unittest.TestCase):
                     self.assertIn("Escap1ng /", words)
                 self.assertIn("贡献者 · 已核验 4 个合并 PR", words)
         self.assertEqual(proj.asset_key(value), "upstream/Escap1ng/VisualLaTeX")
+
+    def test_main_prunes_stale_strips_when_projects_change_or_are_removed(self):
+        first = project(
+            name="AddedUpstream",
+            fullName="Someone/AddedUpstream",
+            owner="Someone",
+            relationship="contributor",
+            contribution=dict(mergedPullRequests=2),
+        )
+        second = project(name="fresh-owned", stars=99, forks=1)
+        with tempfile.TemporaryDirectory() as directory:
+            out_dir = Path(directory)
+            proj.main({"projects": [first, second]}, out_dir=out_dir)
+            self.assertTrue((out_dir / "upstream/Someone/AddedUpstream-dark.svg").exists())
+            self.assertTrue((out_dir / "fresh-owned-dark.svg").exists())
+
+            proj.main({"projects": [second]}, out_dir=out_dir)
+            self.assertFalse((out_dir / "upstream/Someone/AddedUpstream-dark.svg").exists())
+            self.assertFalse((out_dir / "upstream/Someone").exists())
+            self.assertTrue((out_dir / "fresh-owned-dark.svg").exists())
 
 
 if __name__ == "__main__":

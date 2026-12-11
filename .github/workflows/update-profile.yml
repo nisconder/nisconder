@@ -12,6 +12,7 @@ on:
       - 'test/**'
       - 'data/project-display.json'
       - 'data/featured-projects.json'
+      - 'data/profile-config.json'
       - '.github/workflows/update-profile.yml'
 
 permissions:
@@ -49,7 +50,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- README.md assets data/contributions.json data/github-profile.json
+          git add -A -- README.md assets data/contributions.json data/github-profile.json
           if git diff --cached --quiet; then
             echo "Public profile data and SVGs are already current."
             exit 0

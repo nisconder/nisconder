@@ -1,10 +1,13 @@
+<!-- BEGIN:hero -->
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/emergence-mobile-light.svg?v=041b777921">
   <source media="(max-width: 640px)" srcset="assets/emergence-mobile-dark.svg?v=f25ea89b81">
   <source media="(prefers-color-scheme: light)" srcset="assets/emergence-light.svg?v=43b0387014">
-  <img src="assets/emergence-dark.svg?v=ef53d6c318" width="100%" alt="nisconder">
+  <img src="assets/emergence-dark.svg?v=ef53d6c318" width="100%" alt="nisconder — 显影">
 </picture>
+<!-- END:hero -->
 
+<!-- BEGIN:portal -->
 <p align="center">
   本地优先开发工具与计算机系统实验 ·
   <a href="https://nisconder.pages.dev/">个人网站</a> ·
@@ -12,7 +15,9 @@
   <a href="https://nisconder.pages.dev/articles/">技术笔记</a> ·
   <a href="https://nisconder.pages.dev/series/ics-8086/">ICS / 8086</a>
 </p>
+<!-- END:portal -->
 
+<!-- BEGIN:online -->
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/band-online-mobile-light.svg?v=b47c701bbc">
   <source media="(max-width: 640px)" srcset="assets/band-online-mobile-dark.svg?v=57ccbaea04">
@@ -25,7 +30,7 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/online-8086-mobile-light.svg?v=a95d7ba916">
   <source media="(max-width: 640px)" srcset="assets/online-8086-mobile-dark.svg?v=b284a68c2b">
   <source media="(prefers-color-scheme: light)" srcset="assets/online-8086-light.svg?v=dda3f718e8">
-  <img src="assets/online-8086-dark.svg?v=9186493b31" width="100%" alt="8086 Step Lab：离线 16 位汇编实验，单步、回退并实时观察寄存器、标志与栈顺序">
+  <img src="assets/online-8086-dark.svg?v=9186493b31" width="100%" alt="8086 Step Lab：离线 16 位汇编实验，单步、回退并观察寄存器、标志与栈顺序。">
 </picture>
 </a>
 
@@ -34,7 +39,7 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/online-xray-mobile-light.svg?v=87696c3ed0">
   <source media="(max-width: 640px)" srcset="assets/online-xray-mobile-dark.svg?v=e90e7ad6fd">
   <source media="(prefers-color-scheme: light)" srcset="assets/online-xray-light.svg?v=1e39372458">
-  <img src="assets/online-xray-dark.svg?v=8b7106d58a" width="100%" alt="Paste X-Ray：显影粘贴文本中的零宽字符、双向控制符、异常空白与隐藏 HTML">
+  <img src="assets/online-xray-dark.svg?v=8b7106d58a" width="100%" alt="Paste X-Ray：显影粘贴文本中的零宽字符、双向控制符、异常空白与隐藏 HTML。">
 </picture>
 </a>
 
@@ -43,9 +48,10 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/online-receipt-mobile-light.svg?v=76a31983c3">
   <source media="(max-width: 640px)" srcset="assets/online-receipt-mobile-dark.svg?v=c70b8790b9">
   <source media="(prefers-color-scheme: light)" srcset="assets/online-receipt-light.svg?v=06fcb5ecdb">
-  <img src="assets/online-receipt-dark.svg?v=ae657d341a" width="100%" alt="Pack Receipt：本地拆解对比两个 npm tarball 归档的文件树与增删差异">
+  <img src="assets/online-receipt-dark.svg?v=ae657d341a" width="100%" alt="Pack Receipt：本地拆解对比两个 npm tarball 归档的文件树与增删差异。">
 </picture>
 </a>
+<!-- END:online -->
 
 <!-- BEGIN:projects -->
 <picture>
@@ -121,19 +127,23 @@
 <p align="right">已核验的合并贡献：<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/2" title="修复事件链路与发布一致性">#2</a> · <a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/5" title="实现 WorkUnit 聚合与证据化 Insight 纵向切片">#5</a> · <a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/6" title="修复认知快照持久化与 Insight 展示一致性">#6</a> · <a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7" title="重构项目文档并明确当前能力边界">#7</a></p>
 <!-- END:projects -->
 
+<!-- BEGIN:more -->
 <p align="right">
   更多开源：<a href="https://github.com/nisconder/npm-safe-forDSH">npm-safe-forDSH</a> ·
   <a href="https://github.com/nisconder/git-auto-updater">git-auto-updater</a> ·
   <a href="https://github.com/nisconder/jcli-toolkit">jcli-toolkit</a> ·
   <a href="https://github.com/nisconder/8086-step-lab">8086-step-lab</a>
 </p>
+<!-- END:more -->
 
+<!-- BEGIN:colophon -->
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/band-colophon-mobile-light.svg?v=c13a83eee1">
   <source media="(max-width: 640px)" srcset="assets/band-colophon-mobile-dark.svg?v=dcfdfcec17">
   <source media="(prefers-color-scheme: light)" srcset="assets/band-colophon-light.svg?v=56dfbdb352">
   <img src="assets/band-colophon-dark.svg?v=0d1f7cf65a" width="100%" alt="04 显影矩阵：公开仓库统计与年度贡献节律">
 </picture>
+<!-- END:colophon -->
 
 <!-- BEGIN:stats -->
 <picture>
@@ -155,4 +165,6 @@
 </a>
 <!-- END:activity -->
 
-<sub>常用语言：TypeScript · JavaScript · Python · C# · Java · Node.js · Git。公开统计与贡献记录每 6 小时由 GitHub Actions 自动刷新，Stars / Forks 仅统计自有非 Fork 仓库，上游贡献经 PR API 逐条核验。</sub>
+<!-- BEGIN:footer -->
+<sub>常用语言：JavaScript · TypeScript · Python · C# · Java。公开统计与贡献记录每 6 小时由 GitHub Actions 自动刷新，Stars / Forks 仅统计自有非 Fork 仓库，上游贡献经 PR API 逐条核验。</sub>
+<!-- END:footer -->

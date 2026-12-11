@@ -236,11 +236,13 @@ def render_project(project, theme, mobile, index=1):
     return wrap_svg(w, h, title, f"{full_name}：{description}。", "".join(body))
 
 
-def main(profile=None):
+def main(profile=None, out_dir=None):
     if profile is None:
         profile = json.loads((ROOT / "data/github-profile.json").read_text(encoding="utf-8-sig"))
-    OUT.mkdir(parents=True, exist_ok=True)
+    target_out = Path(out_dir) if out_dir is not None else OUT
+    target_out.mkdir(parents=True, exist_ok=True)
     paths = []
+    written = set()
     owned_idx = 0
     contrib_idx = 0
     for project in profile["projects"]:
@@ -255,10 +257,17 @@ def main(profile=None):
                 source = render_project(project, theme, mobile, index=idx)
                 validate_svg(source)
                 suffix = ("mobile-" if mobile else "") + theme
-                path = OUT / f"{asset_key(project)}-{suffix}.svg"
+                path = target_out / f"{asset_key(project)}-{suffix}.svg"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(source, encoding="utf-8", newline="\n")
+                written.add(path.resolve())
                 paths.append(path)
+    for stale in sorted(target_out.rglob("*.svg")):
+        if stale.resolve() not in written:
+            stale.unlink()
+    for directory in sorted((d for d in target_out.rglob("*") if d.is_dir()), reverse=True):
+        if not any(directory.iterdir()):
+            directory.rmdir()
     print(f"Generated and validated {len(paths)} project Emergence strips.")
     return paths
 

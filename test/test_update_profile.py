@@ -1,3 +1,4 @@
+import copy
 import hashlib
 from pathlib import Path
 import sys
@@ -6,7 +7,15 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from update_profile import cache_asset_urls, replace_region, select_projects, update_readme
+from emergence_theme import load_profile_config
+from update_profile import (
+    cache_asset_urls,
+    replace_region,
+    select_more_repositories,
+    select_projects,
+    summarize_languages,
+    update_readme,
+)
 
 
 def repo(name, pushed='2026-11-01T00:00:00Z', **flags):
@@ -112,6 +121,78 @@ class UpdateProfileTests(unittest.TestCase):
             self.assertEqual(cache_asset_urls(first, root), first)
             path.write_bytes(b'two')
             self.assertNotEqual(cache_asset_urls(first, root), first)
+
+    def test_full_readme_dynamic_add_modify_and_remove(self):
+        config = copy.deepcopy(load_profile_config())
+        config['tagline'] = '全页动态显影试验'
+        config['portalLinks'] = [
+            {'label': '博客索引', 'url': 'https://nisconder.pages.dev/articles/'},
+            {'label': '新入口', 'url': 'https://nisconder.pages.dev/new-lab/'},
+        ]
+        config['onlineTools'].append({
+            'id': 'dyn',
+            'url': 'https://nisconder.pages.dev/dyn/',
+            'title': 'Dynamic Signal',
+            'summary': '离线测试新增工具。',
+            'cta': '开启 ↗',
+            'motif': 'prism',
+        })
+        profile = {
+            'snapshotDate': '2026-12-12',
+            'user': {'login': 'nisconder', 'followers': 42, 'bio': ''},
+            'pinnedRepositories': ['rust-probe'],
+            'repositories': [
+                dict(repo('rust-probe', '2026-12-12T00:00:00Z'), url='https://github.com/nisconder/rust-probe', stars=25, forks=3, language='Rust', description='Probe packets'),
+                dict(repo('rust-helper', '2026-12-11T00:00:00Z'), url='https://github.com/nisconder/rust-helper', stars=8, forks=0, language='Rust', description='Helper'),
+                dict(repo('8086-step-lab', '2026-12-10T00:00:00Z'), url='https://github.com/nisconder/8086-step-lab', stars=5, forks=0, language='JavaScript', description='Changed live 8086 desc'),
+                dict(repo('paste-xray', '2026-12-10T00:00:00Z'), url='https://github.com/nisconder/paste-xray', stars=4, forks=0, language='JavaScript', isArchived=True),
+                dict(repo('pack-receipt', '2026-12-10T00:00:00Z'), url='https://github.com/nisconder/pack-receipt', stars=3, forks=0, language='JavaScript', description='Compare tarballs'),
+                dict(repo('removed-more', '2026-12-09T00:00:00Z'), url='https://github.com/nisconder/removed-more', stars=2, forks=0, language='Go', isArchived=True),
+            ],
+            'contributedRepositories': [
+                dict(
+                    repo('CoolRepo', '2026-12-11T00:00:00Z'),
+                    fullName='Acme/CoolRepo',
+                    owner='Acme',
+                    relationship='contributor',
+                    url='https://github.com/Acme/CoolRepo',
+                    description='Upstream helper',
+                    stars=88,
+                    forks=9,
+                    language='TypeScript',
+                    contribution={'mergedPullRequests': 2, 'pullRequests': [
+                        {'number': 12, 'title': 'Add feature', 'url': 'https://github.com/Acme/CoolRepo/pull/12'},
+                    ]},
+                ),
+            ],
+            'stats': {'publicRepositories': 6, 'originalStars': 45, 'originalForks': 3},
+        }
+        profile['projects'] = select_projects(profile, limit=2, featured=['Acme/CoolRepo'])
+        calendar = {'snapshotDate': '2026-12-12', 'totalContributions': 999}
+        template = '\n\n'.join(
+            f'<!-- BEGIN:{name} -->\n<!-- END:{name} -->'
+            for name in ['hero', 'portal', 'online', 'projects', 'more', 'colophon', 'stats', 'activity', 'footer']
+        )
+        with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
+            rendered = update_readme(template, profile, calendar, config=config)
+
+        # Additions & updates appear across every dynamic block
+        self.assertIn('全页动态显影试验', rendered)
+        self.assertIn('https://nisconder.pages.dev/new-lab/', rendered)
+        self.assertIn('assets/online-dyn-dark.svg', rendered)
+        self.assertIn('Changed live 8086 desc', rendered)
+        self.assertIn('href="https://github.com/nisconder/rust-probe"', rendered)
+        self.assertIn('href="https://github.com/Acme/CoolRepo/pull/12"', rendered)
+        self.assertIn('42 位关注者', rendered)
+        self.assertIn('近一年 999 次贡献', rendered)
+        self.assertIn('常用语言：Rust · JavaScript。', rendered)
+        self.assertEqual([r['name'] for r in select_more_repositories(profile, config)], ['8086-step-lab', 'rust-helper', 'pack-receipt'])
+        self.assertIn('https://github.com/nisconder/rust-helper', rendered)
+        # Archived/removed entries never appear as links
+        self.assertNotIn('online-xray', rendered)
+        self.assertNotIn('removed-more', rendered)
+        self.assertNotIn('个人网站', rendered)
+        self.assertEqual(summarize_languages(profile, limit=5), ['Rust', 'JavaScript'])
 
 
 if __name__ == '__main__':

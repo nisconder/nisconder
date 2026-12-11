@@ -1,11 +1,17 @@
-"""Shared palette, typography, text-wrapping, and halftone helpers for Emergence SVGs."""
+"""Shared palette, typography, text-wrapping, halftone, and config helpers for Emergence SVGs."""
 from __future__ import annotations
 
+import hashlib
 import html
+import json
 import math
+from pathlib import Path
 import re
 import unicodedata
+from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
 
 PALETTES = {
     "dark": dict(
@@ -178,3 +184,80 @@ def validate_svg(source):
             visit(child, tx, ty)
 
     visit(root)
+
+
+def validate_slug(value):
+    slug = clean_text(value)
+    if not slug or not re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+        raise ValueError(f"Invalid asset identifier: {value!r}")
+    return slug
+
+
+def safe_https_url(value):
+    parsed = urlparse(clean_text(value))
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise ValueError(f"Configured URL must use https: {value!r}")
+    return clean_text(value)
+
+
+def load_profile_config(root=ROOT):
+    return json.loads((Path(root) / "data/profile-config.json").read_text(encoding="utf-8-sig"))
+
+
+def resolve_sections(config, login="nisconder"):
+    safe_login = clean_text(login) or "nisconder"
+    raw = config.get("sections", {})
+    defaults = {
+        "online": ("01", "在线显影", "浏览器本地运行，无需安装", "cobalt"),
+        "owned": ("02", "自有作品", f"由 {safe_login} 原创开发与维护", "vermilion"),
+        "contrib": ("03", "上游贡献", "经 PR API 逐条核验的外部合并提交", "cobalt"),
+        "colophon": ("04", "显影矩阵", "公开仓库统计与年度贡献节律", "vermilion"),
+    }
+    resolved = {}
+    for slug, (idx, title, subtitle, accent) in defaults.items():
+        entry = raw.get(slug, {})
+        resolved[slug] = {
+            "index": clean_text(entry.get("index", idx)),
+            "title": clean_text(entry.get("title", title)),
+            "subtitle": clean_text(entry.get("subtitle", subtitle).replace("{login}", safe_login)),
+            "accent": entry.get("accent", accent) if entry.get("accent") in {"cobalt", "vermilion"} else accent,
+        }
+    return resolved
+
+
+def resolve_online_tools(config, profile=None):
+    repos = {
+        repo["name"].casefold(): repo
+        for repo in (profile or {}).get("repositories", [])
+        if isinstance(repo, dict) and repo.get("name")
+    }
+    has_repo_inventory = profile is not None and "repositories" in profile
+    tools = []
+    seen_ids = set()
+    for entry in config.get("onlineTools", []):
+        tool_id = validate_slug(entry["id"])
+        if tool_id.casefold() in seen_ids:
+            raise ValueError(f"Duplicate online tool id: {tool_id!r}")
+        seen_ids.add(tool_id.casefold())
+        repo_name = clean_text(entry.get("repo"))
+        summary = clean_text(entry.get("summary"))
+        if repo_name and has_repo_inventory:
+            repo = repos.get(repo_name.casefold())
+            if not repo or repo.get("isArchived"):
+                continue
+            original = clean_text(repo.get("description"))
+            reviewed = entry.get("descriptionSha256")
+            if reviewed and reviewed != hashlib.sha256(original.encode()).hexdigest():
+                summary = original or summary
+        url = safe_https_url(entry["url"])
+        tools.append({
+            "id": tool_id,
+            "repo": repo_name or None,
+            "url": url,
+            "title": clean_text(entry.get("title")) or tool_id,
+            "summary": summary or "浏览器本地运行工具。",
+            "cta": clean_text(entry.get("cta")) or "浏览器打开 ↗",
+            "motif": clean_text(entry.get("motif")) or tool_id,
+            "flip": bool(entry["flip"]) if "flip" in entry else (len(tools) % 2 == 1),
+        })
+    return tools

@@ -1,0 +1,91 @@
+{
+  "tagline": "本地优先开发工具与计算机系统实验",
+  "useGithubBio": false,
+  "portalLinks": [
+    {
+      "label": "个人网站",
+      "url": "https://nisconder.pages.dev/"
+    },
+    {
+      "label": "软件目录",
+      "url": "https://nisconder.pages.dev/software/"
+    },
+    {
+      "label": "技术笔记",
+      "url": "https://nisconder.pages.dev/articles/"
+    },
+    {
+      "label": "ICS / 8086",
+      "url": "https://nisconder.pages.dev/series/ics-8086/"
+    }
+  ],
+  "sections": {
+    "online": {
+      "index": "01",
+      "title": "在线显影",
+      "subtitle": "浏览器本地运行，无需安装",
+      "accent": "cobalt"
+    },
+    "owned": {
+      "index": "02",
+      "title": "自有作品",
+      "subtitle": "由 {login} 原创开发与维护",
+      "accent": "vermilion"
+    },
+    "contrib": {
+      "index": "03",
+      "title": "上游贡献",
+      "subtitle": "经 PR API 逐条核验的外部合并提交",
+      "accent": "cobalt"
+    },
+    "colophon": {
+      "index": "04",
+      "title": "显影矩阵",
+      "subtitle": "公开仓库统计与年度贡献节律",
+      "accent": "vermilion"
+    }
+  },
+  "onlineTools": [
+    {
+      "id": "8086",
+      "repo": "8086-step-lab",
+      "url": "https://nisconder.github.io/8086-step-lab/?demo=stack-order",
+      "title": "8086 Step Lab",
+      "summary": "离线 16 位汇编实验，单步、回退并观察寄存器、标志与栈顺序。",
+      "cta": "浏览器实验 ↗",
+      "motif": "strata",
+      "descriptionSha256": "9aa1cd70ad32f32779ccb8c9dc24a365fc7c3e0b6e6d3ff896c75af91047f61f"
+    },
+    {
+      "id": "xray",
+      "repo": "paste-xray",
+      "url": "https://nisconder.github.io/paste-xray/",
+      "title": "Paste X-Ray",
+      "summary": "显影粘贴文本中的零宽字符、双向控制符、异常空白与隐藏 HTML。",
+      "cta": "浏览器显影 ↗",
+      "motif": "slit",
+      "descriptionSha256": "a2a6cf3114c1134de87a9c883be0483f19c96bd64573897ca5c0bdc49faffa27"
+    },
+    {
+      "id": "receipt",
+      "repo": "pack-receipt",
+      "url": "https://nisconder.github.io/pack-receipt/",
+      "title": "Pack Receipt",
+      "summary": "本地拆解对比两个 npm tarball 归档的文件树与增删差异。",
+      "cta": "浏览器比对 ↗",
+      "motif": "delta",
+      "descriptionSha256": "8656c9355ea138f554f3ae8c8bd26d69519c809484145ed9a466245ff7916597"
+    }
+  ],
+  "moreProjects": {
+    "preferred": [
+      "npm-safe-forDSH",
+      "git-auto-updater",
+      "jcli-toolkit",
+      "8086-step-lab"
+    ],
+    "limit": 4
+  },
+  "languageLimit": 6,
+  "footerNote": "公开统计与贡献记录每 6 小时由 GitHub Actions 自动刷新，Stars / Forks 仅统计自有非 Fork 仓库，上游贡献经 PR API 逐条核验。"
+}

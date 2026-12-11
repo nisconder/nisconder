@@ -62,3 +62,14 @@ this presentation file also triggers a regeneration.
 `featured-projects.json` uses canonical `owner/repository` identities. Editing
 the featured list triggers regeneration too. A contributed repository never
 becomes eligible merely because its name was added to that list.
+
+`profile-config.json` maintains editorial copy and external entry configuration
+outside GitHub's repository API: the tagline, portal links, section headers
+(`01`–`04`), browser tool entries (`onlineTools`), preferred overflow list
+(`moreProjects`), and footer notes. Repository-bound `onlineTools` automatically
+hide if their target repository is archived or removed and fall back to live
+GitHub descriptions if `descriptionSha256` stops matching. Primary languages in
+the footer (`常用语言`) and the overflow repository URLs (`更多开源`) are
+computed dynamically from `github-profile.json`. Editing `profile-config.json`
+triggers the workflow to regenerate all SVGs and README blocks without manual
+README edits.
