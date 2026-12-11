@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from update_profile import cache_asset_urls, replace_region, select_projects, update_readme
+from update_profile import cache_asset_urls, display_copy, replace_region, select_projects, update_readme
 
 
 def repo(name, pushed='2026-11-01T00:00:00Z', **flags):
@@ -49,26 +49,26 @@ class UpdateProfileTests(unittest.TestCase):
 
     def test_contribution_evidence_links_to_upstream_and_keeps_personal_totals_separate(self):
         upstream = dict(repo('same'), fullName='Other/same', owner='Other', relationship='contributor',
-                        url='https://github.com/Other/same', description='An upstream tool', stars=500, forks=30,
+                        url='https://github.com/Other/same', description='An upstream tool <script>', stars=500, forks=30,
                         language='Rust', contribution=dict(mergedPullRequests=1, pullRequests=[
                             dict(number=9, title='Fix durable snapshots', url='https://github.com/Other/same/pull/9')]))
         profile = dict(snapshotDate='2026-11-08', user=dict(login='nisconder', followers=5),
                        stats=dict(publicRepositories=15, originalStars=43, originalForks=1), projects=[upstream])
         calendar = dict(snapshotDate='2026-11-08', totalContributions=10)
-        source = 'manual intro\n' + '\n'.join('<!-- BEGIN:'+name+' --><!-- END:'+name+' -->' for name in ['stats','activity','projects']) + '\nmanual notes'
+        source = 'manual intro\n' + '\n'.join('<!-- BEGIN:' + name + ' --><!-- END:' + name + ' -->' for name in ['stats', 'activity', 'projects']) + '\nmanual notes'
         with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
             rendered = update_readme(source, profile, calendar)
         self.assertIn('href="https://github.com/Other/same"', rendered)
         self.assertIn('href="https://github.com/Other/same/pull/9"', rendered)
         self.assertNotIn('github.com/nisconder/same', rendered)
-        self.assertIn('upstream/Other/same-dark.svg', rendered)
+        self.assertNotIn('<script>', rendered)
         self.assertIn('贡献者 · 已核验 1 个合并 PR', rendered)
         self.assertIn('自有非 Fork 仓库共 43 Stars', rendered)
-        self.assertIn('500 Stars', rendered)
+        self.assertIn('500★ · 30 Fork', rendered)
         self.assertTrue(rendered.startswith('manual intro'))
         self.assertTrue(rendered.endswith('manual notes'))
 
-    def test_owned_and_contributed_projects_render_separate_section_headers(self):
+    def test_owned_and_contributed_projects_render_separate_headings(self):
         owned = dict(repo('npm-safe'), fullName='nisconder/npm-safe', owner='nisconder',
                      url='https://github.com/nisconder/npm-safe', description='Check npm packages',
                      stars=10, forks=1, language='TypeScript', relationship='owner')
@@ -84,10 +84,13 @@ class UpdateProfileTests(unittest.TestCase):
         source = '\n'.join('<!-- BEGIN:' + name + ' --><!-- END:' + name + ' -->' for name in ['stats', 'activity', 'projects'])
         with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
             rendered = update_readme(source, profile, calendar)
-        self.assertIn('assets/section-owned-dark.svg', rendered)
-        self.assertIn('assets/section-contrib-dark.svg', rendered)
-        self.assertLess(rendered.index('assets/section-owned-dark.svg'), rendered.index('assets/section-contrib-dark.svg'))
-        self.assertLess(rendered.index('https://github.com/nisconder/npm-safe'), rendered.index('assets/section-contrib-dark.svg'))
+        self.assertIn('### 自有工具', rendered)
+        self.assertIn('### 上游贡献', rendered)
+        self.assertLess(rendered.index('### 自有工具'), rendered.index('### 上游贡献'))
+
+    def test_reviewed_summaries_yield_to_new_repository_descriptions(self):
+        changed = dict(name='npm-safe', description='New description after redesign.')
+        self.assertEqual(display_copy(changed)[1], changed['description'])
 
     def test_generated_sections_preserve_manual_content(self):
         source = 'manual badges\n<!-- BEGIN:stats -->\nold\n<!-- END:stats -->\nmanual notes'

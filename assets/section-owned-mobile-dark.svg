@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="58" viewBox="0 0 480 58" role="img" aria-labelledby="title desc">
-<title id="title">自有开源项目</title><desc id="desc">自有开源项目：由 nisconder 原创开发与维护</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif} .mono{font-family:Consolas,'Cascadia Code','SFMono-Regular',monospace}
-
-@media(prefers-reduced-motion:reduce){.motion,.motion *{animation:none!important} .moving-mark{display:none}}
-</style><rect x="0" y="14" width="5" height="28" rx="2.5" fill="#f5a65b"/><text x="16" y="36" font-size="23" fill="#f1eee8" font-weight="650">自有开源项目</text><path d="M0 54h480" stroke="#2a3441" stroke-width="1"/></svg>

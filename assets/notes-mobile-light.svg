@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="152" viewBox="0 0 480 152" role="img" aria-labelledby="title desc">
-<title id="title">技术笔记</title><desc id="desc">计算机系统、工具开发与使用记录。</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif} .mono{font-family:Consolas,'Cascadia Code','SFMono-Regular',monospace}
-
-@media(prefers-reduced-motion:reduce){.motion,.motion *{animation:none!important} .moving-mark{display:none}}
-</style><rect x=".5" y=".5" width="479" height="151" rx="12" fill="#f9f7f2" stroke="#d8d2c5"/><rect x="1" y="16" width="4" height="120" rx="2" fill="#b45309"/><text x="24" y="44" font-size="24" fill="#181c22" font-weight="650">技术笔记与系统记录</text><text x="24" y="80" font-size="18" fill="#57606a">计算机系统、工具开发与排障笔记</text><rect x="24" y="100" width="140" height="34" rx="8" fill="#ffffff" stroke="#0f766e"/><text x="94" y="123" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="600">文章列表 ↗</text></svg>
