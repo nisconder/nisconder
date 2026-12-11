@@ -1,9 +1,11 @@
 # Original profile artwork
 
-The profile combines standard technology badges with an identity hero,
-a real contribution calendar, public statistics, up to six curated project cards,
-and a notes entry. GitHub Actions refreshes the data and SVGs every six hours.
-The custom artwork shares graphite / silver, ice blue and pale gold palettes.
+The profile combines standard technology badges with an identity workbench hero,
+a real contribution calendar, public statistics, up to six curated project cards
+(grouped into owned tools and verified upstream contributions), and a notes entry.
+GitHub Actions refreshes the data and SVGs every six hours.
+The custom artwork pairs obsidian charcoal, phosphor verdigris and warm amber in dark mode
+with archival paper, deep verdigris and burnished copper in light mode.
 
 - Each current module has wide and mobile layouts, in light and dark themes.
   The README uses four picture sources per image; the mobile breakpoint is 640px.

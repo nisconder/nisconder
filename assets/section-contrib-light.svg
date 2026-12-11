@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="66" viewBox="0 0 1100 66" role="img" aria-labelledby="title desc">
+<title id="title">上游开源贡献</title><desc id="desc">上游开源贡献：经 PR API 逐条核验的外部合并提交</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif} .mono{font-family:Consolas,'Cascadia Code','SFMono-Regular',monospace}
+
+@media(prefers-reduced-motion:reduce){.motion,.motion *{animation:none!important} .moving-mark{display:none}}
+</style><rect x="0" y="14" width="5" height="30" rx="2.5" fill="#0f766e"/><text x="16" y="38" font-size="27" fill="#181c22" font-weight="650">上游开源贡献</text><text x="1100" y="37" font-size="18" fill="#57606a" text-anchor="end">经 PR API 逐条核验的外部合并提交</text><path d="M0 62h1100" stroke="#d8d2c5" stroke-width="1"/></svg>

@@ -17,8 +17,24 @@ OUT = ROOT / "assets" / "cards"
 OUT.mkdir(parents=True, exist_ok=True)
 
 PALETTES = {
-    "dark": dict(canvas="#0d1421", surface="#121d2e", line="#283b54", ink="#ecf2fa", muted="#a6b7ca", ice="#88bfff", copper="#d9ba85"),
-    "light": dict(canvas="#f7f9fc", surface="#ffffff", line="#d6e0eb", ink="#1b2d46", muted="#526985", ice="#2674bc", copper="#a26f25"),
+    "dark": dict(
+        canvas="#0c1016",
+        surface="#151c25",
+        line="#2a3441",
+        ink="#f1eee8",
+        muted="#9aa6b5",
+        ice="#5eead4",
+        copper="#f5a65b",
+    ),
+    "light": dict(
+        canvas="#f3f0e8",
+        surface="#ffffff",
+        line="#d8d2c5",
+        ink="#181c22",
+        muted="#57606a",
+        ice="#0f766e",
+        copper="#b45309",
+    ),
 }
 
 PROJECT_ART = {
@@ -143,7 +159,7 @@ def metric(x, baseline, label, value):
     formatted = f"{value:,}"
     return (f'<g role="img" aria-label="{label} {formatted}"><title>{label} {formatted}</title>'
             f'<g transform="translate({x} {baseline-17}) scale(1.25)" fill="var(--muted)"><path d="{ICONS[label]}"/></g>'
-            + text(x+30, baseline, formatted, 20, "muted") + '</g>')
+            + text(x + 30, baseline, formatted, 20, "muted", mono=True) + '</g>')
 
 
 def render(project, theme, mobile):
@@ -155,53 +171,69 @@ def render(project, theme, mobile):
     kind = PROJECT_ART.get(full_name, fallback_kind)
     owner = full_name.split('/')[0] if '/' in full_name else project.get('owner', 'nisconder')
     role = ('贡献者' if contributed else '自有项目') + ' · ' + owner
+    accent = 'ice' if contributed else 'copper'
     contribution = f'已核验 {project["contribution"]["mergedPullRequests"]} 个合并 PR' if contributed else ''
     width = 400 if mobile else 1100
     description_size = 22 if mobile else 24
     copy_width = 352 if mobile else 620
     lines = wrap_text(description, description_size, copy_width, max_lines=3)
     title_size = 28 if mobile else 34
-    body = text(24 if mobile else 32, 32, fit_text(role, 20, 300 if mobile else 620), 20, 'muted', cls='card-role')
-    body += text(24 if mobile else 32, 78 if mobile else 80,
+
+    role_x = 36 if mobile else 44
+    body = f'<circle cx="{26 if mobile else 34}" cy="{27 if mobile else 30}" r="4" fill="var(--{accent})"/>'
+    body += text(role_x, 34 if mobile else 37, fit_text(role, 20, 290 if mobile else 560), 20, 'muted', cls='card-role')
+    body += text(24 if mobile else 32, 78 if mobile else 84,
                  fit_text(name, title_size, 352 if mobile else 620), title_size, weight=650, cls='card-title')
     if contributed and not mobile:
-        body += text(1020, 32, contribution, 20, 'muted', anchor='end', cls='card-contribution')
-    first_line, line_height = (120, 31) if mobile else (130, 34)
+        pill_w = round(text_width(contribution, 20) + 24)
+        pill_x = 1028 - pill_w
+        body += f'<rect x="{pill_x}" y="14" width="{pill_w}" height="32" rx="8" fill="var(--canvas)" stroke="var(--line)"/>'
+        body += text(1016, 37, contribution, 20, 'ice', anchor='end', cls='card-contribution')
+
+    first_line, line_height = (120, 31) if mobile else (134, 34)
     for index, line in enumerate(lines):
-        body += text(24 if mobile else 32, first_line + index*line_height, line, description_size, cls='card-description')
-    last_line = first_line + (len(lines)-1)*line_height
-    body += f'<path d="M{width-47} 27h15v15m-15 0 15-15" fill="none" stroke="var(--muted)" stroke-width="1.6"/>'
+        body += text(24 if mobile else 32, first_line + index * line_height, line, description_size, cls='card-description')
+    last_line = first_line + (len(lines) - 1) * line_height
+    body += f'<path d="M{width-45} 24h14v14m-14 0 14-14" fill="none" stroke="var(--muted)" stroke-width="1.6"/>'
+
     if mobile:
-        art_y = last_line + 24
-        body += f'<g transform="translate(50 {art_y})">{render_art(kind,p,True)}</g>'
-        footer_y = art_y + ART_HEIGHT + 20
+        art_y = last_line + 28
+        body += f'<rect x="34" y="{art_y-8}" width="332" height="{ART_HEIGHT+16}" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>'
+        body += f'<g transform="translate(50 {art_y})">{render_art(kind, p, True)}</g>'
+        footer_y = art_y + ART_HEIGHT + 24
         baseline = footer_y + 32
-        body += text(24, baseline, fit_text(clean_text(project.get("language")) or "未标注语言", 20, 140), 20, "muted")
+        body += f'<circle cx="28" cy="{baseline-6}" r="3.5" fill="var(--{accent})"/>'
+        body += text(40, baseline, fit_text(clean_text(project.get("language")) or "未标注语言", 20, 128), 20, "muted")
         metric_x, metric_y = 188, baseline
         for label, value in [("Star", project["stars"]), ("Fork", project["forks"])]:
             metric_width = 30 + text_width(f"{value:,}", 20)
-            if metric_x + metric_width > width-24:
-                metric_x, metric_y = 24, metric_y+32
+            if metric_x + metric_width > width - 24:
+                metric_x, metric_y = 24, metric_y + 32
             body += metric(metric_x, metric_y, label, value)
-            metric_x += metric_width+24
-        body += text(24, metric_y+34, updated.replace("代码更新 ", "更新 "), 20, "muted")
+            metric_x += metric_width + 24
+        body += text(24, metric_y + 34, updated.replace("代码更新 ", "更新 "), 20, "muted")
         if contributed:
-            body += text(24, metric_y+66, contribution, 20, 'muted', cls='card-contribution')
-        height = metric_y+(92 if contributed else 60)
+            body += text(24, metric_y + 66, contribution, 20, 'ice', cls='card-contribution')
+        height = metric_y + (92 if contributed else 60)
     else:
-        footer_y = max(212, last_line+36)
-        body += f'<path d="M708 28v{footer_y-52}" stroke="var(--line)"/>'
-        body += f'<g transform="translate(750 {(footer_y-ART_HEIGHT)/2})">{render_art(kind,p,False)}</g>'
-        baseline = footer_y+37
-        body += text(32, baseline, fit_text(clean_text(project.get("language")) or "未标注语言", 20, 180), 20, "muted")
-        metric_x = 250
+        footer_y = max(226, last_line + 40)
+        art_y = round(56 + (footer_y - 56 - ART_HEIGHT) / 2, 1)
+        body += f'<path d="M712 24v{footer_y-48}" stroke="var(--line)"/>'
+        body += f'<rect x="736" y="{art_y-8}" width="332" height="{ART_HEIGHT+16}" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>'
+        body += f'<g transform="translate(752 {art_y})">{render_art(kind, p, False)}</g>'
+        baseline = footer_y + 37
+        body += f'<circle cx="37" cy="{baseline-6}" r="3.5" fill="var(--{accent})"/>'
+        body += text(50, baseline, fit_text(clean_text(project.get("language")) or "未标注语言", 20, 180), 20, "muted")
+        metric_x = 256
         for label, value in [("Star", project["stars"]), ("Fork", project["forks"])]:
             body += metric(metric_x, baseline, label, value)
-            metric_x += 30 + text_width(f"{value:,}", 20)+44
+            metric_x += 30 + text_width(f"{value:,}", 20) + 44
         body += text(1068, baseline, updated.replace("代码更新 ", "更新 "), 20, "muted", anchor="end")
-        height = footer_y+64
+        height = footer_y + 64
+
+    body = f'<rect x="1" y="14" width="4" height="{height-28}" rx="2" fill="var(--{accent})"/>' + body
     body += f'<path d="M1 {footer_y}h{width-2}" stroke="var(--line)"/>'
-    variables = ";".join(f"--{key}:{value}" for key,value in p.items())
+    variables = ";".join(f"--{key}:{value}" for key, value in p.items())
     style = f""":root{{{variables}}}
 text{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}}
 .mono{{font-family:Consolas,'Cascadia Code','SFMono-Regular',monospace}}
@@ -216,46 +248,51 @@ text{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC'
 
 def validate(source):
     root = ET.fromstring(source)
-    width,height = map(float,root.attrib["viewBox"].split()[2:])
+    width, height = map(float, root.attrib["viewBox"].split()[2:])
     assert "prefers-reduced-motion:reduce" in source
-    def visit(node,tx=0,ty=0):
-        tag = node.tag.rsplit("}",1)[-1]
-        assert tag.lower() not in {"script","foreignobject","image"}
-        assert not any(key.rsplit("}",1)[-1].lower()=="href" or key.lower().startswith("on") for key in node.attrib)
-        if tag=="style": assert "url(" not in (node.text or "")
-        transform = node.attrib.get("transform","")
-        match = re.fullmatch(r"translate\(([-\d.]+)[ ,]+([-\d.]+)\)",transform)
+
+    def visit(node, tx=0, ty=0):
+        tag = node.tag.rsplit("}", 1)[-1]
+        assert tag.lower() not in {"script", "foreignobject", "image"}
+        assert not any(key.rsplit("}", 1)[-1].lower() == "href" or key.lower().startswith("on") for key in node.attrib)
+        if tag == "style":
+            assert "url(" not in (node.text or "")
+        transform = node.attrib.get("transform", "")
+        match = re.fullmatch(r"translate\(([-\d.]+)[ ,]+([-\d.]+)\)", transform)
         if match:
-            tx += float(match[1]); ty += float(match[2])
-        if tag=="text":
-            x=float(node.attrib.get("x",0))+tx
-            y=float(node.attrib.get("y",0))+ty
-            size=float(node.attrib["font-size"])
-            assert size>=18
-            extent=text_width("".join(node.itertext()),size)
-            left=x-extent if node.attrib.get("text-anchor")=="end" else x-extent/2 if node.attrib.get("text-anchor")=="middle" else x
-            assert left>=0 and left+extent<=width-12,(node.text,left,extent,width)
-            assert y-size>=0 and y+size*.3<=height,(node.text,y,height)
-        for child in node: visit(child,tx,ty)
+            tx += float(match[1])
+            ty += float(match[2])
+        if tag == "text":
+            x = float(node.attrib.get("x", 0)) + tx
+            y = float(node.attrib.get("y", 0)) + ty
+            size = float(node.attrib["font-size"])
+            assert size >= 18
+            extent = text_width("".join(node.itertext()), size)
+            left = x - extent if node.attrib.get("text-anchor") == "end" else x - extent / 2 if node.attrib.get("text-anchor") == "middle" else x
+            assert left >= 0 and left + extent <= width - 12, (node.text, left, extent, width)
+            assert y - size >= 0 and y + size * .3 <= height, (node.text, y, height)
+        for child in node:
+            visit(child, tx, ty)
     visit(root)
 
 
 def main(profile=None):
     if profile is None:
-        profile=json.loads((ROOT/"data/github-profile.json").read_text(encoding="utf-8-sig"))
-    paths=[]
+        profile = json.loads((ROOT / "data/github-profile.json").read_text(encoding="utf-8-sig"))
+    paths = []
     for project in profile["projects"]:
-        for mobile in (False,True):
+        for mobile in (False, True):
             for theme in PALETTES:
-                source=render(project,theme,mobile)
+                source = render(project, theme, mobile)
                 validate(source)
-                suffix=("mobile-" if mobile else "")+theme
-                path=OUT/f"{asset_key(project)}-{suffix}.svg"
+                suffix = ("mobile-" if mobile else "") + theme
+                path = OUT / f"{asset_key(project)}-{suffix}.svg"
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(source,encoding="utf-8",newline="\n")
+                path.write_text(source, encoding="utf-8", newline="\n")
                 paths.append(path)
     print(f"Generated and validated {len(paths)} project SVGs.")
     return paths
 
 
-if __name__=="__main__": main()
+if __name__ == "__main__":
+    main()

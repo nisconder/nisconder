@@ -68,6 +68,27 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertTrue(rendered.startswith('manual intro'))
         self.assertTrue(rendered.endswith('manual notes'))
 
+    def test_owned_and_contributed_projects_render_separate_section_headers(self):
+        owned = dict(repo('npm-safe'), fullName='nisconder/npm-safe', owner='nisconder',
+                     url='https://github.com/nisconder/npm-safe', description='Check npm packages',
+                     stars=10, forks=1, language='TypeScript', relationship='owner')
+        upstream = dict(repo('VisualLaTeX'), fullName='Escap1ng/VisualLaTeX', owner='Escap1ng',
+                        url='https://github.com/Escap1ng/VisualLaTeX', description='LaTeX studio',
+                        stars=5, forks=2, language='JavaScript', relationship='contributor',
+                        contribution=dict(mergedPullRequests=1, pullRequests=[
+                            dict(number=1, title='Fix import', url='https://github.com/Escap1ng/VisualLaTeX/pull/1')]))
+        profile = dict(snapshotDate='2026-12-11', user=dict(login='nisconder', followers=5),
+                       stats=dict(publicRepositories=20, originalStars=47, originalForks=1),
+                       projects=[owned, upstream])
+        calendar = dict(snapshotDate='2026-12-11', totalContributions=808)
+        source = '\n'.join('<!-- BEGIN:' + name + ' --><!-- END:' + name + ' -->' for name in ['stats', 'activity', 'projects'])
+        with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
+            rendered = update_readme(source, profile, calendar)
+        self.assertIn('assets/section-owned-dark.svg', rendered)
+        self.assertIn('assets/section-contrib-dark.svg', rendered)
+        self.assertLess(rendered.index('assets/section-owned-dark.svg'), rendered.index('assets/section-contrib-dark.svg'))
+        self.assertLess(rendered.index('https://github.com/nisconder/npm-safe'), rendered.index('assets/section-contrib-dark.svg'))
+
     def test_generated_sections_preserve_manual_content(self):
         source = 'manual badges\n<!-- BEGIN:stats -->\nold\n<!-- END:stats -->\nmanual notes'
         updated = replace_region(source, 'stats', '<svg>new</svg>')

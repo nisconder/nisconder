@@ -74,6 +74,29 @@ def cache_asset_urls(readme, root=ROOT):
     return re.sub(r'(?<![A-Za-z0-9_/:.-])(?P<path>assets/[A-Za-z0-9_./-]+\.svg)(?:\?v=[A-Za-z0-9]+)?', version, readme)
 
 
+def _render_project_block(project):
+    title, description = generate_cards.display_copy(project)
+    full_name = project.get('fullName', project['name'])
+    label = title if title == full_name else f'{title}（{full_name}）'
+    contributed = project.get('relationship') == 'contributor'
+    role = '贡献者' if contributed else '自有项目'
+    if contributed:
+        role += f' · 已核验 {project["contribution"]["mergedPullRequests"]} 个合并 PR'
+    alt = f'{label}：{description} · {role} · {project["stars"]} Stars · {project["forks"]} Forks'
+    items = [
+        '<a href="' + html.escape(project['url'], quote=True) + '">\n'
+        + picture('cards/' + generate_cards.asset_key(project), alt) + '\n</a>'
+    ]
+    if contributed:
+        links = [
+            '<a href="' + html.escape(pull['url'], quote=True) + '" title="'
+            + html.escape(pull['title'], quote=True) + '">#' + str(pull['number']) + '</a>'
+            for pull in project['contribution']['pullRequests']
+        ]
+        items.append('<p align="right">已核验的合并贡献：' + ' · '.join(links) + '</p>')
+    return items
+
+
 def update_readme(readme, profile, contributions):
     stats = profile['stats']
     stats_alt = (f'GitHub 公开数据：{stats["publicRepositories"]} 个公开仓库；'
@@ -84,22 +107,19 @@ def update_readme(readme, profile, contributions):
                 + picture('activity', f'GitHub 贡献日历：近一年 {contributions["totalContributions"]} 次贡献；'
                           f'手机显示近半年。每六小时自动更新，数据日期 {contributions["snapshotDate"]}。') + '\n</a>')
     readme = replace_region(readme, 'activity', calendar)
-    projects = [picture('section', '精选项目：包含自有开发工具和已核验上游贡献的协作项目。')]
-    for project in profile['projects']:
-        title, description = generate_cards.display_copy(project)
-        full_name = project.get('fullName', project['name'])
-        label = title if title == full_name else f'{title}（{full_name}）'
-        role = '贡献者' if project.get('relationship') == 'contributor' else '自有项目'
-        if project.get('relationship') == 'contributor':
-            role += f' · 已核验 {project["contribution"]["mergedPullRequests"]} 个合并 PR'
-        alt = f'{label}：{description} · {role} · {project["stars"]} Stars · {project["forks"]} Forks'
-        projects.append('<a href="' + html.escape(project['url'], quote=True) + '">\n'
-                        + picture('cards/' + generate_cards.asset_key(project), alt) + '\n</a>')
-        if project.get('relationship') == 'contributor':
-            links = ['<a href="' + html.escape(pull['url'], quote=True) + '" title="'
-                     + html.escape(pull['title'], quote=True) + '">#' + str(pull['number']) + '</a>'
-                     for pull in project['contribution']['pullRequests']]
-            projects.append('<p align="right">已核验的合并贡献：' + ' · '.join(links) + '</p>')
+    owned = [project for project in profile['projects'] if project.get('relationship') != 'contributor']
+    contributed = [project for project in profile['projects'] if project.get('relationship') == 'contributor']
+    projects = []
+    if owned:
+        projects.append(picture('section-owned', '自有开源项目：由 nisconder 原创开发与维护的工具和系统实验。'))
+        for project in owned:
+            projects.extend(_render_project_block(project))
+    if contributed:
+        projects.append(picture('section-contrib', '上游开源贡献：经 PR API 逐条核验的外部仓库合并提交。'))
+        for project in contributed:
+            projects.extend(_render_project_block(project))
+    if not projects:
+        projects.append(picture('section', '精选项目：包含自有开发工具和已核验上游贡献的协作项目。'))
     readme = replace_region(readme, 'projects', '\n\n'.join(projects))
     return cache_asset_urls(readme)
 
