@@ -73,7 +73,7 @@ def _compute_inspector_rows(profile, contributions, config):
 
     return [
         ("browser", f"{online_count} local web labs"),
-        ("owned", f"{len(owned_active)} own / {pub_repos} public · {orig_stars}★"),
+        ("owned", f"{len(owned_active)} own repos / {pub_repos} public · {orig_stars}★"),
         ("upstream", f"{len(contributed)} repos · {merged_prs} merged PRs"),
         ("stack", top_langs),
         ("activity", f"{total_contrib} / 365d · {followers} followers"),

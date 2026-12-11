@@ -179,22 +179,23 @@ def _render_online(profile, config, sections):
         title = html.escape(tool['title'])
         summary = html.escape(tool['summary'])
         url = html.escape(tool['url'], quote=True)
-        cta = html.escape(tool.get('cta') or '打开试用')
-        actions = [f'<a href="{url}"><strong>{title}</strong></a>', f'<a href="{url}">{cta}</a>']
+        head_parts = [f'<a href="{url}"><strong>{title}</strong></a>']
         if tool.get('repo') and tool['repo'].casefold() in repos:
             repo_obj = repos[tool['repo'].casefold()]
             repo_url = html.escape(safe_https_url(repo_obj['url']), quote=True)
-            actions.append(f'<a href="{repo_url}"><code>{html.escape(repo_obj["name"])}</code></a>')
+            head_parts.append(f'<sub><a href="{repo_url}">源码</a></sub>')
         entries.append(
-            f'    <dt>{" · ".join(actions)}</dt>\n'
-            f'    <dd>{summary}</dd>'
+            f'    <li>\n'
+            f'      {" · ".join(head_parts)}<br>\n'
+            f'      {summary}\n'
+            f'    </li>'
         )
     summary_tag = _section_summary(sections['online'])
     if not entries:
         return f'<details open>\n  <summary>{summary_tag}</summary>\n</details>'
     return (
         f'<details open>\n  <summary>{summary_tag}</summary>\n'
-        '  <dl>\n' + '\n'.join(entries) + '\n  </dl>\n</details>'
+        '  <ul>\n' + '\n'.join(entries) + '\n  </ul>\n</details>'
     )
 
 
@@ -230,16 +231,20 @@ def _render_project_entry(project):
             for pull in project['contribution']['pullRequests']
         )
         return (
-            f'    <dt><a href="{url}"><strong><code>{display_label}</code></strong></a> · '
-            f'<sub>贡献者 · 已核验 {merged} 个合并 PR · {meta}</sub></dt>\n'
-            f'    <dd>{html.escape(description)} <sub>PR\u00a0{links}</sub></dd>'
+            f'    <li>\n'
+            f'      <a href="{url}"><strong><code>{display_label}</code></strong></a> · '
+            f'<sub>贡献者 · 已核验 {merged} 个合并 PR · {meta}</sub><br>\n'
+            f'      {html.escape(description)} <sub>PR\u00a0{links}</sub>\n'
+            f'    </li>'
         )
 
     date_str = generate_projects.updated_date(project).replace('更新 ', '').replace('-', '&#8209;')
     return (
-        f'    <dt><a href="{url}"><strong><code>{html.escape(label)}</code></strong></a> · '
-        f'<sub>{meta} · {date_str}</sub></dt>\n'
-        f'    <dd>{html.escape(description)}</dd>'
+        f'    <li>\n'
+        f'      <a href="{url}"><strong><code>{html.escape(label)}</code></strong></a> · '
+        f'<sub>{meta} · {date_str}</sub><br>\n'
+        f'      {html.escape(description)}\n'
+        f'    </li>'
     )
 
 
@@ -300,15 +305,15 @@ def update_readme(readme, profile, contributions, config=None, root=ROOT):
     blocks = []
     if owned:
         blocks.append(
-            f'<details open>\n  <summary>{_section_summary(sections["owned"])}</summary>\n  <dl>\n'
+            f'<details open>\n  <summary>{_section_summary(sections["owned"])}</summary>\n  <ul>\n'
             + '\n'.join(_render_project_entry(p) for p in owned)
-            + '\n  </dl>\n</details>'
+            + '\n  </ul>\n</details>'
         )
     if contributed:
         blocks.append(
-            f'<details open>\n  <summary>{_section_summary(sections["contrib"])}</summary>\n  <dl>\n'
+            f'<details open>\n  <summary>{_section_summary(sections["contrib"])}</summary>\n  <ul>\n'
             + '\n'.join(_render_project_entry(p) for p in contributed)
-            + '\n  </dl>\n</details>'
+            + '\n  </ul>\n</details>'
         )
     readme = replace_region(readme, 'projects', '\n\n'.join(blocks) if blocks else '暂无项目')
 

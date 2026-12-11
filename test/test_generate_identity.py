@@ -68,6 +68,7 @@ class IdentityDataTests(unittest.TestCase):
             generate_identity_main(profile=profile, contributions=contributions, assets_dir=assets_dir)
 
             self.assertTrue((assets_dir / 'emergence-dark.svg').exists())
+            self.assertIn('own repos', (assets_dir / 'emergence-dark.svg').read_text(encoding='utf-8'))
             self.assertTrue((assets_dir / 'activity-dark.svg').exists())
             self.assertFalse((assets_dir / 'band-online-dark.svg').exists())
             self.assertFalse((assets_dir / 'rule-online-dark.svg').exists())
