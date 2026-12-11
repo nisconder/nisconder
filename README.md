@@ -1,9 +1,9 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/emergence-mobile-light.svg?v=68eae0d76e">
-  <source media="(max-width: 640px)" srcset="assets/emergence-mobile-dark.svg?v=c96e60ff8b">
-  <source media="(prefers-color-scheme: light)" srcset="assets/emergence-light.svg?v=62c8a04083">
-  <img src="assets/emergence-dark.svg?v=b06228d6d1" width="100%" alt="nisconder">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/emergence-mobile-light.svg?v=54e5c17e76">
+  <source media="(max-width: 640px)" srcset="assets/emergence-mobile-dark.svg?v=06a06cbedc">
+  <source media="(prefers-color-scheme: light)" srcset="assets/emergence-light.svg?v=ab51c6cc35">
+  <img src="assets/emergence-dark.svg?v=5d4943d674" width="100%" alt="nisconder">
 </picture>
 <!-- END:hero -->
 
@@ -81,16 +81,16 @@
 <!-- END:colophon -->
 
 <!-- BEGIN:stats -->
-<p><sub>公开仓库 20 · 自有非 Fork 47★ / 1 Fork · 关注者 5 · <a href="https://github.com/nisconder?tab=overview">近一年 808 次贡献</a> · 2026&#8209;12&#8209;11</sub></p>
+<p><sub>公开仓库 20 · 自有非 Fork 47★ / 1 Fork · 关注者 5 · <a href="https://github.com/nisconder?tab=overview">近一年 819 次贡献</a> · 2026&#8209;12&#8209;11</sub></p>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=54b852c7c3">
-  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=f5a85088a5">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=47d73d37d0">
-  <img src="assets/activity-dark.svg?v=d7acac1c54" width="100%" alt="近一年 808 次贡献；数据日期 2026-12-11。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=8efacf6091">
+  <source media="(max-width: 640px)" srcset="assets/activity-mobile-dark.svg?v=31b3e5dd2f">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=d8ffed8a81">
+  <img src="assets/activity-dark.svg?v=74befd283d" width="100%" alt="近一年 819 次贡献；数据日期 2026-12-11。">
 </picture>
 </a>
 <!-- END:activity -->
