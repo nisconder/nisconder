@@ -117,10 +117,11 @@ def _format_project_line(project):
             for pull in project['contribution']['pullRequests']
         )
         return (
-            f'- <a href="{url}"><strong>{safe_title}</strong></a> — {safe_desc}'
-            f'（<code>{safe_lang}</code> · {counts} · 贡献者 · 已核验 {merged} 个合并 PR：{pr_links}）'
+            f'- <a href="{url}"><strong>{safe_title}</strong></a>'
+            f' · <code>{safe_lang}</code> · <code>{counts}</code>'
+            f' — {safe_desc}（贡献者 · 已核验 {merged} 个合并 PR：{pr_links}）'
         )
-    return f'- <a href="{url}"><strong>{safe_title}</strong></a> — {safe_desc}（<code>{safe_lang}</code> · {counts}）'
+    return f'- <a href="{url}"><strong>{safe_title}</strong></a> · <code>{safe_lang}</code> · <code>{counts}</code> — {safe_desc}'
 
 
 def update_readme(readme, profile, contributions):
