@@ -1,20 +1,18 @@
-# Full-page Emergence SVG assets
+# Compact Emergence SVG assets
 
-The entire profile shares a single "Emergence" (显影) visual language across
-cotton paper / obsidian void, carbon monolith, Klein cobalt (`#1b46e6` light /
-`#2e5bff` dark), and vermilion (`#e63a2a` light / `#ff4a3a` dark):
+The entire profile shares a single "Emergence" (显影) visual system while keeping
+all names, summaries, counts, and navigation links in native searchable Markdown/HTML:
 
-- `emergence`: top abstract poster composition with modulated halftone field,
-  overprint strata, and diagonal split-mask `nisconder` typography (portrait
-  composition on mobile).
-- `band-{online,owned,contrib,colophon}`: borderless index dividers (`01`–`04`).
-- `online-{8086,xray,receipt}`: alternating left/right editorial triptych for
-  browser-local tools, each with its own abstract Emergence graphic.
-- `projects/*`: borderless progressive Emergence strips (`01`–`04`) for owned
-  tools, and dual-plane interlocking overprint strips (`projects/upstream/*`) for
-  verified upstream contributions.
-- `stats` & `activity`: Swiss colophon telemetry and cobalt-to-vermilion dot
-  matrix anchored by a closing overprint horizon.
+- `emergence`: compact monograph masthead (`1000x184` desktop, `440x168` mobile)
+  with modulated halftone field, Klein cobalt disc, carbon monolith cut,
+  vermilion overprint slash, and split-mask typography.
+- `rule-{online,owned,contrib,colophon}`: lightweight progressive Emergence
+  horizon dividers (`1000x16` desktop, `440x12` mobile) carried beneath section
+  headings below the fold.
+- `glyph-{tool,owned,contrib}`: micro `20x14` reusable Emergence specimen marks
+  inline with list entries (`alt=""`, browser-cached once per role).
+- `activity`: compact cobalt-to-vermilion dot matrix anchored by a closing
+  overprint horizon (paired with searchable native telemetry counts).
 
 All SVGs are self-contained (`<script>`/`<foreignObject>`/`<image>` forbidden)
 with desktop (`1000px`) and mobile (`440px`) variants in light and dark themes.

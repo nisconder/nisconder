@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="178" viewBox="0 0 1000 178" role="img" aria-labelledby="title desc">
-<title id="title">Pack Receipt</title><desc id="desc">本地拆解对比两个 npm tarball 归档的文件树与增删差异。</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-
-@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
-</style><g transform="translate(0 12)"><defs><clipPath id="oa-receipt"><rect width="340" height="154" rx="12"/></clipPath></defs><g clip-path="url(#oa-receipt)"><rect width="340" height="154" fill="#141a28"/><rect x="27" y="22" width="163" height="111" rx="4" fill="#2e5bff" opacity="0.9"/><rect x="136" y="34" width="170" height="105" rx="4" fill="#06080d" opacity="0.92"/><rect x="136" y="34" width="54" height="99" fill="#b62e6a" opacity="0.58"/><path d="M149 16 H181" stroke="#ff4a3a" stroke-width="2.2"/><path d="M149 36 H181" stroke="#f4f0e8" stroke-width="2.2"/><path d="M149 56 H181" stroke="#ff4a3a" stroke-width="2.2"/><path d="M149 76 H181" stroke="#f4f0e8" stroke-width="2.2"/><path d="M149 96 H181" stroke="#ff4a3a" stroke-width="2.2"/><path d="M149 116 H181" stroke="#f4f0e8" stroke-width="2.2"/></g></g><text x="376" y="54" font-size="28" fill="#f4f0e8" font-weight="750">Pack Receipt</text><text x="964" y="52" font-size="16" fill="#6286ff" text-anchor="end" font-weight="600">浏览器比对 ↗</text><text x="376" y="94" font-size="19" fill="#8e98ab">本地拆解对比两个 npm tarball 归档的文件树与增删差异。</text><path d="M0 177h1000" stroke="#273042" stroke-width="1"/></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="0 0 20 14" role="img" aria-labelledby="title desc">
+<title id="title">在线工具标记</title><desc id="desc">群青圆面与黑石朱红斜切微缩标记。</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
+</style><rect width="20" height="14" rx="3" fill="#141a28"/><circle cx="8" cy="7" r="5" fill="#2e5bff" opacity="0.9"/><path d="M11 0 H18 L14 14 H7 Z" fill="#06080d" opacity="0.88"/><path d="M14 2 L19 0 V5 L12 14 H10 Z" fill="#ff4a3a" opacity="0.92"/></svg>

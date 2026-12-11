@@ -1,4 +1,4 @@
-"""Abstract 'Emergence' (显影) artwork, section bands, online triptych, stats, and activity SVGs.
+"""Compact 'Emergence' (显影) masthead, progressive horizon rules, glyphs, stats, and activity SVGs.
 
 Standard library only. Reads normalized GitHub snapshot JSON without network calls.
 """
@@ -13,16 +13,11 @@ from emergence_theme import (
     PALETTES,
     clean_text,
     esc,
-    fit_text,
     halftone_field,
-    load_profile_config,
     reg_mark,
-    resolve_online_tools,
-    resolve_sections,
     text,
     validate_svg,
     wrap_svg,
-    wrap_text,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,24 +25,24 @@ ASSETS = ROOT / "assets"
 
 
 def emergence(p, mobile=False, login="nisconder"):
-    """Original hero artwork on the theme of Emergence (显影)."""
+    """Compact monograph masthead on the theme of Emergence (显影)."""
     safe_login = clean_text(login) or "nisconder"
     escaped_login = esc(safe_login)
     if mobile:
-        w, h = 440, 490
-        font_sz = min(58, max(30, round(58 * 9 / max(9, len(safe_login)))))
-        field = halftone_field(w, h, p, cx=275, cy=210, max_r=310, cols=18, rows=20)
+        w, h = 440, 168
+        font_sz = min(44, max(24, round(44 * 9 / max(9, len(safe_login)))))
+        field = halftone_field(w, h, p, cx=295, cy=84, max_r=260, cols=20, rows=7)
         strata = "".join(
-            f'<path d="M120 {138 + i * 11} L410 {108 + i * 11}" stroke="#f4f0e8" stroke-width="1.1" opacity="0.26"/>'
-            for i in range(14)
+            f'<path d="M188 {20 + i * 16} L416 {4 + i * 16}" stroke="#f4f0e8" stroke-width="1" opacity="0.28"/>'
+            for i in range(9)
         )
-        monolith_path = "M204 20 H368 L308 490 H144 Z"
+        monolith_path = "M222 0 H352 L308 168 H178 Z"
         outside_path = f"M0 0 H{w} V{h} H0 Z {monolith_path}"
-        disc_cx, disc_cy, disc_r = 285, 190, 152
-        slash_path = "M22 228 L440 164 L440 242 L22 306 Z"
-        css = "@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-5px)}} .drift{animation:drift 11s ease-in-out infinite}"
+        disc_cx, disc_cy, disc_r = 324, 82, 92
+        slash_path = "M232 24 L434 6 L434 48 L212 66 Z"
+        css = "@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}} .drift{animation:drift 11s ease-in-out infinite}"
         content = f'''<defs>
-<clipPath id="frame"><rect width="{w}" height="{h}" rx="16"/></clipPath>
+<clipPath id="frame"><rect width="{w}" height="{h}" rx="14"/></clipPath>
 <clipPath id="mono-clip"><path d="{monolith_path}"/></clipPath>
 <clipPath id="out-clip"><path d="{outside_path}" clip-rule="evenodd"/></clipPath>
 <clipPath id="slash-clip"><path d="{slash_path}"/></clipPath>
@@ -61,7 +56,7 @@ def emergence(p, mobile=False, login="nisconder"):
 <g clip-path="url(#frame)">
 <rect width="{w}" height="{h}" fill="{p['ground']}"/>
 {field}
-<circle cx="155" cy="245" r="196" fill="none" stroke="{p['rule']}" stroke-width="1"/>
+<circle cx="160" cy="88" r="118" fill="none" stroke="{p['rule']}" stroke-width="1"/>
 <g class="kinetic">
   <circle class="drift" cx="{disc_cx}" cy="{disc_cy}" r="{disc_r}" fill="url(#cobalt-glow)" opacity="0.92"/>
 </g>
@@ -73,36 +68,36 @@ def emergence(p, mobile=False, login="nisconder"):
 <path d="{slash_path}" fill="url(#vermilion-grad)" opacity="0.92"/>
 <g clip-path="url(#slash-clip)">
   <g clip-path="url(#mono-clip)">
-    <rect width="{w}" height="{h}" fill="{p['overprint']}" opacity="0.65"/>
+    <rect width="{w}" height="{h}" fill="{p['overprint']}" opacity="0.68"/>
     {strata}
   </g>
 </g>
-<path d="M44 342 H396" stroke="{p['ink']}" stroke-width="1" opacity="0.20"/>
+<rect x="24" y="64" width="22" height="3.5" fill="{p['vermilion']}"/>
 <g clip-path="url(#out-clip)">
-  <text x="34" y="424" font-size="{font_sz}" font-weight="800" letter-spacing="-2.4" fill="{p['ink']}">{escaped_login}</text>
+  <text x="24" y="122" font-size="{font_sz}" font-weight="800" letter-spacing="-1.8" fill="{p['ink']}">{escaped_login}</text>
 </g>
 <g clip-path="url(#mono-clip)">
-  <text x="34" y="419" font-size="{font_sz}" font-weight="800" letter-spacing="-2.4" fill="#f4f0e8">{escaped_login}</text>
+  <text x="24" y="119" font-size="{font_sz}" font-weight="800" letter-spacing="-1.8" fill="#f4f0e8">{escaped_login}</text>
 </g>
-<circle cx="348" cy="406" r="5" fill="{p['vermilion']}"/>
-{reg_mark(24, 24, p['muted'])}{reg_mark(w-24, h-24, p['muted'])}
+<circle cx="242" cy="112" r="4" fill="{p['vermilion']}"/>
+{reg_mark(16, 16, p['muted'])}{reg_mark(w-16, h-16, p['muted'])}
 </g>'''
         return wrap_svg(w, h, f"{safe_login} — 显影", "抽象构成作品：潜影点阵、群青圆面、黑石立面与朱红切片叠印交汇，在交界处完成显影。", content, css)
 
-    w, h = 1000, 430
-    font_sz = min(94, max(42, round(94 * 9 / max(9, len(safe_login)))))
-    field = halftone_field(w, h, p, cx=600, cy=210, max_r=540, cols=36, rows=16)
+    w, h = 1000, 184
+    font_sz = min(70, max(36, round(70 * 9 / max(9, len(safe_login)))))
+    field = halftone_field(w, h, p, cx=640, cy=92, max_r=490, cols=40, rows=8)
     strata = "".join(
-        f'<path d="M460 {70 + i * 16} L920 {18 + i * 16}" stroke="#f4f0e8" stroke-width="1.15" opacity="0.30"/>'
-        for i in range(20)
+        f'<path d="M475 {16 + i * 16} L920 {-12 + i * 16}" stroke="#f4f0e8" stroke-width="1.1" opacity="0.28"/>'
+        for i in range(13)
     )
-    monolith_path = "M510 0 H748 L648 430 H410 Z"
+    monolith_path = "M530 0 H742 L682 184 H470 Z"
     outside_path = f"M0 0 H{w} V{h} H0 Z {monolith_path}"
-    disc_cx, disc_cy, disc_r = 716, 205, 198
-    slash_path = "M575 72 L960 22 L960 144 L540 194 Z"
-    css = "@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,5px)}} .drift{animation:drift 12s ease-in-out infinite}"
+    disc_cx, disc_cy, disc_r = 748, 88, 122
+    slash_path = "M604 20 L962 0 L962 58 L574 78 Z"
+    css = "@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,3px)}} .drift{animation:drift 12s ease-in-out infinite}"
     content = f'''<defs>
-<clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>
+<clipPath id="frame"><rect width="{w}" height="{h}" rx="14"/></clipPath>
 <clipPath id="mono-clip"><path d="{monolith_path}"/></clipPath>
 <clipPath id="out-clip"><path d="{outside_path}" clip-rule="evenodd"/></clipPath>
 <clipPath id="slash-clip"><path d="{slash_path}"/></clipPath>
@@ -116,8 +111,8 @@ def emergence(p, mobile=False, login="nisconder"):
 <g clip-path="url(#frame)">
 <rect width="{w}" height="{h}" fill="{p['ground']}"/>
 {field}
-<circle cx="380" cy="230" r="275" fill="none" stroke="{p['rule']}" stroke-width="1"/>
-<path d="M88 345 A 420 420 0 0 1 830 58" fill="none" stroke="{p['cobalt_hi']}" stroke-width="1.2" opacity="0.4"/>
+<circle cx="390" cy="96" r="168" fill="none" stroke="{p['rule']}" stroke-width="1"/>
+<path d="M96 154 A 340 340 0 0 1 820 18" fill="none" stroke="{p['cobalt_hi']}" stroke-width="1.1" opacity="0.42"/>
 <g class="kinetic">
   <circle class="drift" cx="{disc_cx}" cy="{disc_cy}" r="{disc_r}" fill="url(#cobalt-glow)" opacity="0.94"/>
 </g>
@@ -133,15 +128,15 @@ def emergence(p, mobile=False, login="nisconder"):
     {strata}
   </g>
 </g>
-<rect x="64" y="218" width="42" height="5" fill="{p['vermilion']}"/>
+<rect x="48" y="62" width="34" height="4" fill="{p['vermilion']}"/>
 <g clip-path="url(#out-clip)">
-  <text x="62" y="330" font-size="{font_sz}" font-weight="800" letter-spacing="-3.8" fill="{p['ink']}">{escaped_login}</text>
+  <text x="48" y="132" font-size="{font_sz}" font-weight="800" letter-spacing="-2.8" fill="{p['ink']}">{escaped_login}</text>
 </g>
 <g clip-path="url(#mono-clip)">
-  <text x="62" y="324" font-size="{font_sz}" font-weight="800" letter-spacing="-3.8" fill="#f4f0e8">{escaped_login}</text>
+  <text x="48" y="128" font-size="{font_sz}" font-weight="800" letter-spacing="-2.8" fill="#f4f0e8">{escaped_login}</text>
 </g>
-<circle cx="520" cy="306" r="7" fill="{p['vermilion']}"/>
-{reg_mark(28, 28, p['muted'])}{reg_mark(w-28, h-28, p['muted'])}
+<circle cx="496" cy="116" r="5.5" fill="{p['vermilion']}"/>
+{reg_mark(20, 20, p['muted'])}{reg_mark(w-20, h-20, p['muted'])}
 </g>'''
     return wrap_svg(
         w,
@@ -153,147 +148,76 @@ def emergence(p, mobile=False, login="nisconder"):
     )
 
 
-def section_band(p, mobile, index_label, title, subtitle, accent="cobalt"):
-    """Borderless Swiss-editorial section header continuing the Emergence overprint motif."""
-    w, h = (440, 56) if mobile else (1000, 64)
-    if mobile:
+def rule_band(p, stage, mobile=False):
+    """Ultra-slim progressive Emergence horizon rule (12-16px) separating native README sections."""
+    w, h = (440, 12) if mobile else (1000, 16)
+    baseline = f'<path d="M0 {h - 2} H{w}" stroke="{p["rule"]}" stroke-width="1"/>'
+    if stage == "online":
+        dots = "".join(
+            f'<circle cx="{12 + i * (18 if mobile else 26)}" cy="{h // 2}" r="{1.4 + (i % 3) * 0.6:.1f}" '
+            f'fill="{p["cobalt_hi"] if i < 6 else p["grain"]}" opacity="{max(0.25, 0.9 - i * 0.05):.2f}"/>'
+            for i in range(14 if mobile else 18)
+        )
         content = (
-            f'<path d="M0 10 H48 L38 42 H0 Z" fill="{p[accent]}"/>'
-            + text(10, 32, fit_text(index_label, 16, 30), 16, "#f4f0e8", p=p, weight=700, cls="mono")
-            + text(62, 34, fit_text(title, 23, 370), 23, "ink", p=p, weight=700)
-            + f'<path d="M0 {h - 3}h{w}" stroke="{p["rule"]}" stroke-width="1"/>'
-            + f'<path d="M0 {h - 3}h56" stroke="{p[accent]}" stroke-width="2.5"/>'
+            baseline
+            + f'<rect x="0" y="{h - 4}" width="{44 if mobile else 76}" height="3" fill="{p["cobalt"]}"/>'
+            + dots
         )
-    else:
+        return wrap_svg(w, h, "在线显影分隔线", "由稀疏点阵起步的潜影分隔线。", content)
+    if stage == "owned":
+        cut = (
+            f'<path d="M0 {h - 4} H{w * 0.22:.0f} L{w * 0.24:.0f} 2 H{w * 0.36:.0f} L{w * 0.33:.0f} {h - 2} H0 Z" fill="{p["monolith"]}"/>'
+            f'<path d="M{w * 0.31:.0f} {h - 2} L{w * 0.41:.0f} 2 H{w * 0.47:.0f} L{w * 0.37:.0f} {h - 2} Z" fill="{p["vermilion"]}" opacity="0.92"/>'
+        )
+        dots = "".join(
+            f'<circle cx="{w * 0.52 + i * 22:.0f}" cy="{h // 2}" r="1.6" fill="{p["grain"]}" opacity="{0.65 - i * 0.06:.2f}"/>'
+            for i in range(8)
+        )
+        return wrap_svg(w, h, "自有作品分隔线", "黑石切面与朱红斜切构成的分隔线。", baseline + cut + dots)
+    if stage == "contrib":
         content = (
-            f'<path d="M0 12 H64 L50 48 H0 Z" fill="{p[accent]}"/>'
-            + text(14, 37, fit_text(index_label, 18, 36), 18, "#f4f0e8", p=p, weight=700, cls="mono")
-            + text(82, 40, fit_text(title, 26, 360), 26, "ink", p=p, weight=700)
-            + text(w, 38, fit_text(subtitle, 15, 530), 15, "muted", p=p, anchor="end")
-            + f'<path d="M0 {h - 3}h{w}" stroke="{p["rule"]}" stroke-width="1"/>'
-            + f'<path d="M0 {h - 3}h76" stroke="{p[accent]}" stroke-width="2.5"/>'
+            baseline
+            + f'<rect x="0" y="3" width="{w * 0.28:.0f}" height="{h - 5}" rx="2" fill="{p["cobalt"]}" opacity="0.88"/>'
+            + f'<rect x="{w * 0.21:.0f}" y="3" width="{w * 0.24:.0f}" height="{h - 5}" rx="2" fill="{p["vermilion"]}" opacity="0.88"/>'
+            + f'<rect x="{w * 0.21:.0f}" y="3" width="{w * 0.07:.0f}" height="{h - 5}" fill="{p["overprint"]}"/>'
+            + f'<path d="M{w * 0.49:.0f} {h // 2} H{w}" stroke="{p["cobalt_hi"]}" stroke-width="1" opacity="0.38" stroke-dasharray="3 6"/>'
         )
-    return wrap_svg(w, h, title, f"{title}：{subtitle}", content)
-
-
-ONLINE_PLATES = [
-    (tool["id"], tool["title"], tool["summary"], tool["cta"], tool["flip"])
-    for tool in resolve_online_tools(load_profile_config())
-]
-
-
-def _online_artwork(p, motif, w, h, *, mobile=False, uid=None):
-    """Render distinct abstract Emergence compositions for each browser tool plate."""
-    cid = uid or motif
-    if motif in {"strata", "8086"}:
-        # Stepped cobalt & bone strata emerging through a diagonal monolith cut.
-        cx, cy, r = (w * 0.66, h * 0.52, h * 0.58)
-        mono = f"M{w * 0.16:.0f} 0 H{w * 0.86:.0f} L{w * 0.68:.0f} {h} H{w * 0.04:.0f} Z"
-        bars = "".join(
-            f'<rect x="{w * 0.24 + i * 10:.0f}" y="{18 + i * (14 if mobile else 21)}" '
-            f'width="{w * (0.42 - i * 0.04):.0f}" height="{6 if mobile else 8}" rx="1.5" '
-            f'fill="{p["cobalt_hi"] if i % 2 == 0 else "#f4f0e8"}" opacity="{0.35 + i * 0.11:.2f}"/>'
-            for i in range(6)
-        )
-        return (
-            f'<defs><clipPath id="oa-{cid}"><rect width="{w}" height="{h}" rx="12"/></clipPath>'
-            f'<clipPath id="om-{cid}"><path d="{mono}"/></clipPath></defs>'
-            f'<g clip-path="url(#oa-{cid})">'
-            f'<rect width="{w}" height="{h}" fill="{p["surface"]}"/>'
-            f'{halftone_field(w, h, p, cx=w * 0.5, cy=h * 0.5, max_r=w * 0.8, cols=14, rows=7)}'
-            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="{p["cobalt"]}" opacity="0.9"/>'
-            f'<path d="{mono}" fill="{p["monolith"]}"/>'
-            f'<g clip-path="url(#om-{cid})"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="{p["cobalt"]}" opacity="0.32"/>{bars}</g>'
-            f'<path d="M0 {h * 0.72:.0f} L{w} {h * 0.54:.0f}" stroke="{p["vermilion"]}" stroke-width="3"/>'
-            f'</g>'
-        )
-    if motif in {"slit", "xray"}:
-        # Calm field pierced by a glowing vermilion slit revealing dense hidden matrix.
-        slit = f"M{w * 0.44:.0f} 0 H{w * 0.64:.0f} L{w * 0.56:.0f} {h} H{w * 0.36:.0f} Z"
-        dense = halftone_field(w, h, p, cx=w * 0.5, cy=h * 0.5, max_r=w * 0.65, cols=20, rows=10)
-        veil = "".join(
-            f'<path d="M{w * 0.15:.0f} {14 + i * (15 if mobile else 22)} H{w * 0.85:.0f}" stroke="#f4f0e8" stroke-width="1.2" opacity="0.45"/>'
-            for i in range(7)
-        )
-        return (
-            f'<defs><clipPath id="oa-{cid}"><rect width="{w}" height="{h}" rx="12"/></clipPath>'
-            f'<clipPath id="os-{cid}"><path d="{slit}"/></clipPath></defs>'
-            f'<g clip-path="url(#oa-{cid})">'
-            f'<rect width="{w}" height="{h}" fill="{p["ground"]}"/>'
-            f'<circle cx="{w * 0.32:.0f}" cy="{h * 0.5:.0f}" r="{h * 0.62:.0f}" fill="none" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<path d="{slit}" fill="{p["vermilion"]}" opacity="0.92"/>'
-            f'<g clip-path="url(#os-{cid})">{dense}{veil}</g>'
-            f'<circle cx="{w * 0.72:.0f}" cy="{h * 0.32:.0f}" r="{10 if mobile else 14}" fill="{p["cobalt"]}"/>'
-            f'</g>'
-        )
-    if motif in {"delta", "receipt"}:
-        # receipt: two misregistered cobalt & carbon planes with a vivid vermilion delta seam.
-        seam_x = w * 0.48
-        ticks = "".join(
-            f'<path d="M{seam_x - 14:.0f} {16 + i * (14 if mobile else 20)} H{seam_x + 18:.0f}" '
-            f'stroke="{p["vermilion"] if i % 2 == 0 else "#f4f0e8"}" stroke-width="2.2"/>'
-            for i in range(6)
-        )
-        return (
-            f'<defs><clipPath id="oa-{cid}"><rect width="{w}" height="{h}" rx="12"/></clipPath></defs>'
-            f'<g clip-path="url(#oa-{cid})">'
-            f'<rect width="{w}" height="{h}" fill="{p["surface"]}"/>'
-            f'<rect x="{w * 0.08:.0f}" y="{h * 0.14:.0f}" width="{w * 0.48:.0f}" height="{h * 0.72:.0f}" rx="4" fill="{p["cobalt"]}" opacity="0.9"/>'
-            f'<rect x="{w * 0.40:.0f}" y="{h * 0.22:.0f}" width="{w * 0.50:.0f}" height="{h * 0.68:.0f}" rx="4" fill="{p["monolith"]}" opacity="0.92"/>'
-            f'<rect x="{w * 0.40:.0f}" y="{h * 0.22:.0f}" width="{w * 0.16:.0f}" height="{h * 0.64:.0f}" fill="{p["overprint"]}" opacity="0.58"/>'
-            f'{ticks}'
-            f'</g>'
-        )
-    # Default Emergence prism composition for any newly configured online tool.
-    wedge = f"M{w * 0.52:.0f} 0 H{w * 0.92:.0f} L{w * 0.72:.0f} {h} H{w * 0.34:.0f} Z"
-    return (
-        f'<defs><clipPath id="oa-{cid}"><rect width="{w}" height="{h}" rx="12"/></clipPath></defs>'
-        f'<g clip-path="url(#oa-{cid})">'
-        f'<rect width="{w}" height="{h}" fill="{p["surface"]}"/>'
-        f'{halftone_field(w, h, p, cx=w * 0.42, cy=h * 0.48, max_r=w * 0.78, cols=16, rows=8)}'
-        f'<circle cx="{w * 0.36:.0f}" cy="{h * 0.54:.0f}" r="{h * 0.44:.0f}" fill="{p["cobalt"]}" opacity="0.88"/>'
-        f'<path d="{wedge}" fill="{p["monolith"]}" opacity="0.92"/>'
-        f'<path d="M0 {h * 0.68:.0f} L{w} {h * 0.34:.0f} V{h * 0.44:.0f} L0 {h * 0.78:.0f} Z" fill="{p["vermilion"]}" opacity="0.88"/>'
-        f'</g>'
+        return wrap_svg(w, h, "上游贡献分隔线", "群青与朱红叠印交汇的分隔线。", content)
+    content = (
+        baseline
+        + f'<path d="M0 {h - 2} H{w * 0.36:.0f}" stroke="{p["vermilion"]}" stroke-width="2.5"/>'
+        + f'<path d="M{w * 0.72:.0f} {h - 2} L{w} 2 V{h - 2} Z" fill="{p["cobalt"]}" opacity="0.86"/>'
+        + f'<path d="M{w * 0.84:.0f} {h - 2} L{w} 5 V{h - 2} Z" fill="{p["vermilion"]}" opacity="0.9"/>'
     )
+    return wrap_svg(w, h, "数据矩阵分隔线", "完整显影地平线分隔线。", content)
 
 
-def online_plate(p, mobile, kind, title, summary, cta, *, flip=False, uid=None):
-    """Alternating editorial plate for browser tools."""
-    is_accent_vermilion = kind in {"slit", "xray"}
-    cta_color = "vermilion" if is_accent_vermilion else ("cobalt_hi" if p["ground"].startswith("#1") else "cobalt")
-    if mobile:
-        w, h = 440, 256
-        art = _online_artwork(p, kind, w, 114, mobile=True, uid=uid)
-        lines = wrap_text(summary, 18, 424, max_lines=2)
-        safe_cta = fit_text(cta, 16, 110)
-        body = [
-            art,
-            text(4, 152, fit_text(title, 25, 312), 25, "ink", p=p, weight=750),
-            text(w - 4, 150, safe_cta, 16, cta_color, p=p, anchor="end", weight=600),
-        ]
-        for idx, line in enumerate(lines):
-            body.append(text(4, 186 + idx * 27, line, 18, "muted", p=p))
-        body.append(f'<path d="M0 {h - 1}h{w}" stroke="{p["rule"]}" stroke-width="1"/>')
-        return wrap_svg(w, h, title, summary, "".join(body))
-
-    w, h = 1000, 178
-    art_w, art_h = 340, 154
-    art_x = w - art_w if flip else 0
-    txt_x = 8 if flip else 376
-    txt_max = 588
-    art = f'<g transform="translate({art_x} 12)">{_online_artwork(p, kind, art_w, art_h, mobile=False, uid=uid)}</g>'
-    lines = wrap_text(summary, 19, txt_max, max_lines=2)
-    safe_cta = fit_text(cta, 16, 148)
-    body = [
-        art,
-        text(txt_x, 54, fit_text(title, 28, 430), 28, "ink", p=p, weight=750),
-        text(txt_x + txt_max, 52, safe_cta, 16, cta_color, p=p, anchor="end", weight=600),
-    ]
-    for idx, line in enumerate(lines):
-        body.append(text(txt_x, 94 + idx * 30, line, 19, "muted", p=p))
-    body.append(f'<path d="M0 {h - 1}h{w}" stroke="{p["rule"]}" stroke-width="1"/>')
-    return wrap_svg(w, h, title, summary, "".join(body))
+def item_glyph(p, kind, mobile=False):
+    """Micro 20x14 Emergence specimen badge reused inline across list items."""
+    w, h = 20, 14
+    if kind == "tool":
+        content = (
+            f'<rect width="{w}" height="{h}" rx="3" fill="{p["surface"]}"/>'
+            f'<circle cx="8" cy="7" r="5" fill="{p["cobalt"]}" opacity="0.9"/>'
+            f'<path d="M11 0 H18 L14 14 H7 Z" fill="{p["monolith"]}" opacity="0.88"/>'
+            f'<path d="M14 2 L19 0 V5 L12 14 H10 Z" fill="{p["vermilion"]}" opacity="0.92"/>'
+        )
+        return wrap_svg(w, h, "在线工具标记", "群青圆面与黑石朱红斜切微缩标记。", content)
+    if kind == "owned":
+        content = (
+            f'<rect width="{w}" height="{h}" rx="3" fill="{p["surface"]}"/>'
+            f'<path d="M0 0 H14 L10 14 H0 Z" fill="{p["monolith"]}"/>'
+            f'<path d="M11 0 H16 L12 14 H7 Z" fill="{p["vermilion"]}" opacity="0.94"/>'
+            f'<circle cx="17" cy="4" r="2" fill="{p["cobalt"]}"/>'
+        )
+        return wrap_svg(w, h, "自有作品标记", "黑石斜切与朱红微缩标记。", content)
+    content = (
+        f'<rect width="{w}" height="{h}" rx="3" fill="{p["surface"]}"/>'
+        f'<circle cx="7.5" cy="7" r="5" fill="{p["cobalt"]}" opacity="0.9"/>'
+        f'<circle cx="12.5" cy="7" r="5" fill="{p["vermilion"]}" opacity="0.88"/>'
+        f'<ellipse cx="10" cy="7" rx="1.8" ry="4.1" fill="{p["overprint"]}"/>'
+    )
+    return wrap_svg(w, h, "上游贡献标记", "双色叠印透镜像征上游协作。", content)
 
 
 def statistics(p, data, mobile=False):
@@ -304,18 +228,18 @@ def statistics(p, data, mobile=False):
         (data["user"]["followers"], "关注者", "vermilion"),
     ]
     if mobile:
-        w, h = 440, 138
+        w, h = 440, 108
         content = [
-            f'<path d="M0 56h{w}" stroke="{p["rule"]}" stroke-width="1"/>',
-            f'<path d="M214 6v42M214 64v40" stroke="{p["rule"]}" stroke-width="1"/>',
+            f'<path d="M0 46h{w}" stroke="{p["rule"]}" stroke-width="1"/>',
+            f'<path d="M214 4v36M214 52v34" stroke="{p["rule"]}" stroke-width="1"/>',
         ]
         for index, (value, label, accent) in enumerate(values):
             x = 2 if index % 2 == 0 else 230
-            y = 26 if index < 2 else 84
-            content.append(f'<circle cx="{x + 4}" cy="{y - 8}" r="3.5" fill="{p[accent]}"/>')
-            content.append(text(x + 16, y, f"{value:,}", 24, p=p, weight=700, cls="mono"))
-            content.append(text(x + 16, y + 19, label, 13, "muted", p=p))
-        content.append(text(2, 124, f'非 Fork 自有仓库 · {data["snapshotDate"]}', 12, "muted", p=p, cls="mono"))
+            y = 22 if index < 2 else 70
+            content.append(f'<circle cx="{x + 4}" cy="{y - 7}" r="3" fill="{p[accent]}"/>')
+            content.append(text(x + 14, y, f"{value:,}", 20, p=p, weight=700, cls="mono"))
+            content.append(text(x + 14, y + 16, label, 12, "muted", p=p))
+        content.append(text(2, 100, f'非 Fork 自有仓库 · {data["snapshotDate"]}', 11.5, "muted", p=p, cls="mono"))
         return wrap_svg(
             w,
             h,
@@ -324,17 +248,17 @@ def statistics(p, data, mobile=False):
             "".join(content),
         )
 
-    w, h = 1000, 82
+    w, h = 1000, 64
     content = []
     for index, (value, label, accent) in enumerate(values):
         x = index * 184
         if index > 0:
-            content.append(f'<path d="M{x - 24} 12v48" stroke="{p["rule"]}" stroke-width="1"/>')
-        content.append(f'<rect x="{x}" y="12" width="16" height="3.5" fill="{p[accent]}"/>')
-        content.append(text(x, 42, f"{value:,}", 28, p=p, weight=700, cls="mono"))
-        content.append(text(x, 62, label, 14, "muted", p=p))
-    content.append(text(w, 36, "自有非 Fork 仓库", 13, "muted", p=p, anchor="end"))
-    content.append(text(w, 58, data["snapshotDate"], 13, "muted", p=p, anchor="end", cls="mono"))
+            content.append(f'<path d="M{x - 24} 8v44" stroke="{p["rule"]}" stroke-width="1"/>')
+        content.append(f'<rect x="{x}" y="8" width="14" height="3" fill="{p[accent]}"/>')
+        content.append(text(x, 34, f"{value:,}", 23, p=p, weight=700, cls="mono"))
+        content.append(text(x, 52, label, 13, "muted", p=p))
+    content.append(text(w, 30, "自有非 Fork 仓库", 12.5, "muted", p=p, anchor="end"))
+    content.append(text(w, 50, data["snapshotDate"], 12.5, "muted", p=p, anchor="end", cls="mono"))
     return wrap_svg(
         w,
         h,
@@ -350,44 +274,44 @@ def activity(p, data, mobile=False):
     level_keys = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 
     if mobile:
-        w, h = 440, 174
-        pitch, radius, row_pitch = 16.4, 4.7, 14
+        w, h = 440, 152
+        pitch, radius, row_pitch = 16.4, 4.4, 12.5
         x0 = (w - (len(weeks) - 1) * pitch) / 2
-        y0 = 40
-        legend_x = w - 78
+        y0 = 34
+        legend_x = w - 76
         content = [
-            text(2, 18, "近半年", 15, p=p, weight=650),
-            f'<circle cx="58" cy="13" r="3.5" fill="{p["vermilion"]}"/>',
-            text(68, 18, f"{count} 次", 15, "ink", p=p, weight=650, cls="mono"),
+            text(2, 16, "近半年", 14, p=p, weight=650),
+            f'<circle cx="54" cy="11" r="3" fill="{p["vermilion"]}"/>',
+            text(64, 16, f"{count} 次", 14, "ink", p=p, weight=650, cls="mono"),
         ]
         for idx, color in enumerate(p["levels"]):
-            content.append(f'<circle cx="{legend_x + idx * 14}" cy="13" r="4" fill="{color}"/>')
+            content.append(f'<circle cx="{legend_x + idx * 14}" cy="11" r="3.8" fill="{color}"/>')
+        closing = (
+            f'<path d="M0 {h - 8} H{w}" stroke="{p["rule"]}" stroke-width="1"/>'
+            f'<path d="M296 {h - 12} L440 {h - 24} V{h} H278 Z" fill="{p["cobalt"]}" opacity="0.85"/>'
+            f'<path d="M354 {h - 14} L440 {h - 21} V{h} H338 Z" fill="{p["vermilion"]}" opacity="0.88"/>'
+        )
+        footer_y, footer_size = h - 14, 11.5
+    else:
+        w, h = 1000, 166
+        pitch, radius, row_pitch = 18.5, 4.7, 13.5
+        x0 = (w - (len(weeks) - 1) * pitch) / 2
+        y0 = 36
+        legend_x = w - 90
+        content = [
+            text(2, 18, "近一年", 15, p=p, weight=650),
+            f'<circle cx="58" cy="13" r="3.5" fill="{p["vermilion"]}"/>',
+            text(69, 18, f"{count} 次贡献", 15, "ink", p=p, weight=650, cls="mono"),
+        ]
+        for idx, color in enumerate(p["levels"]):
+            content.append(f'<circle cx="{legend_x + idx * 16}" cy="13" r="4.2" fill="{color}"/>')
         closing = (
             f'<path d="M0 {h - 10} H{w}" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<path d="M290 {h - 14} L440 {h - 28} V{h} H270 Z" fill="{p["cobalt"]}" opacity="0.85"/>'
-            f'<path d="M350 {h - 16} L440 {h - 24} V{h} H332 Z" fill="{p["vermilion"]}" opacity="0.88"/>'
+            f'<path d="M720 {h - 16} L1000 {h - 34} V{h} H690 Z" fill="{p["cobalt"]}" opacity="0.85"/>'
+            f'<path d="M852 {h - 19} L1000 {h - 29} V{h} H824 Z" fill="{p["vermilion"]}" opacity="0.90"/>'
+            f'<path d="M852 {h - 19} L932 {h - 24} V{h} H824 Z" fill="{p["overprint"]}" opacity="0.72"/>'
         )
         footer_y, footer_size = h - 18, 12
-    else:
-        w, h = 1000, 192
-        pitch, radius, row_pitch = 18.5, 5.0, 15
-        x0 = (w - (len(weeks) - 1) * pitch) / 2
-        y0 = 44
-        legend_x = w - 92
-        content = [
-            text(2, 20, "近一年", 16, p=p, weight=650),
-            f'<circle cx="62" cy="15" r="4" fill="{p["vermilion"]}"/>',
-            text(74, 20, f"{count} 次贡献", 16, "ink", p=p, weight=650, cls="mono"),
-        ]
-        for idx, color in enumerate(p["levels"]):
-            content.append(f'<circle cx="{legend_x + idx * 16}" cy="15" r="4.5" fill="{color}"/>')
-        closing = (
-            f'<path d="M0 {h - 12} H{w}" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<path d="M710 {h - 18} L1000 {h - 40} V{h} H680 Z" fill="{p["cobalt"]}" opacity="0.85"/>'
-            f'<path d="M845 {h - 22} L1000 {h - 34} V{h} H815 Z" fill="{p["vermilion"]}" opacity="0.90"/>'
-            f'<path d="M845 {h - 22} L930 {h - 28} V{h} H815 Z" fill="{p["overprint"]}" opacity="0.72"/>'
-        )
-        footer_y, footer_size = h - 22, 12
 
     for col, week in enumerate(weeks):
         for day in week["contributionDays"]:
@@ -396,7 +320,7 @@ def activity(p, data, mobile=False):
             cx = x0 + col * pitch
             cy = y0 + weekday * row_pitch
             content.append(
-                f'<circle cx="{cx:.1f}" cy="{cy}" r="{radius}" fill="{p["levels"][level]}">'
+                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{radius}" fill="{p["levels"][level]}">'
                 f'<title>{day["date"]}: {day["contributionCount"]} contributions</title></circle>'
             )
 
@@ -422,42 +346,47 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
         if profile is None
         else profile
     )
-    config = load_profile_config() if config is None else config
     target_dir = Path(assets_dir) if assets_dir is not None else ASSETS
     assert sum(d["contributionCount"] for w in data["weeks"] for d in w["contributionDays"]) == data["totalContributions"]
     target_dir.mkdir(parents=True, exist_ok=True)
     login = clean_text(profile.get("user", {}).get("login")) or "nisconder"
-    sections = resolve_sections(config, login)
-    online_tools = resolve_online_tools(config, profile)
-    written_online = set()
+
+    written = set()
     total_written = 0
     for mode, p in PALETTES.items():
         for mobile in (False, True):
             suffix = ("mobile-" if mobile else "") + mode
             svgs = [
                 ("emergence", emergence(p, mobile, login=login)),
-                ("stats", statistics(p, profile, mobile)),
                 ("activity", activity(p, data, mobile)),
             ]
-            for slug in ("online", "owned", "contrib", "colophon"):
-                sec = sections[slug]
-                svgs.append((f"band-{slug}", section_band(p, mobile, sec["index"], sec["title"], sec["subtitle"], sec["accent"])))
-            for tool in online_tools:
-                asset_name = f"online-{tool['id']}"
-                written_online.add(f"{asset_name}-{suffix}.svg")
-                svgs.append((
-                    asset_name,
-                    online_plate(p, mobile, tool["motif"], tool["title"], tool["summary"], tool["cta"], flip=tool["flip"], uid=tool["id"]),
-                ))
+            for stage in ("online", "owned", "contrib", "colophon"):
+                svgs.append((f"rule-{stage}", rule_band(p, stage, mobile)))
+            for kind in ("tool", "owned", "contrib"):
+                svgs.append((f"glyph-{kind}", item_glyph(p, kind, mobile)))
             for name, svg in svgs:
                 validate_svg(svg)
                 ET.fromstring(svg)
-                (target_dir / f"{name}-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
+                dest = target_dir / f"{name}-{suffix}.svg"
+                dest.write_text(svg, encoding="utf-8", newline="\n")
+                written.add(dest.name)
                 total_written += 1
-    for stale in target_dir.glob("online-*.svg"):
-        if stale.name not in written_online:
+
+    # Prune retired bulky or superseded SVG series so assets stay lean.
+    for prefix in ("band-", "online-", "stats-"):
+        for stale in target_dir.glob(f"{prefix}*.svg"):
+            if stale.name not in written:
+                stale.unlink()
+    projects_dir = target_dir / "projects"
+    if projects_dir.exists():
+        for stale in sorted(projects_dir.rglob("*.svg")):
             stale.unlink()
-    print(f"Generated {total_written} Emergence identity, band, online-triptych, stats, and activity SVGs.")
+        for directory in sorted((d for d in projects_dir.rglob("*") if d.is_dir()), reverse=True):
+            if not any(directory.iterdir()):
+                directory.rmdir()
+        if not any(projects_dir.iterdir()):
+            projects_dir.rmdir()
+    print(f"Generated {total_written} compact Emergence masthead, rule, glyph, stats, and activity SVGs.")
 
 
 if __name__ == "__main__":

@@ -70,10 +70,10 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertIn('href="https://github.com/Other/same"', rendered)
         self.assertIn('href="https://github.com/Other/same/pull/9"', rendered)
         self.assertNotIn('github.com/nisconder/same', rendered)
-        self.assertIn('projects/upstream/Other/same-dark.svg', rendered)
+        self.assertIn('assets/glyph-contrib-dark.svg', rendered)
         self.assertIn('贡献者 · 已核验 1 个合并 PR', rendered)
-        self.assertIn('自有非 Fork 仓库共 43 Stars', rendered)
-        self.assertIn('500 Stars', rendered)
+        self.assertIn('自有非 Fork <strong>43★</strong>', rendered)
+        self.assertIn('<code>500★</code> <code>30\u00a0Fork</code>', rendered)
         self.assertTrue(rendered.startswith('manual intro'))
         self.assertTrue(rendered.endswith('manual notes'))
 
@@ -93,9 +93,9 @@ class UpdateProfileTests(unittest.TestCase):
         source = '\n'.join('<!-- BEGIN:' + name + ' --><!-- END:' + name + ' -->' for name in ['stats', 'activity', 'projects'])
         with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
             rendered = update_readme(source, profile, calendar)
-        self.assertIn('assets/band-owned-dark.svg', rendered)
-        self.assertIn('assets/band-contrib-dark.svg', rendered)
-        self.assertLess(rendered.index('assets/band-owned-dark.svg'), rendered.index('assets/band-contrib-dark.svg'))
+        self.assertIn('assets/rule-owned-dark.svg', rendered)
+        self.assertIn('assets/rule-contrib-dark.svg', rendered)
+        self.assertLess(rendered.index('assets/rule-owned-dark.svg'), rendered.index('assets/rule-contrib-dark.svg'))
 
     def test_generated_sections_preserve_manual_content(self):
         source = 'manual badges\n<!-- BEGIN:stats -->\nold\n<!-- END:stats -->\nmanual notes'
@@ -176,20 +176,24 @@ class UpdateProfileTests(unittest.TestCase):
         with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
             rendered = update_readme(template, profile, calendar, config=config)
 
-        # Additions & updates appear across every dynamic block
+        # Additions & updates appear across every searchable native block & compact SVG mark
         self.assertIn('全页动态显影试验', rendered)
         self.assertIn('https://nisconder.pages.dev/new-lab/', rendered)
-        self.assertIn('assets/online-dyn-dark.svg', rendered)
+        self.assertIn('href="https://nisconder.pages.dev/dyn/"', rendered)
+        self.assertIn('Dynamic Signal', rendered)
         self.assertIn('Changed live 8086 desc', rendered)
+        self.assertIn('href="https://github.com/nisconder/8086-step-lab"', rendered)
         self.assertIn('href="https://github.com/nisconder/rust-probe"', rendered)
+        self.assertIn('assets/glyph-owned-dark.svg', rendered)
+        self.assertIn('assets/rule-colophon-dark.svg', rendered)
         self.assertIn('href="https://github.com/Acme/CoolRepo/pull/12"', rendered)
-        self.assertIn('42 位关注者', rendered)
-        self.assertIn('近一年 999 次贡献', rendered)
+        self.assertIn('关注者 <strong>42</strong>', rendered)
+        self.assertIn('近一年 <strong>999</strong> 次贡献', rendered)
         self.assertIn('常用语言：Rust · JavaScript。', rendered)
         self.assertEqual([r['name'] for r in select_more_repositories(profile, config)], ['8086-step-lab', 'rust-helper', 'pack-receipt'])
         self.assertIn('https://github.com/nisconder/rust-helper', rendered)
         # Archived/removed entries never appear as links
-        self.assertNotIn('online-xray', rendered)
+        self.assertNotIn('Paste X-Ray', rendered)
         self.assertNotIn('removed-more', rendered)
         self.assertNotIn('个人网站', rendered)
         self.assertEqual(summarize_languages(profile, limit=5), ['Rust', 'JavaScript'])
