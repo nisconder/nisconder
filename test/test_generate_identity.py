@@ -4,26 +4,37 @@ import unittest
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from generate_identity import PALETTES, activity, emergence, statistics
+from emergence_theme import PALETTES, validate_svg
+from generate_identity import ONLINE_PLATES, activity, emergence, online_plate, section_band, statistics
 
 
 class IdentityDataTests(unittest.TestCase):
-    def test_emergence_artwork_renders_desktop_and_portrait_mobile_variants(self):
+    def test_emergence_bands_and_online_plates_render_valid_variants(self):
         for palette in PALETTES.values():
             for mobile in (False, True):
                 raw = emergence(palette, mobile)
+                validate_svg(raw)
                 root = ET.fromstring(raw)
                 self.assertIn('0 0 440 ' if mobile else '0 0 1000 ', root.attrib['viewBox'])
-                self.assertIn('prefers-reduced-motion:reduce', raw)
                 texts = ' '.join(node.text or '' for node in root.iter('{http://www.w3.org/2000/svg}text'))
                 self.assertIn('nisconder', texts)
+
+                band_svg = section_band(palette, mobile, '02', '自有作品', '由 nisconder 原创开发与维护', 'vermilion')
+                validate_svg(band_svg)
+
+                for kind, title, summary, cta, flip in ONLINE_PLATES:
+                    plate = online_plate(palette, mobile, kind, title, summary, cta, flip=flip)
+                    validate_svg(plate)
+                    self.assertIn(title, plate)
 
     def test_stats_values_and_the_metric_scope_are_visible_in_all_variants(self):
         data = dict(snapshotDate='2026-11-08', user=dict(followers=321),
                     stats=dict(publicRepositories=15, originalStars=1234, originalForks=12))
         for palette in PALETTES.values():
             for mobile in (False, True):
-                root = ET.fromstring(statistics(palette, data, mobile))
+                svg = statistics(palette, data, mobile)
+                validate_svg(svg)
+                root = ET.fromstring(svg)
                 texts = [node.text for node in root.iter('{http://www.w3.org/2000/svg}text')]
                 for value in ['15', '1,234', '12', '321']:
                     self.assertIn(value, texts)
@@ -36,6 +47,8 @@ class IdentityDataTests(unittest.TestCase):
         data = dict(snapshotDate='2026-11-08', weeks=weeks)
         mobile = activity(PALETTES['light'], data, True)
         desktop = activity(PALETTES['light'], data, False)
+        validate_svg(mobile)
+        validate_svg(desktop)
         self.assertIn('26 次', mobile)
         self.assertIn('27 次贡献', desktop)
         self.assertIn('2026-11-08', mobile)

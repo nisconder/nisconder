@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="64" viewBox="0 0 1000 64" role="img" aria-labelledby="title desc">
+<title id="title">显影矩阵</title><desc id="desc">显影矩阵：公开仓库统计与年度贡献节律</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
+</style><path d="M0 12 H64 L50 48 H0 Z" fill="#e63a2a"/><text x="14" y="37" font-size="18" fill="#f4f0e8" font-weight="700" class="mono">04</text><text x="82" y="40" font-size="26" fill="#111318" font-weight="700">显影矩阵</text><text x="1000" y="38" font-size="15" fill="#5b6270" text-anchor="end">公开仓库统计与年度贡献节律</text><path d="M0 61h1000" stroke="#d5d0c3" stroke-width="1"/><path d="M0 61h76" stroke="#e63a2a" stroke-width="2.5"/></svg>

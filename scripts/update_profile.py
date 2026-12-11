@@ -1,4 +1,4 @@
-"""Render public GitHub snapshots into borderless SVGs and bounded README sections.
+"""Render public GitHub snapshots into Emergence SVGs and bounded README sections.
 
 No network calls: fetch_github_data.py supplies the validated public data first.
 """
@@ -11,32 +11,10 @@ from pathlib import Path
 import re
 
 import generate_identity
+import generate_projects
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_LIMIT = 6
-PROJECT_DISPLAY = json.loads((ROOT / 'data/project-display.json').read_text(encoding='utf-8'))
-
-
-def clean_text(value):
-    """Collapse metadata whitespace and strip XML-invalid control characters."""
-    value = '' if value is None else str(value)
-    value = ''.join(
-        char for char in value
-        if (ord(char) >= 32 and ord(char) not in (0xFFFE, 0xFFFF) and not 0xD800 <= ord(char) <= 0xDFFF)
-        or char in '\t\r\n'
-    )
-    return ' '.join(value.split())
-
-
-def display_copy(project):
-    full_name = project.get('fullName', project['name'])
-    fallback = {} if project.get('relationship') == 'contributor' else PROJECT_DISPLAY.get(project['name'], {})
-    entry = PROJECT_DISPLAY.get(full_name, fallback)
-    original = clean_text(project.get('description'))
-    reviewed = entry.get('descriptionSha256') == hashlib.sha256(original.encode()).hexdigest()
-    name = entry.get('title') or clean_text(project['name'])
-    description = entry.get('summary') if reviewed else original
-    return clean_text(name), clean_text(description) or '仓库暂无描述'
 
 
 def select_projects(profile, limit=PROJECT_LIMIT, featured=()):
@@ -96,32 +74,27 @@ def cache_asset_urls(readme, root=ROOT):
     return re.sub(r'(?<![A-Za-z0-9_/:.-])(?P<path>assets/[A-Za-z0-9_./-]+\.svg)(?:\?v=[A-Za-z0-9]+)?', version, readme)
 
 
-def _format_project_line(project):
-    title, description = display_copy(project)
+def _render_project_block(project):
+    title, description = generate_projects.display_copy(project)
     full_name = project.get('fullName', project['name'])
     contributed = project.get('relationship') == 'contributor'
-    display_label = full_name if contributed else title
-    url = html.escape(project['url'], quote=True)
-    language = clean_text(project.get('language')) or '未标注语言'
-    stars = project.get('stars', 0)
-    forks = project.get('forks', 0)
-    counts = f'{stars:,}★' if forks == 0 else f'{stars:,}★ · {forks:,} Fork'
-    safe_title = html.escape(display_label, quote=False)
-    safe_desc = html.escape(description.rstrip('。'), quote=False)
-    safe_lang = html.escape(language, quote=False)
-
+    label = title if title == full_name else f'{title}（{full_name}）'
+    role = '贡献者' if contributed else '自有项目'
     if contributed:
-        merged = project['contribution']['mergedPullRequests']
-        pr_links = ' · '.join(
-            f'<a href="{html.escape(pull["url"], quote=True)}" title="{html.escape(clean_text(pull["title"]), quote=True)}">#{pull["number"]}</a>'
+        role += f' · 已核验 {project["contribution"]["mergedPullRequests"]} 个合并 PR'
+    alt = f'{label}：{description} · {role} · {project["stars"]} Stars · {project["forks"]} Forks'
+    items = [
+        '<a href="' + html.escape(project['url'], quote=True) + '">\n'
+        + picture('projects/' + generate_projects.asset_key(project), alt) + '\n</a>'
+    ]
+    if contributed:
+        links = [
+            '<a href="' + html.escape(pull['url'], quote=True) + '" title="'
+            + html.escape(pull['title'], quote=True) + '">#' + str(pull['number']) + '</a>'
             for pull in project['contribution']['pullRequests']
-        )
-        return (
-            f'- <a href="{url}"><strong>{safe_title}</strong></a>'
-            f' · <code>{safe_lang}</code> · <code>{counts}</code>'
-            f' — {safe_desc}（贡献者 · 已核验 {merged} 个合并 PR：{pr_links}）'
-        )
-    return f'- <a href="{url}"><strong>{safe_title}</strong></a> · <code>{safe_lang}</code> · <code>{counts}</code> — {safe_desc}'
+        ]
+        items.append('<p align="right">已核验的合并贡献：' + ' · '.join(links) + '</p>')
+    return items
 
 
 def update_readme(readme, profile, contributions):
@@ -145,12 +118,16 @@ def update_readme(readme, profile, contributions):
 
     owned = [p for p in profile['projects'] if p.get('relationship') != 'contributor']
     contributed = [p for p in profile['projects'] if p.get('relationship') == 'contributor']
-    sections = []
+    blocks = []
     if owned:
-        sections.append('### 自有工具\n\n' + '\n'.join(_format_project_line(p) for p in owned))
+        blocks.append(picture('band-owned', '02 自有作品：由 nisconder 原创开发与维护。'))
+        for project in owned:
+            blocks.extend(_render_project_block(project))
     if contributed:
-        sections.append('### 上游贡献\n\n' + '\n'.join(_format_project_line(p) for p in contributed))
-    readme = replace_region(readme, 'projects', '\n\n'.join(sections) if sections else '暂无项目')
+        blocks.append(picture('band-contrib', '03 上游贡献：经 PR API 逐条核验的外部合并提交。'))
+        for project in contributed:
+            blocks.extend(_render_project_block(project))
+    readme = replace_region(readme, 'projects', '\n\n'.join(blocks) if blocks else '暂无项目')
     return cache_asset_urls(readme)
 
 
@@ -164,10 +141,11 @@ def main():
     profile['projects'] = select_projects(profile, featured=featured)
     profile_path.write_text(json.dumps(profile, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     generate_identity.main()
+    generate_projects.main(profile)
     readme_path = ROOT / 'README.md'
     readme = update_readme(readme_path.read_text(encoding='utf-8'), profile, contributions)
     readme_path.write_text(readme, encoding='utf-8', newline='\n')
-    print('Updated borderless SVGs, curated project list, and content-based image versions.')
+    print('Updated full-page Emergence SVGs, project strips, and content-based image versions.')
 
 
 if __name__ == '__main__':

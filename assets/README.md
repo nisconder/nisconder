@@ -1,21 +1,23 @@
-# Abstract Emergence SVG assets
+# Full-page Emergence SVG assets
 
-The profile uses three coordinated SVG modules rendered in desktop (`1000px` wide)
-and mobile (`440px` wide) layouts, for both light and dark GitHub themes
-(`emergence`, `stats`, `activity`).
+The entire profile shares a single "Emergence" (显影) visual language across
+cotton paper / obsidian void, carbon monolith, Klein cobalt (`#1b46e6` light /
+`#2e5bff` dark), and vermilion (`#e63a2a` light / `#ff4a3a` dark):
 
-- All SVGs are self-contained with zero `<script>`, `<foreignObject>`, remote
-  fonts, or external images, and respect `prefers-reduced-motion: reduce`.
-- `emergence` renders an abstract composition in cotton paper / obsidian void,
-  carbon monolith, Klein cobalt (`#1b46e6` light / `#2e5bff` dark), and
-  vermilion (`#e63a2a` light / `#ff4a3a` dark) with overprint strata and
-  split-register typography (`nisconder`). Mobile uses a portrait composition.
-- `stats` displays public repositories, owned non-Fork Stars/Forks, followers,
-  and the snapshot date.
-- `activity` renders a 53-week (desktop) / 26-week (mobile) dot matrix in the
-  same cobalt-to-vermilion chromatic scale from saved GitHub GraphQL data.
-- Curated project listings and verified upstream PR links are rendered directly
-  as Markdown inside `<!-- BEGIN:projects -->` by `scripts/update_profile.py`.
+- `emergence`: top abstract poster composition with modulated halftone field,
+  overprint strata, and diagonal split-mask `nisconder` typography (portrait
+  composition on mobile).
+- `band-{online,owned,contrib,colophon}`: borderless index dividers (`01`–`04`).
+- `online-{8086,xray,receipt}`: alternating left/right editorial triptych for
+  browser-local tools, each with its own abstract Emergence graphic.
+- `projects/*`: borderless progressive Emergence strips (`01`–`04`) for owned
+  tools, and dual-plane interlocking overprint strips (`projects/upstream/*`) for
+  verified upstream contributions.
+- `stats` & `activity`: Swiss colophon telemetry and cobalt-to-vermilion dot
+  matrix anchored by a closing overprint horizon.
+
+All SVGs are self-contained (`<script>`/`<foreignObject>`/`<image>` forbidden)
+with desktop (`1000px`) and mobile (`440px`) variants in light and dark themes.
 
 Regenerate using Python's standard library:
 

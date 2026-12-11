@@ -1,0 +1,180 @@
+"""Shared palette, typography, text-wrapping, and halftone helpers for Emergence SVGs."""
+from __future__ import annotations
+
+import html
+import math
+import re
+import unicodedata
+import xml.etree.ElementTree as ET
+
+PALETTES = {
+    "dark": dict(
+        ground="#101521",
+        monolith="#06080d",
+        surface="#141a28",
+        ink="#f4f0e8",
+        muted="#8e98ab",
+        rule="#273042",
+        cobalt="#2e5bff",
+        cobalt_hi="#6286ff",
+        vermilion="#ff4a3a",
+        overprint="#b62e6a",
+        grain="#2b364d",
+        levels=["#181e2c", "#223b8c", "#2e5bff", "#a33c7c", "#ff4a3a"],
+    ),
+    "light": dict(
+        ground="#f6f3eb",
+        monolith="#111318",
+        surface="#efebe0",
+        ink="#111318",
+        muted="#5b6270",
+        rule="#d5d0c3",
+        cobalt="#1b46e6",
+        cobalt_hi="#4e74ff",
+        vermilion="#e63a2a",
+        overprint="#9e2458",
+        grain="#cbc5b7",
+        levels=["#e6e1d6", "#a7b9f8", "#2d55ee", "#9b336b", "#e63a2a"],
+    ),
+}
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def clean_text(value):
+    """Collapse metadata whitespace and strip XML-invalid control characters."""
+    value = "" if value is None else str(value)
+    value = "".join(
+        char for char in value
+        if (ord(char) >= 32 and ord(char) not in (0xFFFE, 0xFFFF) and not 0xD800 <= ord(char) <= 0xDFFF)
+        or char in "\t\r\n"
+    )
+    return " ".join(value.split())
+
+
+def text_width(value, size):
+    """Conservative width estimator requiring no font metrics or rasterizer."""
+    return sum(
+        0 if unicodedata.combining(char) else size * (1.05 if ord(char) > 0x2FFF else 0.64)
+        for char in value
+    )
+
+
+def fit_text(value, size, max_width):
+    value = clean_text(value)
+    if text_width(value, size) <= max_width:
+        return value
+    while value and text_width(value.rstrip() + "…", size) > max_width:
+        value = value[:-1]
+    return value.rstrip() + "…"
+
+
+def wrap_text(value, size, max_width, max_lines=2):
+    remaining, lines = clean_text(value), []
+    while remaining and len(lines) < max_lines:
+        if text_width(remaining, size) <= max_width:
+            lines.append(remaining)
+            break
+        if len(lines) == max_lines - 1:
+            lines.append(fit_text(remaining, size, max_width))
+            break
+        length = 0
+        while length < len(remaining) and text_width(remaining[: length + 1], size) <= max_width:
+            length += 1
+        space = remaining.rfind(" ", 0, length + 1)
+        if space >= max(1, length // 2):
+            length = space
+        lines.append(remaining[:length].rstrip())
+        remaining = remaining[length:].lstrip()
+    return lines
+
+
+def text(x, y, value, size=16, fill="ink", *, p, anchor=None, weight=None, spacing=None, cls=""):
+    attrs = f'x="{x}" y="{y}" font-size="{size}" fill="{p.get(fill, fill)}"'
+    if anchor:
+        attrs += f' text-anchor="{anchor}"'
+    if weight:
+        attrs += f' font-weight="{weight}"'
+    if spacing is not None:
+        attrs += f' letter-spacing="{spacing}"'
+    if cls:
+        attrs += f' class="{cls}"'
+    return f"<text {attrs}>{esc(value)}</text>"
+
+
+def wrap_svg(width, height, name, description, content, css=""):
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">\n'
+        f'<title id="title">{esc(name)}</title><desc id="desc">{esc(description)}</desc>\n'
+        f"<style>\n"
+        f"text{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}}\n"
+        f".mono{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}\n"
+        f"{css}\n"
+        f"@media(prefers-reduced-motion:reduce){{.kinetic,.kinetic *{{animation:none!important}}}}\n"
+        f"</style>{content}</svg>"
+    )
+
+
+def halftone_field(w, h, p, *, cx, cy, max_r, cols, rows, x_offset=0.0, y_offset=0.0):
+    """Modulated halftone dots visualizing latent-to-visible emergence."""
+    dots = []
+    dx = w / cols
+    dy = h / rows
+    for ix in range(cols):
+        for iy in range(rows):
+            x = x_offset + (ix + 0.5) * dx
+            y = y_offset + (iy + 0.5) * dy
+            dist = math.hypot((x - cx) * 0.85, y - cy)
+            wave = 0.5 + 0.5 * math.cos(dist * 0.028 - ix * 0.14)
+            falloff = max(0.0, 1.0 - dist / max_r)
+            radius = 0.7 + 3.5 * (falloff ** 1.15) * (0.35 + 0.65 * wave)
+            if radius < 0.85:
+                continue
+            use_cobalt = falloff > 0.45 and (ix + iy) % 3 == 0
+            color = p["cobalt_hi"] if use_cobalt else p["grain"]
+            opacity = 0.24 + 0.52 * falloff
+            dots.append(
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="{color}" opacity="{opacity:.2f}"/>'
+            )
+    return "".join(dots)
+
+
+def reg_mark(x, y, color):
+    return f'<path d="M{x-6} {y}h12M{x} {y-6}v12" stroke="{color}" stroke-width="1" opacity="0.5"/>'
+
+
+def validate_svg(source):
+    root = ET.fromstring(source)
+    width, height = map(float, root.attrib["viewBox"].split()[2:])
+    assert "prefers-reduced-motion:reduce" in source
+
+    def visit(node, tx=0.0, ty=0.0):
+        tag = node.tag.rsplit("}", 1)[-1]
+        assert tag.lower() not in {"script", "foreignobject", "image"}
+        assert not any(
+            key.rsplit("}", 1)[-1].lower() == "href" or key.lower().startswith("on")
+            for key in node.attrib
+        )
+        if tag == "style":
+            assert "url(" not in (node.text or "")
+        transform = node.attrib.get("transform", "")
+        match = re.fullmatch(r"translate\(([-\d.]+)[ ,]+([-\d.]+)\)", transform)
+        if match:
+            tx += float(match[1])
+            ty += float(match[2])
+        if tag == "text":
+            x = float(node.attrib.get("x", 0)) + tx
+            y = float(node.attrib.get("y", 0)) + ty
+            size = float(node.attrib["font-size"])
+            extent = text_width("".join(node.itertext()), size)
+            anchor = node.attrib.get("text-anchor")
+            left = x - extent if anchor == "end" else x - extent / 2 if anchor == "middle" else x
+            assert left >= -2 and left + extent <= width + 2, (node.text, left, extent, width)
+            assert y - size >= -2 and y + size * 0.35 <= height + 2, (node.text, y, height)
+        for child in node:
+            visit(child, tx, ty)
+
+    visit(root)

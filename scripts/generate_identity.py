@@ -1,115 +1,38 @@
-"""Abstract 'Emergence' (显影) artwork, colophon stats, and chromatic activity SVGs.
+"""Abstract 'Emergence' (显影) artwork, section bands, online triptych, stats, and activity SVGs.
 
 Standard library only. Reads normalized GitHub snapshot JSON without network calls.
 """
 from __future__ import annotations
 
 from datetime import date
-import html
 import json
-import math
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from emergence_theme import (
+    PALETTES,
+    fit_text,
+    halftone_field,
+    reg_mark,
+    text,
+    validate_svg,
+    wrap_svg,
+    wrap_text,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
-PALETTES = {
-    "dark": dict(
-        ground="#101521",
-        monolith="#06080d",
-        ink="#f4f0e8",
-        muted="#8e98ab",
-        rule="#273042",
-        cobalt="#2e5bff",
-        cobalt_hi="#6286ff",
-        vermilion="#ff4a3a",
-        overprint="#b62e6a",
-        grain="#2b364d",
-        levels=["#181e2c", "#223b8c", "#2e5bff", "#a33c7c", "#ff4a3a"],
-    ),
-    "light": dict(
-        ground="#f6f3eb",
-        monolith="#111318",
-        ink="#111318",
-        muted="#5b6270",
-        rule="#d5d0c3",
-        cobalt="#1b46e6",
-        cobalt_hi="#4e74ff",
-        vermilion="#e63a2a",
-        overprint="#9e2458",
-        grain="#cbc5b7",
-        levels=["#e6e1d6", "#a7b9f8", "#2d55ee", "#9b336b", "#e63a2a"],
-    ),
-}
-
-
-def esc(value):
-    return html.escape(str(value), quote=True)
-
-
-def text(x, y, value, size=14, fill="ink", *, p, anchor=None, weight=None, spacing=None, cls=""):
-    attrs = f'x="{x}" y="{y}" font-size="{size}" fill="{p.get(fill, fill)}"'
-    if anchor:
-        attrs += f' text-anchor="{anchor}"'
-    if weight:
-        attrs += f' font-weight="{weight}"'
-    if spacing is not None:
-        attrs += f' letter-spacing="{spacing}"'
-    if cls:
-        attrs += f' class="{cls}"'
-    return f'<text {attrs}>{esc(value)}</text>'
-
-
-def wrap(width, height, name, description, content, css=""):
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">\n'
-        f'<title id="title">{esc(name)}</title><desc id="desc">{esc(description)}</desc>\n'
-        f'<style>\n'
-        f"text{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}}\n"
-        f".mono{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}\n"
-        f"{css}\n"
-        f"@media(prefers-reduced-motion:reduce){{.kinetic,.kinetic *{{animation:none!important}}}}\n"
-        f'</style>{content}</svg>'
-    )
-
-
-def _halftone_field(w, h, p, *, cx, cy, max_r, cols, rows):
-    """Generate a mathematically modulated halftone field representing latent-to-visible emergence."""
-    dots = []
-    dx = w / cols
-    dy = h / rows
-    for ix in range(cols):
-        for iy in range(rows):
-            x = (ix + 0.5) * dx
-            y = (iy + 0.5) * dy
-            dist = math.hypot((x - cx) * 0.85, y - cy)
-            wave = 0.5 + 0.5 * math.cos(dist * 0.028 - ix * 0.14)
-            falloff = max(0.0, 1.0 - dist / max_r)
-            radius = 0.7 + 3.6 * (falloff ** 1.15) * (0.35 + 0.65 * wave)
-            if radius < 0.85:
-                continue
-            use_cobalt = falloff > 0.45 and (ix + iy) % 3 == 0
-            color = p["cobalt_hi"] if use_cobalt else p["grain"]
-            opacity = 0.25 + 0.55 * falloff
-            dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius:.2f}" fill="{color}" opacity="{opacity:.2f}"/>')
-    return "".join(dots)
-
-
-def _reg_mark(x, y, color):
-    return f'<path d="M{x-6} {y}h12M{x} {y-6}v12" stroke="{color}" stroke-width="1" opacity="0.5"/>'
 
 
 def emergence(p, mobile=False):
-    """Original abstract artwork on the theme of Emergence (显影)."""
+    """Original hero artwork on the theme of Emergence (显影)."""
     if mobile:
         w, h = 440, 490
-        field = _halftone_field(w, h, p, cx=275, cy=210, max_r=310, cols=18, rows=20)
+        field = halftone_field(w, h, p, cx=275, cy=210, max_r=310, cols=18, rows=20)
         strata = "".join(
             f'<path d="M120 {138 + i * 11} L410 {108 + i * 11}" stroke="#f4f0e8" stroke-width="1.1" opacity="0.26"/>'
             for i in range(14)
         )
-        # Mobile composition: towering diagonal monolith cut by a glowing cobalt disc and vermilion prism.
         monolith_path = "M204 20 H368 L308 490 H144 Z"
         outside_path = f"M0 0 H{w} V{h} H0 Z {monolith_path}"
         disc_cx, disc_cy, disc_r = 285, 190, 152
@@ -154,12 +77,12 @@ def emergence(p, mobile=False):
   <text x="34" y="419" font-size="58" font-weight="800" letter-spacing="-2.4" fill="#f4f0e8">nisconder</text>
 </g>
 <circle cx="348" cy="406" r="5" fill="{p['vermilion']}"/>
-{_reg_mark(24, 24, p['muted'])}{_reg_mark(w-24, h-24, p['muted'])}
+{reg_mark(24, 24, p['muted'])}{reg_mark(w-24, h-24, p['muted'])}
 </g>'''
-        return wrap(w, h, "nisconder — 显影", "抽象构成作品：潜影点阵、群青圆面、黑石立面与朱红切片叠印交汇，在交界处完成显影。", content, css)
+        return wrap_svg(w, h, "nisconder — 显影", "抽象构成作品：潜影点阵、群青圆面、黑石立面与朱红切片叠印交汇，在交界处完成显影。", content, css)
 
     w, h = 1000, 430
-    field = _halftone_field(w, h, p, cx=600, cy=210, max_r=540, cols=36, rows=16)
+    field = halftone_field(w, h, p, cx=600, cy=210, max_r=540, cols=36, rows=16)
     strata = "".join(
         f'<path d="M460 {70 + i * 16} L920 {18 + i * 16}" stroke="#f4f0e8" stroke-width="1.15" opacity="0.30"/>'
         for i in range(20)
@@ -209,9 +132,9 @@ def emergence(p, mobile=False):
   <text x="62" y="324" font-size="94" font-weight="800" letter-spacing="-3.8" fill="#f4f0e8">nisconder</text>
 </g>
 <circle cx="520" cy="306" r="7" fill="{p['vermilion']}"/>
-{_reg_mark(28, 28, p['muted'])}{_reg_mark(w-28, h-28, p['muted'])}
+{reg_mark(28, 28, p['muted'])}{reg_mark(w-28, h-28, p['muted'])}
 </g>'''
-    return wrap(
+    return wrap_svg(
         w,
         h,
         "nisconder — 显影",
@@ -219,6 +142,151 @@ def emergence(p, mobile=False):
         content,
         css,
     )
+
+
+def section_band(p, mobile, index_label, title, subtitle, accent="cobalt"):
+    """Borderless Swiss-editorial section header continuing the Emergence overprint motif."""
+    w, h = (440, 56) if mobile else (1000, 64)
+    if mobile:
+        content = (
+            f'<path d="M0 10 H48 L38 42 H0 Z" fill="{p[accent]}"/>'
+            + text(10, 32, index_label, 16, "#f4f0e8", p=p, weight=700, cls="mono")
+            + text(62, 34, title, 23, "ink", p=p, weight=700)
+            + f'<path d="M0 {h - 3}h{w}" stroke="{p["rule"]}" stroke-width="1"/>'
+            + f'<path d="M0 {h - 3}h56" stroke="{p[accent]}" stroke-width="2.5"/>'
+        )
+    else:
+        content = (
+            f'<path d="M0 12 H64 L50 48 H0 Z" fill="{p[accent]}"/>'
+            + text(14, 37, index_label, 18, "#f4f0e8", p=p, weight=700, cls="mono")
+            + text(82, 40, title, 26, "ink", p=p, weight=700)
+            + text(w, 38, subtitle, 15, "muted", p=p, anchor="end")
+            + f'<path d="M0 {h - 3}h{w}" stroke="{p["rule"]}" stroke-width="1"/>'
+            + f'<path d="M0 {h - 3}h76" stroke="{p[accent]}" stroke-width="2.5"/>'
+        )
+    return wrap_svg(w, h, title, f"{title}：{subtitle}", content)
+
+
+ONLINE_PLATES = [
+    (
+        "8086",
+        "8086 Step Lab",
+        "离线 16 位汇编实验，单步、回退并观察寄存器、标志与栈顺序。",
+        "浏览器实验 ↗",
+        False,
+    ),
+    (
+        "xray",
+        "Paste X-Ray",
+        "显影粘贴文本中的零宽字符、双向控制符、异常空白与隐藏 HTML。",
+        "浏览器显影 ↗",
+        True,
+    ),
+    (
+        "receipt",
+        "Pack Receipt",
+        "本地拆解对比两个 npm tarball 归档的文件树与增删差异。",
+        "浏览器比对 ↗",
+        False,
+    ),
+]
+
+
+def _online_artwork(p, kind, w, h, *, mobile=False):
+    """Render distinct abstract Emergence compositions for each browser tool plate."""
+    if kind == "8086":
+        # Stepped cobalt & bone strata emerging through a diagonal monolith cut.
+        cx, cy, r = (w * 0.66, h * 0.52, h * 0.58)
+        mono = f"M{w * 0.16:.0f} 0 H{w * 0.86:.0f} L{w * 0.68:.0f} {h} H{w * 0.04:.0f} Z"
+        bars = "".join(
+            f'<rect x="{w * 0.24 + i * 10:.0f}" y="{18 + i * (14 if mobile else 21)}" '
+            f'width="{w * (0.42 - i * 0.04):.0f}" height="{6 if mobile else 8}" rx="1.5" '
+            f'fill="{p["cobalt_hi"] if i % 2 == 0 else "#f4f0e8"}" opacity="{0.35 + i * 0.11:.2f}"/>'
+            for i in range(6)
+        )
+        return (
+            f'<defs><clipPath id="oa-{kind}"><rect width="{w}" height="{h}" rx="12"/></clipPath>'
+            f'<clipPath id="om-{kind}"><path d="{mono}"/></clipPath></defs>'
+            f'<g clip-path="url(#oa-{kind})">'
+            f'<rect width="{w}" height="{h}" fill="{p["surface"]}"/>'
+            f'{halftone_field(w, h, p, cx=w * 0.5, cy=h * 0.5, max_r=w * 0.8, cols=14, rows=7)}'
+            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="{p["cobalt"]}" opacity="0.9"/>'
+            f'<path d="{mono}" fill="{p["monolith"]}"/>'
+            f'<g clip-path="url(#om-{kind})"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="{p["cobalt"]}" opacity="0.32"/>{bars}</g>'
+            f'<path d="M0 {h * 0.72:.0f} L{w} {h * 0.54:.0f}" stroke="{p["vermilion"]}" stroke-width="3"/>'
+            f'</g>'
+        )
+    if kind == "xray":
+        # Calm field pierced by a glowing vermilion slit revealing dense hidden matrix.
+        slit = f"M{w * 0.44:.0f} 0 H{w * 0.64:.0f} L{w * 0.56:.0f} {h} H{w * 0.36:.0f} Z"
+        dense = halftone_field(w, h, p, cx=w * 0.5, cy=h * 0.5, max_r=w * 0.65, cols=20, rows=10)
+        veil = "".join(
+            f'<path d="M{w * 0.15:.0f} {14 + i * (15 if mobile else 22)} H{w * 0.85:.0f}" stroke="#f4f0e8" stroke-width="1.2" opacity="0.45"/>'
+            for i in range(7)
+        )
+        return (
+            f'<defs><clipPath id="oa-{kind}"><rect width="{w}" height="{h}" rx="12"/></clipPath>'
+            f'<clipPath id="os-{kind}"><path d="{slit}"/></clipPath></defs>'
+            f'<g clip-path="url(#oa-{kind})">'
+            f'<rect width="{w}" height="{h}" fill="{p["ground"]}"/>'
+            f'<circle cx="{w * 0.32:.0f}" cy="{h * 0.5:.0f}" r="{h * 0.62:.0f}" fill="none" stroke="{p["rule"]}" stroke-width="1"/>'
+            f'<path d="{slit}" fill="{p["vermilion"]}" opacity="0.92"/>'
+            f'<g clip-path="url(#os-{kind})">{dense}{veil}</g>'
+            f'<circle cx="{w * 0.72:.0f}" cy="{h * 0.32:.0f}" r="{10 if mobile else 14}" fill="{p["cobalt"]}"/>'
+            f'</g>'
+        )
+    # receipt: two misregistered cobalt & carbon planes with a vivid vermilion delta seam.
+    seam_x = w * 0.48
+    ticks = "".join(
+        f'<path d="M{seam_x - 14:.0f} {16 + i * (14 if mobile else 20)} H{seam_x + 18:.0f}" '
+        f'stroke="{p["vermilion"] if i % 2 == 0 else "#f4f0e8"}" stroke-width="2.2"/>'
+        for i in range(6)
+    )
+    return (
+        f'<defs><clipPath id="oa-{kind}"><rect width="{w}" height="{h}" rx="12"/></clipPath></defs>'
+        f'<g clip-path="url(#oa-{kind})">'
+        f'<rect width="{w}" height="{h}" fill="{p["surface"]}"/>'
+        f'<rect x="{w * 0.08:.0f}" y="{h * 0.14:.0f}" width="{w * 0.48:.0f}" height="{h * 0.72:.0f}" rx="4" fill="{p["cobalt"]}" opacity="0.9"/>'
+        f'<rect x="{w * 0.40:.0f}" y="{h * 0.22:.0f}" width="{w * 0.50:.0f}" height="{h * 0.68:.0f}" rx="4" fill="{p["monolith"]}" opacity="0.92"/>'
+        f'<rect x="{w * 0.40:.0f}" y="{h * 0.22:.0f}" width="{w * 0.16:.0f}" height="{h * 0.64:.0f}" fill="{p["overprint"]}" opacity="0.58"/>'
+        f'{ticks}'
+        f'</g>'
+    )
+
+
+def online_plate(p, mobile, kind, title, summary, cta, *, flip=False):
+    """Alternating editorial plate for browser tools."""
+    if mobile:
+        w, h = 440, 256
+        art = _online_artwork(p, kind, w, 114, mobile=True)
+        lines = wrap_text(summary, 18, 424, max_lines=2)
+        body = [
+            art,
+            text(4, 152, fit_text(title, 25, 320), 25, "ink", p=p, weight=750),
+            text(w - 4, 150, cta, 16, "vermilion" if kind == "xray" else "cobalt_hi" if p["ground"].startswith("#1") else "cobalt", p=p, anchor="end", weight=600),
+        ]
+        for idx, line in enumerate(lines):
+            body.append(text(4, 186 + idx * 27, line, 18, "muted", p=p))
+        body.append(f'<path d="M0 {h - 1}h{w}" stroke="{p["rule"]}" stroke-width="1"/>')
+        return wrap_svg(w, h, title, summary, "".join(body))
+
+    w, h = 1000, 178
+    art_w, art_h = 340, 154
+    art_x = w - art_w if flip else 0
+    txt_x = 8 if flip else 376
+    txt_max = 588
+    art = f'<g transform="translate({art_x} 12)">{_online_artwork(p, kind, art_w, art_h, mobile=False)}</g>'
+    lines = wrap_text(summary, 19, txt_max, max_lines=2)
+    cta_color = "vermilion" if kind == "xray" else ("cobalt_hi" if p["ground"].startswith("#1") else "cobalt")
+    body = [
+        art,
+        text(txt_x, 54, fit_text(title, 28, 430), 28, "ink", p=p, weight=750),
+        text(txt_x + txt_max, 52, cta, 16, cta_color, p=p, anchor="end", weight=600),
+    ]
+    for idx, line in enumerate(lines):
+        body.append(text(txt_x, 94 + idx * 30, line, 19, "muted", p=p))
+    body.append(f'<path d="M0 {h - 1}h{w}" stroke="{p["rule"]}" stroke-width="1"/>')
+    return wrap_svg(w, h, title, summary, "".join(body))
 
 
 def statistics(p, data, mobile=False):
@@ -240,8 +308,8 @@ def statistics(p, data, mobile=False):
             content.append(f'<circle cx="{x + 4}" cy="{y - 8}" r="3.5" fill="{p[accent]}"/>')
             content.append(text(x + 16, y, f"{value:,}", 24, p=p, weight=700, cls="mono"))
             content.append(text(x + 16, y + 19, label, 13, "muted", p=p))
-        content.append(text(2, 120, f'非 Fork 自有仓库 · {data["snapshotDate"]}', 12, "muted", p=p, cls="mono"))
-        return wrap(
+        content.append(text(2, 124, f'非 Fork 自有仓库 · {data["snapshotDate"]}', 12, "muted", p=p, cls="mono"))
+        return wrap_svg(
             w,
             h,
             "GitHub 公开数据",
@@ -249,7 +317,7 @@ def statistics(p, data, mobile=False):
             "".join(content),
         )
 
-    w, h = 1000, 78
+    w, h = 1000, 82
     content = []
     for index, (value, label, accent) in enumerate(values):
         x = index * 184
@@ -260,7 +328,7 @@ def statistics(p, data, mobile=False):
         content.append(text(x, 62, label, 14, "muted", p=p))
     content.append(text(w, 36, "自有非 Fork 仓库", 13, "muted", p=p, anchor="end"))
     content.append(text(w, 58, data["snapshotDate"], 13, "muted", p=p, anchor="end", cls="mono"))
-    return wrap(
+    return wrap_svg(
         w,
         h,
         "GitHub 公开数据",
@@ -275,7 +343,7 @@ def activity(p, data, mobile=False):
     level_keys = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 
     if mobile:
-        w, h = 440, 152
+        w, h = 440, 174
         pitch, radius, row_pitch = 16.4, 4.7, 14
         x0 = (w - (len(weeks) - 1) * pitch) / 2
         y0 = 40
@@ -287,9 +355,14 @@ def activity(p, data, mobile=False):
         ]
         for idx, color in enumerate(p["levels"]):
             content.append(f'<circle cx="{legend_x + idx * 14}" cy="13" r="4" fill="{color}"/>')
-        footer_size = 12
+        closing = (
+            f'<path d="M0 {h - 10} H{w}" stroke="{p["rule"]}" stroke-width="1"/>'
+            f'<path d="M290 {h - 14} L440 {h - 28} V{h} H270 Z" fill="{p["cobalt"]}" opacity="0.85"/>'
+            f'<path d="M350 {h - 16} L440 {h - 24} V{h} H332 Z" fill="{p["vermilion"]}" opacity="0.88"/>'
+        )
+        footer_y, footer_size = h - 18, 12
     else:
-        w, h = 1000, 166
+        w, h = 1000, 192
         pitch, radius, row_pitch = 18.5, 5.0, 15
         x0 = (w - (len(weeks) - 1) * pitch) / 2
         y0 = 44
@@ -301,7 +374,13 @@ def activity(p, data, mobile=False):
         ]
         for idx, color in enumerate(p["levels"]):
             content.append(f'<circle cx="{legend_x + idx * 16}" cy="15" r="4.5" fill="{color}"/>')
-        footer_size = 12
+        closing = (
+            f'<path d="M0 {h - 12} H{w}" stroke="{p["rule"]}" stroke-width="1"/>'
+            f'<path d="M710 {h - 18} L1000 {h - 40} V{h} H680 Z" fill="{p["cobalt"]}" opacity="0.85"/>'
+            f'<path d="M845 {h - 22} L1000 {h - 34} V{h} H815 Z" fill="{p["vermilion"]}" opacity="0.90"/>'
+            f'<path d="M845 {h - 22} L930 {h - 28} V{h} H815 Z" fill="{p["overprint"]}" opacity="0.72"/>'
+        )
+        footer_y, footer_size = h - 22, 12
 
     for col, week in enumerate(weeks):
         for day in week["contributionDays"]:
@@ -314,8 +393,9 @@ def activity(p, data, mobile=False):
                 f'<title>{day["date"]}: {day["contributionCount"]} contributions</title></circle>'
             )
 
-    content.append(text(2, h - 5, data["snapshotDate"], footer_size, "muted", p=p, cls="mono"))
-    return wrap(
+    content.append(text(2, footer_y, data["snapshotDate"], footer_size, "muted", p=p, cls="mono"))
+    content.append(closing)
+    return wrap_svg(
         w,
         h,
         "Nisconder 的贡献显影",
@@ -329,17 +409,29 @@ def main():
     profile = json.loads((ROOT / "data/github-profile.json").read_text(encoding="utf-8-sig"))
     assert sum(d["contributionCount"] for w in data["weeks"] for d in w["contributionDays"]) == data["totalContributions"]
     ASSETS.mkdir(exist_ok=True)
+    bands = [
+        ("online", "01", "在线显影", "浏览器本地运行，无需安装", "cobalt"),
+        ("owned", "02", "自有作品", "由 nisconder 原创开发与维护", "vermilion"),
+        ("contrib", "03", "上游贡献", "经 PR API 逐条核验的外部合并提交", "cobalt"),
+        ("colophon", "04", "显影矩阵", "公开仓库统计与年度贡献节律", "vermilion"),
+    ]
     for mode, p in PALETTES.items():
         for mobile in (False, True):
             suffix = ("mobile-" if mobile else "") + mode
-            for name, svg in (
+            svgs = [
                 ("emergence", emergence(p, mobile)),
                 ("stats", statistics(p, profile, mobile)),
                 ("activity", activity(p, data, mobile)),
-            ):
+            ]
+            for slug, idx_label, title, subtitle, accent in bands:
+                svgs.append((f"band-{slug}", section_band(p, mobile, idx_label, title, subtitle, accent)))
+            for kind, title, summary, cta, flip in ONLINE_PLATES:
+                svgs.append((f"online-{kind}", online_plate(p, mobile, kind, title, summary, cta, flip=flip)))
+            for name, svg in svgs:
+                validate_svg(svg)
                 ET.fromstring(svg)
                 (ASSETS / f"{name}-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
-    print("Generated 12 Emergence SVGs (emergence, stats, activity); contribution counts reconcile.")
+    print("Generated 40 Emergence identity, band, online-triptych, stats, and activity SVGs.")
 
 
 if __name__ == "__main__":
