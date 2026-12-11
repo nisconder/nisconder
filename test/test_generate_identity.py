@@ -6,11 +6,11 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from emergence_theme import PALETTES, validate_svg
-from generate_identity import activity, emergence, item_glyph, main as generate_identity_main, rule_band, statistics
+from generate_identity import activity, emergence, main as generate_identity_main, statistics
 
 
 class IdentityDataTests(unittest.TestCase):
-    def test_emergence_rules_glyphs_render_valid_variants(self):
+    def test_emergence_renders_quiet_archival_variants(self):
         for palette in PALETTES.values():
             for mobile in (False, True):
                 raw = emergence(palette, mobile, login='dynamic-user')
@@ -19,11 +19,6 @@ class IdentityDataTests(unittest.TestCase):
                 self.assertIn('0 0 440 ' if mobile else '0 0 1000 ', root.attrib['viewBox'])
                 texts = ' '.join(node.text or '' for node in root.iter('{http://www.w3.org/2000/svg}text'))
                 self.assertIn('dynamic-user', texts)
-
-                for stage in ('online', 'owned', 'contrib', 'colophon'):
-                    validate_svg(rule_band(palette, stage, mobile))
-                for kind in ('tool', 'owned', 'contrib'):
-                    validate_svg(item_glyph(palette, kind, mobile))
 
     def test_stats_values_and_the_metric_scope_are_visible_in_all_variants(self):
         data = dict(snapshotDate='2026-11-08', user=dict(followers=321),
@@ -51,7 +46,7 @@ class IdentityDataTests(unittest.TestCase):
         self.assertIn('27 次贡献', desktop)
         self.assertIn('2026-11-08', mobile)
 
-    def test_main_generates_compact_set_and_prunes_retired_bulky_svgs(self):
+    def test_main_generates_archival_set_and_prunes_retired_svgs(self):
         profile = {
             'snapshotDate': '2026-12-12',
             'user': {'login': 'nisconder', 'followers': 9},
@@ -65,17 +60,18 @@ class IdentityDataTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             assets_dir = Path(directory)
             (assets_dir / 'band-online-dark.svg').write_text('<svg/>', encoding='utf-8')
-            (assets_dir / 'online-8086-dark.svg').write_text('<svg/>', encoding='utf-8')
+            (assets_dir / 'rule-online-dark.svg').write_text('<svg/>', encoding='utf-8')
+            (assets_dir / 'glyph-tool-dark.svg').write_text('<svg/>', encoding='utf-8')
             (assets_dir / 'projects' / 'upstream' / 'Foo').mkdir(parents=True)
             (assets_dir / 'projects' / 'upstream' / 'Foo' / 'Bar-dark.svg').write_text('<svg/>', encoding='utf-8')
 
             generate_identity_main(profile=profile, contributions=contributions, assets_dir=assets_dir)
 
             self.assertTrue((assets_dir / 'emergence-dark.svg').exists())
-            self.assertTrue((assets_dir / 'rule-online-dark.svg').exists())
-            self.assertTrue((assets_dir / 'glyph-tool-dark.svg').exists())
+            self.assertTrue((assets_dir / 'activity-dark.svg').exists())
             self.assertFalse((assets_dir / 'band-online-dark.svg').exists())
-            self.assertFalse((assets_dir / 'online-8086-dark.svg').exists())
+            self.assertFalse((assets_dir / 'rule-online-dark.svg').exists())
+            self.assertFalse((assets_dir / 'glyph-tool-dark.svg').exists())
             self.assertFalse((assets_dir / 'projects').exists())
 
 

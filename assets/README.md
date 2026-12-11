@@ -1,18 +1,14 @@
-# Compact Emergence SVG assets
+# Archival Emergence SVG assets
 
-The entire profile shares a single "Emergence" (显影) visual system while keeping
-all names, summaries, counts, and navigation links in native searchable Markdown/HTML:
+Restrained darkroom-inspired SVGs pairing uncoated paper / graphite tone, a
+latent-to-developed exposure split, and a hairline registration mark:
 
-- `emergence`: compact monograph masthead (`1000x184` desktop, `440x168` mobile)
-  with modulated halftone field, Klein cobalt disc, carbon monolith cut,
-  vermilion overprint slash, and split-mask typography.
-- `rule-{online,owned,contrib,colophon}`: lightweight progressive Emergence
-  horizon dividers (`1000x16` desktop, `440x12` mobile) carried beneath section
-  headings below the fold.
-- `glyph-{tool,owned,contrib}`: micro `20x14` reusable Emergence specimen marks
-  inline with list entries (`alt=""`, browser-cached once per role).
-- `activity`: compact cobalt-to-vermilion dot matrix anchored by a closing
-  overprint horizon (paired with searchable native telemetry counts).
+- `emergence`: quiet monograph masthead (`1000x146` desktop, `440x126` mobile)
+  where stippled latent grain develops into a matte carbon plate crossed by a
+  single registration hairline.
+- `activity`: matching contribution exposure matrix (`1000x160` desktop,
+  `440x146` mobile) in the same stone, Prussian cobalt, and seal-vermilion
+  scale.
 
 All SVGs are self-contained (`<script>`/`<foreignObject>`/`<image>` forbidden)
 with desktop (`1000px`) and mobile (`440px`) variants in light and dark themes.

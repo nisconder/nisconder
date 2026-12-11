@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="16" viewBox="0 0 1000 16" role="img" aria-labelledby="title desc">
-<title id="title">在线显影分隔线</title><desc id="desc">由稀疏点阵起步的潜影分隔线。</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-
-@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
-</style><path d="M0 14 H1000" stroke="#273042" stroke-width="1"/><rect x="0" y="12" width="76" height="3" fill="#2e5bff"/><circle cx="12" cy="8" r="1.4" fill="#6286ff" opacity="0.90"/><circle cx="38" cy="8" r="2.0" fill="#6286ff" opacity="0.85"/><circle cx="64" cy="8" r="2.6" fill="#6286ff" opacity="0.80"/><circle cx="90" cy="8" r="1.4" fill="#6286ff" opacity="0.75"/><circle cx="116" cy="8" r="2.0" fill="#6286ff" opacity="0.70"/><circle cx="142" cy="8" r="2.6" fill="#6286ff" opacity="0.65"/><circle cx="168" cy="8" r="1.4" fill="#2b364d" opacity="0.60"/><circle cx="194" cy="8" r="2.0" fill="#2b364d" opacity="0.55"/><circle cx="220" cy="8" r="2.6" fill="#2b364d" opacity="0.50"/><circle cx="246" cy="8" r="1.4" fill="#2b364d" opacity="0.45"/><circle cx="272" cy="8" r="2.0" fill="#2b364d" opacity="0.40"/><circle cx="298" cy="8" r="2.6" fill="#2b364d" opacity="0.35"/><circle cx="324" cy="8" r="1.4" fill="#2b364d" opacity="0.30"/><circle cx="350" cy="8" r="2.0" fill="#2b364d" opacity="0.25"/><circle cx="376" cy="8" r="2.6" fill="#2b364d" opacity="0.25"/><circle cx="402" cy="8" r="1.4" fill="#2b364d" opacity="0.25"/><circle cx="428" cy="8" r="2.0" fill="#2b364d" opacity="0.25"/><circle cx="454" cy="8" r="2.6" fill="#2b364d" opacity="0.25"/></svg>

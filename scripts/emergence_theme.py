@@ -15,32 +15,32 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PALETTES = {
     "dark": dict(
-        ground="#101521",
-        monolith="#06080d",
-        surface="#141a28",
-        ink="#f4f0e8",
-        muted="#8e98ab",
-        rule="#273042",
-        cobalt="#2e5bff",
-        cobalt_hi="#6286ff",
-        vermilion="#ff4a3a",
-        overprint="#b62e6a",
-        grain="#2b364d",
-        levels=["#181e2c", "#223b8c", "#2e5bff", "#a33c7c", "#ff4a3a"],
+        ground="#12151b",
+        monolith="#090b0f",
+        surface="#181c24",
+        ink="#ebe7df",
+        muted="#8a92a0",
+        rule="#262c38",
+        cobalt="#3c66c4",
+        cobalt_hi="#6289e0",
+        vermilion="#d15041",
+        overprint="#7d3d5c",
+        grain="#2a3140",
+        levels=["#1b2029", "#273b61", "#35589e", "#567fd4", "#d15041"],
     ),
     "light": dict(
-        ground="#f6f3eb",
-        monolith="#111318",
-        surface="#efebe0",
-        ink="#111318",
-        muted="#5b6270",
-        rule="#d5d0c3",
-        cobalt="#1b46e6",
-        cobalt_hi="#4e74ff",
-        vermilion="#e63a2a",
-        overprint="#9e2458",
-        grain="#cbc5b7",
-        levels=["#e6e1d6", "#a7b9f8", "#2d55ee", "#9b336b", "#e63a2a"],
+        ground="#f7f5f0",
+        monolith="#191b20",
+        surface="#efece4",
+        ink="#191b20",
+        muted="#636872",
+        rule="#dfdbd0",
+        cobalt="#23479c",
+        cobalt_hi="#3d63bd",
+        vermilion="#bf3b2b",
+        overprint="#6e3456",
+        grain="#ccc7bb",
+        levels=["#ebe7de", "#bdc9df", "#6c8cc2", "#23479c", "#bf3b2b"],
     ),
 }
 
@@ -208,10 +208,10 @@ def resolve_sections(config, login="nisconder"):
     safe_login = clean_text(login) or "nisconder"
     raw = config.get("sections", {})
     defaults = {
-        "online": ("01", "在线显影", "浏览器本地运行，无需安装", "cobalt"),
-        "owned": ("02", "自有作品", f"由 {safe_login} 原创开发与维护", "vermilion"),
-        "contrib": ("03", "上游贡献", "经 PR API 逐条核验的外部合并提交", "cobalt"),
-        "colophon": ("04", "显影矩阵", "公开仓库统计与年度贡献节律", "vermilion"),
+        "online": ("", "网页工具", "", "cobalt"),
+        "owned": ("", "开源项目", "", "vermilion"),
+        "contrib": ("", "上游贡献", "", "cobalt"),
+        "colophon": ("", "近期活动", "", "vermilion"),
     }
     resolved = {}
     for slug, (idx, title, subtitle, accent) in defaults.items():

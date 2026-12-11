@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="16" viewBox="0 0 1000 16" role="img" aria-labelledby="title desc">
-<title id="title">自有作品分隔线</title><desc id="desc">黑石切面与朱红斜切构成的分隔线。</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-
-@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
-</style><path d="M0 14 H1000" stroke="#273042" stroke-width="1"/><path d="M0 12 H220 L240 2 H360 L330 14 H0 Z" fill="#06080d"/><path d="M310 14 L410 2 H470 L370 14 Z" fill="#ff4a3a" opacity="0.92"/><circle cx="520" cy="8" r="1.6" fill="#2b364d" opacity="0.65"/><circle cx="542" cy="8" r="1.6" fill="#2b364d" opacity="0.59"/><circle cx="564" cy="8" r="1.6" fill="#2b364d" opacity="0.53"/><circle cx="586" cy="8" r="1.6" fill="#2b364d" opacity="0.47"/><circle cx="608" cy="8" r="1.6" fill="#2b364d" opacity="0.41"/><circle cx="630" cy="8" r="1.6" fill="#2b364d" opacity="0.35"/><circle cx="652" cy="8" r="1.6" fill="#2b364d" opacity="0.29"/><circle cx="674" cy="8" r="1.6" fill="#2b364d" opacity="0.23"/></svg>

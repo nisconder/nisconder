@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="16" viewBox="0 0 1000 16" role="img" aria-labelledby="title desc">
-<title id="title">数据矩阵分隔线</title><desc id="desc">完整显影地平线分隔线。</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-
-@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
-</style><path d="M0 14 H1000" stroke="#273042" stroke-width="1"/><path d="M0 14 H360" stroke="#ff4a3a" stroke-width="2.5"/><path d="M720 14 L1000 2 V14 Z" fill="#2e5bff" opacity="0.86"/><path d="M840 14 L1000 5 V14 Z" fill="#ff4a3a" opacity="0.9"/></svg>
