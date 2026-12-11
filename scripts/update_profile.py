@@ -159,10 +159,14 @@ def _render_portal(profile, config):
         for item in config.get('portalLinks', [])
         if clean_text(item.get('label')) and clean_text(item.get('url'))
     ]
-    parts = ([html.escape(tagline)] if tagline else []) + links
-    if not parts:
+    lines = []
+    if tagline:
+        lines.append(html.escape(tagline))
+    if links:
+        lines.append(' · '.join(links))
+    if not lines:
         return ''
-    return '<p>\n  ' + ' ·\n  '.join(parts) + '\n</p>'
+    return '<blockquote>\n  <p>' + '<br>\n  '.join(lines) + '</p>\n</blockquote>'
 
 
 def _render_online(profile, config, sections):
@@ -171,7 +175,7 @@ def _render_online(profile, config, sections):
         for repo in profile.get('repositories', [])
         if isinstance(repo, dict) and repo.get('name')
     }
-    items = []
+    rows = []
     for tool in resolve_online_tools(config, profile):
         title = html.escape(tool['title'])
         summary = html.escape(tool['summary'])
@@ -181,14 +185,16 @@ def _render_online(profile, config, sections):
         if tool.get('repo') and tool['repo'].casefold() in repos:
             repo_url = html.escape(safe_https_url(repos[tool['repo'].casefold()]['url']), quote=True)
             tail.append(f'<a href="{repo_url}">源码</a>')
-        items.append(
-            f'  <li><strong><a href="{url}">{title}</a></strong> — {summary} '
-            f'<sub>{" · ".join(tail)}</sub></li>'
+        rows.append(
+            '    <tr>\n'
+            f'      <td><strong><a href="{url}">{title}</a></strong><br><sub>{" · ".join(tail)}</sub></td>\n'
+            f'      <td>{summary}</td>\n'
+            '    </tr>'
         )
     header = _section_heading(sections['online'])
-    if not items:
+    if not rows:
         return header
-    return header + '\n\n<ul>\n' + '\n'.join(items) + '\n</ul>'
+    return header + '\n\n<table>\n  <tbody>\n' + '\n'.join(rows) + '\n  </tbody>\n</table>'
 
 
 def _format_meta(project):
@@ -201,7 +207,7 @@ def _format_meta(project):
     return ' · '.join(parts)
 
 
-def _render_project_item(project):
+def _render_project_row(project):
     title, description = generate_projects.display_copy(project)
     full_name = clean_text(project.get('fullName', project['name']))
     contributed = project.get('relationship') == 'contributor'
@@ -211,20 +217,31 @@ def _render_project_item(project):
 
     if contributed:
         merged = project['contribution']['mergedPullRequests']
+        owner, sep, repo_name = label.partition('/')
+        display_label = (
+            f'{html.escape(owner)}/<wbr>{html.escape(repo_name)}'
+            if sep
+            else html.escape(label)
+        )
         links = ' '.join(
             '<a href="' + html.escape(pull['url'], quote=True) + '" title="'
             + html.escape(pull['title'], quote=True) + '">#' + str(pull['number']) + '</a>'
             for pull in project['contribution']['pullRequests']
         )
         return (
-            f'  <li><strong><a href="{url}">{html.escape(label)}</a></strong> — {html.escape(description)} '
-            f'<sub>{meta} · 贡献者 · 已核验\u00a0{merged}\u00a0个合并\u00a0PR：{links}</sub></li>'
+            '    <tr>\n'
+            f'      <td><strong><a href="{url}">{display_label}</a></strong><br>'
+            f'<sub>贡献者 · 已核验 {merged} 个合并 PR</sub></td>\n'
+            f'      <td>{html.escape(description)} <sub>{meta} · PR\u00a0{links}</sub></td>\n'
+            '    </tr>'
         )
 
     date_str = generate_projects.updated_date(project).replace('更新 ', '').replace('-', '&#8209;')
     return (
-        f'  <li><strong><a href="{url}">{html.escape(label)}</a></strong> — {html.escape(description)} '
-        f'<sub>{meta} · {date_str}</sub></li>'
+        '    <tr>\n'
+        f'      <td><strong><a href="{url}">{html.escape(label)}</a></strong><br><sub>{meta}</sub></td>\n'
+        f'      <td>{html.escape(description)} <sub>{date_str}</sub></td>\n'
+        '    </tr>'
     )
 
 
@@ -285,15 +302,15 @@ def update_readme(readme, profile, contributions, config=None, root=ROOT):
     blocks = []
     if owned:
         blocks.append(
-            _section_heading(sections['owned']) + '\n\n<ul>\n'
-            + '\n'.join(_render_project_item(p) for p in owned)
-            + '\n</ul>'
+            _section_heading(sections['owned']) + '\n\n<table>\n  <tbody>\n'
+            + '\n'.join(_render_project_row(p) for p in owned)
+            + '\n  </tbody>\n</table>'
         )
     if contributed:
         blocks.append(
-            _section_heading(sections['contrib']) + '\n\n<ul>\n'
-            + '\n'.join(_render_project_item(p) for p in contributed)
-            + '\n</ul>'
+            _section_heading(sections['contrib']) + '\n\n<table>\n  <tbody>\n'
+            + '\n'.join(_render_project_row(p) for p in contributed)
+            + '\n  </tbody>\n</table>'
         )
     readme = replace_region(readme, 'projects', '\n\n'.join(blocks) if blocks else '暂无项目')
 

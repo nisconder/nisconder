@@ -1,5 +1,5 @@
 {
-  "tagline": "本地优先工具与系统实验",
+  "tagline": "做些能看清现场状态的小工具：查隐形字符、拆 npm 包、看端口谁在听、追编译宏，也写系统实验笔记。",
   "useGithubBio": false,
   "portalLinks": [
     {
@@ -22,25 +22,25 @@
   "sections": {
     "online": {
       "index": "",
-      "title": "网页工具",
+      "title": "打开就能试（全在浏览器本地算）",
       "subtitle": "",
       "accent": "cobalt"
     },
     "owned": {
       "index": "",
-      "title": "开源项目",
+      "title": "本机工具与项目",
       "subtitle": "",
       "accent": "vermilion"
     },
     "contrib": {
       "index": "",
-      "title": "上游贡献",
+      "title": "上游修复与协作",
       "subtitle": "",
       "accent": "cobalt"
     },
     "colophon": {
       "index": "",
-      "title": "近期活动",
+      "title": "近一年活动",
       "subtitle": "",
       "accent": "vermilion"
     }
@@ -51,7 +51,7 @@
       "repo": "8086-step-lab",
       "url": "https://nisconder.github.io/8086-step-lab/?demo=stack-order",
       "title": "8086 Step Lab",
-      "summary": "离线 16 位汇编实验，单步、回退并观察寄存器、标志与栈顺序。",
+      "summary": "单步执行并回退 16 位汇编，把寄存器、标志位与栈顺序的每步变化摊开看。",
       "cta": "试用",
       "motif": "strata",
       "descriptionSha256": "9aa1cd70ad32f32779ccb8c9dc24a365fc7c3e0b6e6d3ff896c75af91047f61f"
@@ -61,7 +61,7 @@
       "repo": "paste-xray",
       "url": "https://nisconder.github.io/paste-xray/",
       "title": "Paste X-Ray",
-      "summary": "显影粘贴文本中的零宽字符、双向控制符、异常空白与隐藏 HTML。",
+      "summary": "粘贴一段文本，当场照出零宽字符、双向控制符、异常空白和隐藏 HTML。",
       "cta": "试用",
       "motif": "slit",
       "descriptionSha256": "a2a6cf3114c1134de87a9c883be0483f19c96bd64573897ca5c0bdc49faffa27"
@@ -71,7 +71,7 @@
       "repo": "pack-receipt",
       "url": "https://nisconder.github.io/pack-receipt/",
       "title": "Pack Receipt",
-      "summary": "本地拆解对比两个 npm tarball 归档的文件树与增删差异。",
+      "summary": "在浏览器里拆开两个 npm tarball，逐文件核对目录树与增删差异。",
       "cta": "试用",
       "motif": "delta",
       "descriptionSha256": "8656c9355ea138f554f3ae8c8bd26d69519c809484145ed9a466245ff7916597"
@@ -87,5 +87,5 @@
     "limit": 4
   },
   "languageLimit": 6,
-  "footerNote": "数据每 6 小时同步自 GitHub；Stars / Forks 仅统计自有非 Fork 仓库。"
+  "footerNote": "每 6 小时同步一次 GitHub 公开数据；Stars / Forks 仅计自有非 Fork 仓库。"
 }

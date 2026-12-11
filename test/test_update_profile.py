@@ -70,9 +70,9 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertIn('href="https://github.com/Other/same"', rendered)
         self.assertIn('href="https://github.com/Other/same/pull/9"', rendered)
         self.assertNotIn('github.com/nisconder/same', rendered)
-        self.assertIn('贡献者 · 已核验\u00a01\u00a0个合并\u00a0PR', rendered)
+        self.assertIn('贡献者 · 已核验 1 个合并 PR', rendered)
         self.assertIn('自有非 Fork 43★', rendered)
-        self.assertIn('Rust · 500★ · 30\u00a0Fork', rendered)
+        self.assertIn('Rust · 500★ · 30\u00a0Fork · PR\u00a0', rendered)
         self.assertTrue(rendered.startswith('manual intro'))
         self.assertTrue(rendered.endswith('manual notes'))
 
@@ -92,9 +92,9 @@ class UpdateProfileTests(unittest.TestCase):
         source = '\n'.join('<!-- BEGIN:' + name + ' --><!-- END:' + name + ' -->' for name in ['stats', 'activity', 'projects'])
         with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
             rendered = update_readme(source, profile, calendar)
-        self.assertIn('<h3>开源项目</h3>', rendered)
-        self.assertIn('<h3>上游贡献</h3>', rendered)
-        self.assertLess(rendered.index('<h3>开源项目</h3>'), rendered.index('<h3>上游贡献</h3>'))
+        self.assertIn('<h3>本机工具与项目</h3>', rendered)
+        self.assertIn('<h3>上游修复与协作</h3>', rendered)
+        self.assertLess(rendered.index('<h3>本机工具与项目</h3>'), rendered.index('<h3>上游修复与协作</h3>'))
 
     def test_generated_sections_preserve_manual_content(self):
         source = 'manual badges\n<!-- BEGIN:stats -->\nold\n<!-- END:stats -->\nmanual notes'
