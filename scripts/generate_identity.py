@@ -1,4 +1,4 @@
-"""Quiet archival 'Emergence' (显影) masthead and matching contribution matrix SVGs.
+"""Quiet engineering Inspector Workspace SVGs (header buffer + activity log).
 
 Standard library only. Reads normalized GitHub snapshot JSON without network calls.
 """
@@ -13,7 +13,9 @@ from emergence_theme import (
     PALETTES,
     clean_text,
     esc,
-    reg_mark,
+    fit_text,
+    load_profile_config,
+    resolve_online_tools,
     text,
     validate_svg,
     wrap_svg,
@@ -23,87 +25,154 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 
 
-def _latent_grain(w, h, p, cols, rows, split_x):
-    """Understated stippled exposure gradient resolving toward the right darkroom plate."""
+def _latent_grain(x0, y0, w, h, p, cols, rows, split_x):
+    """Quiet stippled exposure field resolving toward the dark inspector threshold."""
     dots = []
     dx = split_x / cols
     dy = h / rows
     for ix in range(cols):
         progress = (ix + 0.5) / cols
-        if progress < 0.14:
+        if progress < 0.16:
             continue
         for iy in range(rows):
-            if (ix + iy) % 2 == 1 and progress < 0.55:
+            if (ix + iy) % 2 == 1 and progress < 0.58:
                 continue
-            x = (ix + 0.5) * dx
-            y = (iy + 0.5) * dy
-            r = 0.75 + 1.15 * (progress ** 1.4)
+            x = x0 + (ix + 0.5) * dx
+            y = y0 + (iy + 0.5) * dy
+            r = 0.75 + 1.05 * (progress ** 1.35)
             use_cobalt = progress > 0.62 and (ix * 3 + iy) % 5 == 0
-            color = p["cobalt_hi"] if use_cobalt else p["grain"]
+            color = p["cobalt"] if use_cobalt else p["grain"]
             opacity = 0.18 + 0.42 * progress
             dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{color}" opacity="{opacity:.2f}"/>')
     return "".join(dots)
 
 
-def emergence(p, mobile=False, login="nisconder"):
-    """Serene darkroom contact-sheet plate on the theme of Emergence (显影)."""
+def _compute_inspector_rows(profile, contributions, config):
+    online_count = len(resolve_online_tools(config, profile))
+    owned_active = [
+        r for r in (profile or {}).get("repositories", [])
+        if not r.get("isFork") and not r.get("isArchived") and not r.get("isProfile")
+    ]
+    contributed = [
+        r for r in (profile or {}).get("contributedRepositories", [])
+        if not r.get("isArchived") and r.get("contribution", {}).get("mergedPullRequests", 0) >= 1
+    ]
+    merged_prs = sum(r.get("contribution", {}).get("mergedPullRequests", 0) for r in contributed)
+    stats = (profile or {}).get("stats", {})
+    orig_stars = stats.get("originalStars", 0)
+    pub_repos = stats.get("publicRepositories", len(owned_active))
+    followers = (profile or {}).get("user", {}).get("followers", 0)
+    total_contrib = (contributions or {}).get("totalContributions", 0)
+
+    lang_counts = {}
+    for repo in owned_active:
+        lang = clean_text(repo.get("language"))
+        if lang:
+            lang_counts[lang] = lang_counts.get(lang, 0) + 1
+    top_langs = " · ".join(sorted(lang_counts, key=lambda k: (-lang_counts[k], k.casefold()))[:4]) or "—"
+
+    return [
+        ("browser", f"{online_count} local web labs"),
+        ("owned", f"{len(owned_active)} own / {pub_repos} public · {orig_stars}★"),
+        ("upstream", f"{len(contributed)} repos · {merged_prs} merged PRs"),
+        ("stack", top_langs),
+        ("activity", f"{total_contrib} / 365d · {followers} followers"),
+    ]
+
+
+def emergence(p, mobile=False, login="nisconder", profile=None, contributions=None, config=None):
+    """Restrained split-pane Inspector header blending Emergence grain with real telemetry."""
     safe_login = clean_text(login) or "nisconder"
     escaped_login = esc(safe_login)
+    snap = clean_text((profile or {}).get("snapshotDate")) or "live"
+    rows = _compute_inspector_rows(profile, contributions, config or {})
+
     if mobile:
-        w, h = 440, 126
-        font_sz = min(30, max(20, round(30 * 9 / max(9, len(safe_login)))))
-        plate = f"M264 0 H{w} V{h} H242 Z"
+        w, h = 440, 206
+        font_sz = min(28, max(20, round(28 * 9 / max(9, len(safe_login)))))
+        bar_h, split_y = 30, 112
+        plate = f"M264 {bar_h} H{w} V{split_y} H242 Z"
         strata = "".join(
-            f'<path d="M254 {18 + i * 18} H{w - 18}" stroke="#ebe7df" stroke-width="0.9" opacity="0.14"/>'
-            for i in range(6)
+            f'<path d="M254 {44 + i * 16} H{w - 14}" stroke="#e6edf3" stroke-width="0.85" opacity="0.14"/>'
+            for i in range(4)
         )
+        kv = []
+        mobile_rows = [rows[0], rows[1], rows[2], rows[4]]
+        for idx, (key, val) in enumerate(mobile_rows):
+            y = 132 + idx * 19
+            kv.append(text(16, y, key, 11.5, "cobalt", p=p, cls="mono"))
+            kv.append(text(92, y, fit_text(val, 11.5, 330), 11.5, "ink", p=p, cls="mono"))
         content = f'''<defs>
-<clipPath id="frame"><rect width="{w}" height="{h}" rx="10"/></clipPath>
+<clipPath id="frame"><rect width="{w}" height="{h}" rx="8"/></clipPath>
 <clipPath id="plate-clip"><path d="{plate}"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
 <rect width="{w}" height="{h}" fill="{p['ground']}"/>
-{_latent_grain(w, h, p, cols=16, rows=7, split_x=252)}
+<rect width="{w}" height="{bar_h}" fill="{p['panel']}"/>
+<path d="M0 {bar_h} H{w} M0 {split_y} H{w}" stroke="{p['rule']}" stroke-width="1"/>
+{text(14, 20, f"{safe_login} / inspector", 11.5, "muted", p=p, cls="mono")}
+{text(w - 14, 20, snap, 11, "muted", p=p, anchor="end", cls="mono")}
+{_latent_grain(0, bar_h, w, split_y - bar_h, p, cols=16, rows=5, split_x=252)}
 <path d="{plate}" fill="{p['monolith']}"/>
 <g clip-path="url(#plate-clip)">
-  <circle cx="352" cy="56" r="76" fill="{p['cobalt']}" opacity="0.22"/>
+  <circle cx="352" cy="70" r="56" fill="{p['cobalt']}" opacity="0.18"/>
   {strata}
 </g>
-<path d="M24 88 H{w - 24}" stroke="{p['vermilion']}" stroke-width="1.2" opacity="0.72"/>
-<circle cx="249" cy="88" r="2.8" fill="{p['vermilion']}"/>
-<text x="24" y="72" font-size="{font_sz}" font-weight="700" letter-spacing="-1.1" fill="{p['ink']}">{escaped_login}</text>
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{p['rule']}" stroke-width="1"/>
-{reg_mark(16, 16, p['muted'])}{reg_mark(w - 16, h - 16, p['muted'])}
+<path d="M16 92 H{w - 16}" stroke="{p['vermilion']}" stroke-width="1.1" opacity="0.72"/>
+<circle cx="249" cy="92" r="2.6" fill="{p['vermilion']}"/>
+<text x="16" y="78" font-size="{font_sz}" font-weight="700" letter-spacing="-1.0" fill="{p['ink']}">{escaped_login}</text>
+{"".join(kv)}
+<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="none" stroke="{p['rule']}" stroke-width="1"/>
 </g>'''
-        return wrap_svg(w, h, f"{safe_login} — 显影", "由潜影渐进显影为实像的平版印样题图。", content)
+        return wrap_svg(w, h, f"{safe_login} — inspector", "系统检视面板与潜影曝光图。", content)
 
-    w, h = 1000, 146
-    font_sz = min(44, max(28, round(44 * 9 / max(9, len(safe_login)))))
-    plate = f"M612 0 H{w} V{h} H568 Z"
+    w, h = 1000, 212
+    font_sz = min(38, max(24, round(38 * 9 / max(9, len(safe_login)))))
+    bar_h, col_x = 34, 466
+    plate = f"M264 {bar_h} H{col_x} V{h} H234 Z"
     strata = "".join(
-        f'<path d="M582 {16 + i * 19} H{w - 28}" stroke="#ebe7df" stroke-width="0.95" opacity="0.14"/>'
+        f'<path d="M248 {52 + i * 24} H{col_x - 18}" stroke="#e6edf3" stroke-width="0.9" opacity="0.14"/>'
         for i in range(7)
     )
+    gutter = "".join(
+        text(16, 62 + i * 32, f"{i * 2:02d}", 10, "muted", p=p, cls="mono")
+        for i in range(5)
+    )
+    kv = []
+    for idx, (key, val) in enumerate(rows):
+        y = 70 + idx * 26
+        kv.append(text(col_x + 28, y, key, 12.5, "cobalt", p=p, cls="mono"))
+        kv.append(text(col_x + 114, y, fit_text(val, 12.5, 396), 12.5, "ink", p=p, cls="mono"))
+    swatches = "".join(
+        f'<rect x="{col_x + 28 + i * 18}" y="190" width="14" height="4" rx="1" fill="{c}"/>'
+        for i, c in enumerate(p["levels"])
+    )
     content = f'''<defs>
-<clipPath id="frame"><rect width="{w}" height="{h}" rx="10"/></clipPath>
+<clipPath id="frame"><rect width="{w}" height="{h}" rx="8"/></clipPath>
 <clipPath id="plate-clip"><path d="{plate}"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
 <rect width="{w}" height="{h}" fill="{p['ground']}"/>
-{_latent_grain(w, h, p, cols=30, rows=8, split_x=580)}
+<rect width="{w}" height="{bar_h}" fill="{p['panel']}"/>
+<path d="M0 {bar_h} H{w} M{col_x} {bar_h} V{h}" stroke="{p['rule']}" stroke-width="1"/>
+{text(18, 22, f"{safe_login} / inspector", 12, "muted", p=p, cls="mono")}
+{text(w - 18, 22, f"local-first · {snap}", 11.5, "muted", p=p, anchor="end", cls="mono")}
+<g opacity="0.45">{gutter}</g>
+{_latent_grain(38, bar_h, col_x - 38, h - bar_h, p, cols=16, rows=7, split_x=214)}
 <path d="{plate}" fill="{p['monolith']}"/>
 <g clip-path="url(#plate-clip)">
-  <circle cx="808" cy="64" r="98" fill="{p['cobalt']}" opacity="0.22"/>
-  <path d="M708 0 H836 L792 {h} H664 Z" fill="{p['cobalt_hi']}" opacity="0.08"/>
+  <circle cx="366" cy="120" r="82" fill="{p['cobalt']}" opacity="0.18"/>
   {strata}
 </g>
-<path d="M44 102 H{w - 44}" stroke="{p['vermilion']}" stroke-width="1.3" opacity="0.72"/>
-<circle cx="581" cy="102" r="3.2" fill="{p['vermilion']}"/>
-<text x="44" y="84" font-size="{font_sz}" font-weight="700" letter-spacing="-1.6" fill="{p['ink']}">{escaped_login}</text>
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{p['rule']}" stroke-width="1"/>
-{reg_mark(20, 20, p['muted'])}{reg_mark(w - 20, h - 20, p['muted'])}
+<path d="M44 152 H{col_x - 18}" stroke="{p['vermilion']}" stroke-width="1.2" opacity="0.72"/>
+<circle cx="247" cy="152" r="3" fill="{p['vermilion']}"/>
+<text x="44" y="132" font-size="{font_sz}" font-weight="700" letter-spacing="-1.4" fill="{p['ink']}">{escaped_login}</text>
+{"".join(kv)}
+{swatches}
+{text(w - 22, 194, "expose hidden state", 11, "muted", p=p, anchor="end", cls="mono")}
+<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="none" stroke="{p['rule']}" stroke-width="1"/>
 </g>'''
-    return wrap_svg(w, h, f"{safe_login} — 显影", "由潜影渐进显影为实像的平版印样题图。", content)
+    return wrap_svg(w, h, f"{safe_login} — inspector", "系统检视面板与潜影曝光图。", content)
 
 
 def statistics(p, data, mobile=False):
@@ -160,44 +229,46 @@ def activity(p, data, mobile=False):
     level_keys = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 
     if mobile:
-        w, h = 440, 146
-        pitch, radius, row_pitch = 15.6, 4.1, 12.0
+        w, h = 440, 154
+        bar_h = 28
+        pitch, radius, row_pitch = 15.6, 4.0, 12.0
         x0 = (w - (len(weeks) - 1) * pitch) / 2
-        y0 = 36
-        legend_x = w - 82
+        y0 = 46
+        legend_x = w - 78
         content = [
-            f'<rect width="{w}" height="{h}" rx="10" fill="{p["ground"]}"/>',
-            f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{p["rule"]}" stroke-width="1"/>',
-            text(16, 20, "近半年", 12.5, "muted", p=p),
-            text(60, 20, f"{count} 次", 12.5, "ink", p=p, weight=600, cls="mono"),
+            f'<rect width="{w}" height="{h}" rx="8" fill="{p["ground"]}"/>',
+            f'<rect width="{w}" height="{bar_h}" fill="{p["panel"]}"/>',
+            f'<path d="M0 {bar_h} H{w}" stroke="{p["rule"]}" stroke-width="1"/>',
+            text(14, 19, f"activity.log · 26w · {count} 次", 11.5, "muted", p=p, cls="mono"),
         ]
         for idx, color in enumerate(p["levels"]):
-            content.append(f'<circle cx="{legend_x + idx * 14}" cy="16" r="3.4" fill="{color}"/>')
+            content.append(f'<circle cx="{legend_x + idx * 14}" cy="14" r="3.4" fill="{color}"/>')
         closing = (
-            f'<path d="M16 {h - 18} H{w - 16}" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<path d="M{w - 78} {h - 18} H{w - 16}" stroke="{p["vermilion"]}" stroke-width="1.2" opacity="0.72"/>'
+            f'<path d="M14 {h - 14} H{w - 14}" stroke="{p["rule"]}" stroke-width="1"/>'
+            f'<path d="M{w - 72} {h - 14} H{w - 14}" stroke="{p["vermilion"]}" stroke-width="1.2" opacity="0.72"/>'
         )
-        footer_y, footer_x, footer_size = h - 7, w - 16, 10.5
+        footer_y, footer_x, footer_size = h - 4, w - 14, 10
     else:
-        w, h = 1000, 160
-        pitch, radius, row_pitch = 18.0, 4.4, 13.0
+        w, h = 1000, 168
+        bar_h = 30
+        pitch, radius, row_pitch = 18.0, 4.3, 13.0
         x0 = (w - (len(weeks) - 1) * pitch) / 2
-        y0 = 40
-        legend_x = w - 100
+        y0 = 50
+        legend_x = w - 96
         content = [
-            f'<rect width="{w}" height="{h}" rx="10" fill="{p["ground"]}"/>',
-            f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{p["rule"]}" stroke-width="1"/>',
-            text(24, 23, "近一年", 13.5, "muted", p=p),
-            text(72, 23, f"{count} 次贡献", 13.5, "ink", p=p, weight=600, cls="mono"),
+            f'<rect width="{w}" height="{h}" rx="8" fill="{p["ground"]}"/>',
+            f'<rect width="{w}" height="{bar_h}" fill="{p["panel"]}"/>',
+            f'<path d="M0 {bar_h} H{w}" stroke="{p["rule"]}" stroke-width="1"/>',
+            text(18, 20, f"activity.log · 52w · {count} 次贡献", 12, "muted", p=p, cls="mono"),
         ]
         for idx, color in enumerate(p["levels"]):
-            content.append(f'<circle cx="{legend_x + idx * 15}" cy="19" r="3.8" fill="{color}"/>')
+            content.append(f'<circle cx="{legend_x + idx * 15}" cy="15" r="3.6" fill="{color}"/>')
         closing = (
-            f'<path d="M24 {h - 20} H{w - 24}" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<path d="M{w - 140} {h - 20} H{w - 24}" stroke="{p["vermilion"]}" stroke-width="1.3" opacity="0.72"/>'
-            f'<circle cx="{w - 140}" cy="{h - 20}" r="2.2" fill="{p["cobalt"]}"/>'
+            f'<path d="M18 {h - 16} H{w - 18}" stroke="{p["rule"]}" stroke-width="1"/>'
+            f'<path d="M{w - 132} {h - 16} H{w - 18}" stroke="{p["vermilion"]}" stroke-width="1.2" opacity="0.72"/>'
+            f'<circle cx="{w - 132}" cy="{h - 16}" r="2.2" fill="{p["cobalt"]}"/>'
         )
-        footer_y, footer_x, footer_size = h - 7, w - 24, 11
+        footer_y, footer_x, footer_size = h - 5, w - 18, 10.5
 
     for col, week in enumerate(weeks):
         for day in week["contributionDays"]:
@@ -212,6 +283,7 @@ def activity(p, data, mobile=False):
 
     content.append(closing)
     content.append(text(footer_x, footer_y, data["snapshotDate"], footer_size, "muted", p=p, anchor="end", cls="mono"))
+    content.append(f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="none" stroke="{p["rule"]}" stroke-width="1"/>')
     return wrap_svg(
         w,
         h,
@@ -232,6 +304,7 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
         if profile is None
         else profile
     )
+    config = load_profile_config() if config is None else config
     target_dir = Path(assets_dir) if assets_dir is not None else ASSETS
     assert sum(d["contributionCount"] for w in data["weeks"] for d in w["contributionDays"]) == data["totalContributions"]
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -243,7 +316,7 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
         for mobile in (False, True):
             suffix = ("mobile-" if mobile else "") + mode
             svgs = [
-                ("emergence", emergence(p, mobile, login=login)),
+                ("emergence", emergence(p, mobile, login=login, profile=profile, contributions=data, config=config)),
                 ("activity", activity(p, data, mobile)),
             ]
             for name, svg in svgs:
@@ -254,7 +327,7 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
                 written.add(dest.name)
                 total_written += 1
 
-    # Prune retired SVG series from earlier layouts so assets stay quiet and lean.
+    # Prune retired SVG series from earlier layouts.
     for prefix in ("band-", "online-", "stats-", "rule-", "glyph-"):
         for stale in target_dir.glob(f"{prefix}*.svg"):
             if stale.name not in written:
@@ -268,7 +341,7 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
                 directory.rmdir()
         if not any(projects_dir.iterdir()):
             projects_dir.rmdir()
-    print(f"Generated {total_written} archival Emergence masthead and activity SVGs.")
+    print(f"Generated {total_written} inspector Emergence SVGs.")
 
 
 if __name__ == "__main__":

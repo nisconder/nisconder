@@ -21,26 +21,26 @@
   ],
   "sections": {
     "online": {
-      "index": "",
-      "title": "打开就能试（全在浏览器本地算）",
+      "index": "browser/",
+      "title": "网页工具（全在浏览器本地运行）",
       "subtitle": "",
       "accent": "cobalt"
     },
     "owned": {
-      "index": "",
+      "index": "local/",
       "title": "本机工具与项目",
       "subtitle": "",
       "accent": "vermilion"
     },
     "contrib": {
-      "index": "",
+      "index": "upstream/",
       "title": "上游修复与协作",
       "subtitle": "",
       "accent": "cobalt"
     },
     "colophon": {
-      "index": "",
-      "title": "近一年活动",
+      "index": "telemetry/",
+      "title": "公开统计与近一年活动",
       "subtitle": "",
       "accent": "vermilion"
     }
@@ -52,7 +52,7 @@
       "url": "https://nisconder.github.io/8086-step-lab/?demo=stack-order",
       "title": "8086 Step Lab",
       "summary": "单步执行并回退 16 位汇编，把寄存器、标志位与栈顺序的每步变化摊开看。",
-      "cta": "试用",
+      "cta": "打开试用",
       "motif": "strata",
       "descriptionSha256": "9aa1cd70ad32f32779ccb8c9dc24a365fc7c3e0b6e6d3ff896c75af91047f61f"
     },
@@ -62,7 +62,7 @@
       "url": "https://nisconder.github.io/paste-xray/",
       "title": "Paste X-Ray",
       "summary": "粘贴一段文本，当场照出零宽字符、双向控制符、异常空白和隐藏 HTML。",
-      "cta": "试用",
+      "cta": "打开试用",
       "motif": "slit",
       "descriptionSha256": "a2a6cf3114c1134de87a9c883be0483f19c96bd64573897ca5c0bdc49faffa27"
     },
@@ -72,7 +72,7 @@
       "url": "https://nisconder.github.io/pack-receipt/",
       "title": "Pack Receipt",
       "summary": "在浏览器里拆开两个 npm tarball，逐文件核对目录树与增删差异。",
-      "cta": "试用",
+      "cta": "打开试用",
       "motif": "delta",
       "descriptionSha256": "8656c9355ea138f554f3ae8c8bd26d69519c809484145ed9a466245ff7916597"
     }
@@ -86,6 +86,6 @@
     ],
     "limit": 4
   },
-  "languageLimit": 6,
+  "languageLimit": 5,
   "footerNote": "每 6 小时同步一次 GitHub 公开数据；Stars / Forks 仅计自有非 Fork 仓库。"
 }

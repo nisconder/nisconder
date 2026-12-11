@@ -1,14 +1,14 @@
-# Archival Emergence SVG assets
+# Inspector Workspace SVG assets
 
-Restrained darkroom-inspired SVGs pairing uncoated paper / graphite tone, a
-latent-to-developed exposure split, and a hairline registration mark:
+The `emergence` masthead and `activity` matrix share an engineering inspector
+frame matching GitHub's light (`#ffffff` / `#f6f8fa` / `#d0d7de`) and dark
+(`#0d1117` / `#161b22` / `#30363d`) surfaces:
 
-- `emergence`: quiet monograph masthead (`1000x146` desktop, `440x126` mobile)
-  where stippled latent grain develops into a matte carbon plate crossed by a
-  single registration hairline.
-- `activity`: matching contribution exposure matrix (`1000x160` desktop,
-  `440x146` mobile) in the same stone, Prussian cobalt, and seal-vermilion
-  scale.
+- `emergence`: split-pane inspector frame (`1000x212` desktop, `440x206`
+  mobile) combining a latent-to-exposed grain plate on one side with dynamic
+  profile telemetry on the other.
+- `activity`: matching `activity.log` matrix (`1000x168` desktop, `440x154`
+  mobile) using the same slate, cobalt, and vermilion peak scale.
 
 All SVGs are self-contained (`<script>`/`<foreignObject>`/`<image>` forbidden)
 with desktop (`1000px`) and mobile (`440px`) variants in light and dark themes.

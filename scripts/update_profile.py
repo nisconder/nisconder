@@ -143,11 +143,12 @@ def cache_asset_urls(readme, root=ROOT):
     return re.sub(r'(?<![A-Za-z0-9_/:.-])(?P<path>assets/[A-Za-z0-9_./-]+\.svg)(?:\?v=[A-Za-z0-9]+)?', version, readme)
 
 
-def _section_heading(sec):
-    parts = [p for p in (sec.get('index'), sec.get('title')) if p]
-    heading = ' · '.join(parts)
-    sub = f' <sub>{html.escape(sec["subtitle"])}</sub>' if sec.get('subtitle') else ''
-    return f'<h3>{html.escape(heading)}{sub}</h3>'
+def _section_summary(sec):
+    index = sec.get('index') or ''
+    title = sec.get('title') or ''
+    if index:
+        return f'<code>{html.escape(index)}</code> — {html.escape(title)}'
+    return html.escape(title)
 
 
 def _render_portal(profile, config):
@@ -159,14 +160,12 @@ def _render_portal(profile, config):
         for item in config.get('portalLinks', [])
         if clean_text(item.get('label')) and clean_text(item.get('url'))
     ]
-    lines = []
-    if tagline:
-        lines.append(html.escape(tagline))
+    parts = []
     if links:
-        lines.append(' · '.join(links))
-    if not lines:
-        return ''
-    return '<blockquote>\n  <p>' + '<br>\n  '.join(lines) + '</p>\n</blockquote>'
+        parts.append('<p><code>index</code> · ' + ' · '.join(links) + '</p>')
+    if tagline:
+        parts.append('<blockquote>\n  <p>' + html.escape(tagline) + '</p>\n</blockquote>')
+    return '\n'.join(parts)
 
 
 def _render_online(profile, config, sections):
@@ -175,26 +174,28 @@ def _render_online(profile, config, sections):
         for repo in profile.get('repositories', [])
         if isinstance(repo, dict) and repo.get('name')
     }
-    rows = []
+    entries = []
     for tool in resolve_online_tools(config, profile):
         title = html.escape(tool['title'])
         summary = html.escape(tool['summary'])
         url = html.escape(tool['url'], quote=True)
-        cta = html.escape(tool.get('cta') or '试用')
-        tail = [f'<a href="{url}">{cta}</a>']
+        cta = html.escape(tool.get('cta') or '打开试用')
+        actions = [f'<a href="{url}"><strong>{title}</strong></a>', f'<a href="{url}">{cta}</a>']
         if tool.get('repo') and tool['repo'].casefold() in repos:
-            repo_url = html.escape(safe_https_url(repos[tool['repo'].casefold()]['url']), quote=True)
-            tail.append(f'<a href="{repo_url}">源码</a>')
-        rows.append(
-            '    <tr>\n'
-            f'      <td><strong><a href="{url}">{title}</a></strong><br><sub>{" · ".join(tail)}</sub></td>\n'
-            f'      <td>{summary}</td>\n'
-            '    </tr>'
+            repo_obj = repos[tool['repo'].casefold()]
+            repo_url = html.escape(safe_https_url(repo_obj['url']), quote=True)
+            actions.append(f'<a href="{repo_url}"><code>{html.escape(repo_obj["name"])}</code></a>')
+        entries.append(
+            f'    <dt>{" · ".join(actions)}</dt>\n'
+            f'    <dd>{summary}</dd>'
         )
-    header = _section_heading(sections['online'])
-    if not rows:
-        return header
-    return header + '\n\n<table>\n  <tbody>\n' + '\n'.join(rows) + '\n  </tbody>\n</table>'
+    summary_tag = _section_summary(sections['online'])
+    if not entries:
+        return f'<details open>\n  <summary>{summary_tag}</summary>\n</details>'
+    return (
+        f'<details open>\n  <summary>{summary_tag}</summary>\n'
+        '  <dl>\n' + '\n'.join(entries) + '\n  </dl>\n</details>'
+    )
 
 
 def _format_meta(project):
@@ -207,7 +208,7 @@ def _format_meta(project):
     return ' · '.join(parts)
 
 
-def _render_project_row(project):
+def _render_project_entry(project):
     title, description = generate_projects.display_copy(project)
     full_name = clean_text(project.get('fullName', project['name']))
     contributed = project.get('relationship') == 'contributor'
@@ -229,19 +230,16 @@ def _render_project_row(project):
             for pull in project['contribution']['pullRequests']
         )
         return (
-            '    <tr>\n'
-            f'      <td><strong><a href="{url}">{display_label}</a></strong><br>'
-            f'<sub>贡献者 · 已核验 {merged} 个合并 PR</sub></td>\n'
-            f'      <td>{html.escape(description)} <sub>{meta} · PR\u00a0{links}</sub></td>\n'
-            '    </tr>'
+            f'    <dt><a href="{url}"><strong><code>{display_label}</code></strong></a> · '
+            f'<sub>贡献者 · 已核验 {merged} 个合并 PR · {meta}</sub></dt>\n'
+            f'    <dd>{html.escape(description)} <sub>PR\u00a0{links}</sub></dd>'
         )
 
     date_str = generate_projects.updated_date(project).replace('更新 ', '').replace('-', '&#8209;')
     return (
-        '    <tr>\n'
-        f'      <td><strong><a href="{url}">{html.escape(label)}</a></strong><br><sub>{meta}</sub></td>\n'
-        f'      <td>{html.escape(description)} <sub>{date_str}</sub></td>\n'
-        '    </tr>'
+        f'    <dt><a href="{url}"><strong><code>{html.escape(label)}</code></strong></a> · '
+        f'<sub>{meta} · {date_str}</sub></dt>\n'
+        f'    <dd>{html.escape(description)}</dd>'
     )
 
 
@@ -254,7 +252,7 @@ def _render_more(profile, config):
         + html.escape(clean_text(repo['name'])) + '</a>'
         for repo in more
     ]
-    return '<p><sub>其余公开库：' + ' · '.join(links) + '</sub></p>'
+    return '<p><code>other/</code> · ' + ' · '.join(links) + '</p>'
 
 
 def _render_footer(profile, config):
@@ -302,22 +300,22 @@ def update_readme(readme, profile, contributions, config=None, root=ROOT):
     blocks = []
     if owned:
         blocks.append(
-            _section_heading(sections['owned']) + '\n\n<table>\n  <tbody>\n'
-            + '\n'.join(_render_project_row(p) for p in owned)
-            + '\n  </tbody>\n</table>'
+            f'<details open>\n  <summary>{_section_summary(sections["owned"])}</summary>\n  <dl>\n'
+            + '\n'.join(_render_project_entry(p) for p in owned)
+            + '\n  </dl>\n</details>'
         )
     if contributed:
         blocks.append(
-            _section_heading(sections['contrib']) + '\n\n<table>\n  <tbody>\n'
-            + '\n'.join(_render_project_row(p) for p in contributed)
-            + '\n  </tbody>\n</table>'
+            f'<details open>\n  <summary>{_section_summary(sections["contrib"])}</summary>\n  <dl>\n'
+            + '\n'.join(_render_project_entry(p) for p in contributed)
+            + '\n  </dl>\n</details>'
         )
     readme = replace_region(readme, 'projects', '\n\n'.join(blocks) if blocks else '暂无项目')
 
     if '<!-- BEGIN:more -->' in readme:
         readme = replace_region(readme, 'more', _render_more(profile, config))
     if '<!-- BEGIN:colophon -->' in readme:
-        readme = replace_region(readme, 'colophon', _section_heading(sections['colophon']))
+        readme = replace_region(readme, 'colophon', f'<p>{_section_summary(sections["colophon"])}</p>')
     if '<!-- BEGIN:footer -->' in readme:
         readme = replace_region(readme, 'footer', _render_footer(profile, config))
 

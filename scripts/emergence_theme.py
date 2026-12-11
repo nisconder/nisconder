@@ -15,32 +15,34 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PALETTES = {
     "dark": dict(
-        ground="#12151b",
-        monolith="#090b0f",
-        surface="#181c24",
-        ink="#ebe7df",
-        muted="#8a92a0",
-        rule="#262c38",
-        cobalt="#3c66c4",
-        cobalt_hi="#6289e0",
-        vermilion="#d15041",
-        overprint="#7d3d5c",
-        grain="#2a3140",
-        levels=["#1b2029", "#273b61", "#35589e", "#567fd4", "#d15041"],
+        ground="#0d1117",
+        panel="#161b22",
+        monolith="#090d13",
+        surface="#121720",
+        ink="#e6edf3",
+        muted="#7d8590",
+        rule="#30363d",
+        cobalt="#58a6ff",
+        cobalt_hi="#79c0ff",
+        vermilion="#e05d44",
+        overprint="#8c476b",
+        grain="#2a323e",
+        levels=["#161b22", "#1c3354", "#274f8a", "#4478c4", "#e05d44"],
     ),
     "light": dict(
-        ground="#f7f5f0",
-        monolith="#191b20",
-        surface="#efece4",
-        ink="#191b20",
-        muted="#636872",
-        rule="#dfdbd0",
-        cobalt="#23479c",
-        cobalt_hi="#3d63bd",
-        vermilion="#bf3b2b",
+        ground="#ffffff",
+        panel="#f6f8fa",
+        monolith="#181c22",
+        surface="#f2f4f7",
+        ink="#1f2328",
+        muted="#656d76",
+        rule="#d0d7de",
+        cobalt="#0969da",
+        cobalt_hi="#218bff",
+        vermilion="#c23b2b",
         overprint="#6e3456",
-        grain="#ccc7bb",
-        levels=["#ebe7de", "#bdc9df", "#6c8cc2", "#23479c", "#bf3b2b"],
+        grain="#cfd6df",
+        levels=["#ebedf0", "#b6d0f2", "#689ce0", "#0969da", "#c23b2b"],
     ),
 }
 
@@ -208,10 +210,10 @@ def resolve_sections(config, login="nisconder"):
     safe_login = clean_text(login) or "nisconder"
     raw = config.get("sections", {})
     defaults = {
-        "online": ("", "网页工具", "", "cobalt"),
-        "owned": ("", "开源项目", "", "vermilion"),
-        "contrib": ("", "上游贡献", "", "cobalt"),
-        "colophon": ("", "近期活动", "", "vermilion"),
+        "online": ("browser/", "网页工具（全在浏览器本地运行）", "", "cobalt"),
+        "owned": ("local/", "本机工具与项目", "", "vermilion"),
+        "contrib": ("upstream/", "上游修复与协作", "", "cobalt"),
+        "colophon": ("telemetry/", "公开统计与近一年活动", "", "vermilion"),
     }
     resolved = {}
     for slug, (idx, title, subtitle, accent) in defaults.items():
