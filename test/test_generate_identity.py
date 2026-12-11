@@ -4,20 +4,19 @@ import unittest
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from generate_identity import PALETTES, activity, probe, statistics
+from generate_identity import PALETTES, activity, emergence, statistics
 
 
 class IdentityDataTests(unittest.TestCase):
-    def test_probe_renders_8086_stack_observation_in_all_variants(self):
+    def test_emergence_artwork_renders_desktop_and_portrait_mobile_variants(self):
         for palette in PALETTES.values():
             for mobile in (False, True):
-                raw = probe(palette, mobile)
+                raw = emergence(palette, mobile)
                 root = ET.fromstring(raw)
-                self.assertIn('0 0 420 ' if mobile else '0 0 960 ', root.attrib['viewBox'])
+                self.assertIn('0 0 440 ' if mobile else '0 0 1000 ', root.attrib['viewBox'])
                 self.assertIn('prefers-reduced-motion:reduce', raw)
                 texts = ' '.join(node.text or '' for node in root.iter('{http://www.w3.org/2000/svg}text'))
-                for token in ('nisconder', 'PUSH AX', 'FFFEh', '34h', '12h'):
-                    self.assertIn(token, texts)
+                self.assertIn('nisconder', texts)
 
     def test_stats_values_and_the_metric_scope_are_visible_in_all_variants(self):
         data = dict(snapshotDate='2026-11-08', user=dict(followers=321),
@@ -28,7 +27,7 @@ class IdentityDataTests(unittest.TestCase):
                 texts = [node.text for node in root.iter('{http://www.w3.org/2000/svg}text')]
                 for value in ['15', '1,234', '12', '321']:
                     self.assertIn(value, texts)
-                self.assertTrue(any('OWN NON-FORK' in value for value in texts))
+                self.assertTrue(any('非 Fork' in value for value in texts))
                 self.assertTrue(any('2026-11-08' in value for value in texts))
 
     def test_mobile_calendar_total_matches_only_the_displayed_weeks(self):
@@ -39,7 +38,7 @@ class IdentityDataTests(unittest.TestCase):
         desktop = activity(PALETTES['light'], data, False)
         self.assertIn('26 次', mobile)
         self.assertIn('27 次贡献', desktop)
-        self.assertIn('AUTO-SYNC · 2026-11-08', mobile)
+        self.assertIn('2026-11-08', mobile)
 
 
 if __name__ == '__main__':
