@@ -1,9 +1,9 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=88c139ddb5">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=b0fcb676d6">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=c8b232ee31">
-  <img src="assets/traces-dark.svg?v=b6287b99c6" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=9a1c72d2ce">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=9a0039b37a">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=b6f0c5448a">
+  <img src="assets/traces-dark.svg?v=3e800b540c" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -56,10 +56,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=a8f3b9f7f6">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=34e31509d2">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=f35674c291">
-  <img src="assets/activity-dark.svg?v=4014e87fbe" width="100%" alt="近一年 819 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=24e1cd1f4b">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=90ab5e6e5f">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=0aaa708d1a">
+  <img src="assets/activity-dark.svg?v=f061a73db8" width="100%" alt="近一年 820 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
