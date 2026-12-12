@@ -1,9 +1,9 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=9a1c72d2ce">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=9a0039b37a">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=b6f0c5448a">
-  <img src="assets/traces-dark.svg?v=3e800b540c" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=c38aea028f">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=95417a3f64">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=30e9efec40">
+  <img src="assets/traces-dark.svg?v=d77c3afba5" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -25,12 +25,12 @@
 
 <!-- BEGIN:projects -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=a4745e57cf">
-  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=42f011955e">
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=7bb09cb8fb">
-  <img src="assets/section-owned-dark.svg?v=b05a1087d8" width="100%" alt="开发工具 · 最近推送 2026-12-10">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=7fb74fe838">
+  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=7203f8127c">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=77e5fd50ff">
+  <img src="assets/section-owned-dark.svg?v=e43e8c014a" width="100%" alt="开发工具 · 最近推送 2026-12-12">
 </picture>
-<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=30bbaaeae6"><img src="assets/pin-repo-npm-safe-dark.svg?v=94027a0290" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-10">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
+<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=83e5874776"><img src="assets/pin-repo-npm-safe-dark.svg?v=068c4bf1be" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-12">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-mobile-light.svg?v=c9b423e635"><source media="(max-width: 1099px)" srcset="assets/pin-repo-Bifrost-mobile-dark.svg?v=bf388003d6"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-light.svg?v=2674331b00"><img src="assets/pin-repo-Bifrost-dark.svg?v=3577c641b3" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/Bifrost" title="Native Windows collaboration between Codex and Antigravity over MCP and A2A. · C# · 3★ · 0 Fork · 最近推送 2026-12-05">Bifrost</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;3</samp>&ensp;Codex ↔ Antigravity</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-mobile-light.svg?v=a61bb542cf"><source media="(max-width: 1099px)" srcset="assets/pin-repo-portdoc-mobile-dark.svg?v=f43e964840"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-light.svg?v=c5aa5fbc9c"><img src="assets/pin-repo-portdoc-dark.svg?v=b43eb9d16f" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/portdoc" title="Compare localhost, IPv4 and IPv6 across Windows and WSL. Identify listening projects and Docker Compose services. · JavaScript · 4★ · 0 Fork · 最近推送 2026-12-01">portdoc</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;4</samp>&ensp;Win/WSL 端口占用</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-mobile-light.svg?v=7e43a51d1d"><source media="(max-width: 1099px)" srcset="assets/pin-repo-ccwhy-mobile-dark.svg?v=98f4439415"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-light.svg?v=7ba4488aff"><img src="assets/pin-repo-ccwhy-dark.svg?v=463dd5cc32" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/ccwhy" title="Explain recorded C and C++ compile flags and compare candidate build contexts for a header. · JavaScript · 1★ · 0 Fork · 最近推送 2026-12-02">ccwhy</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;1</samp>&ensp;对比 C/C++ 宏定义</p>
@@ -56,10 +56,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=24e1cd1f4b">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=90ab5e6e5f">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=0aaa708d1a">
-  <img src="assets/activity-dark.svg?v=f061a73db8" width="100%" alt="近一年 820 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=f51df4c9a2">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=6e2e81d392">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=8b664aa888">
+  <img src="assets/activity-dark.svg?v=f4ea8460a5" width="100%" alt="近一年 875 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
