@@ -71,13 +71,15 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertIn('href="https://github.com/Other/same/pull/9"', rendered)
         self.assertNotIn('github.com/nisconder/same', rendered)
         self.assertIn('贡献者 · 已核验 1 个合并 PR', rendered)
-        self.assertIn('自有非 Fork 43★', rendered)
-        self.assertIn('Rust · 500★ · 30\u00a0Fork', rendered)
-        self.assertIn('PR\u00a0<a href="https://github.com/Other/same/pull/9"', rendered)
+        stats = rendered.split('<!-- BEGIN:stats -->')[1].split('<!-- END:stats -->')[0]
+        self.assertIn('43★', stats)
+        self.assertNotIn('500★', stats)
+        self.assertIn('Rust · 500★ · 30 Fork', rendered)
+        self.assertIn('title="Fix durable snapshots">#9</a>', rendered)
         self.assertTrue(rendered.startswith('manual intro'))
         self.assertTrue(rendered.endswith('manual notes'))
 
-    def test_owned_and_contributed_projects_render_separate_band_headers(self):
+    def test_owned_and_contributed_projects_render_separate_headings(self):
         owned = dict(repo('npm-safe'), fullName='nisconder/npm-safe', owner='nisconder',
                      url='https://github.com/nisconder/npm-safe', description='Check npm packages',
                      stars=10, forks=1, language='TypeScript', relationship='owner')
@@ -91,11 +93,22 @@ class UpdateProfileTests(unittest.TestCase):
                        projects=[owned, upstream])
         calendar = dict(snapshotDate='2026-12-11', totalContributions=808)
         source = '\n'.join('<!-- BEGIN:' + name + ' --><!-- END:' + name + ' -->' for name in ['stats', 'activity', 'projects'])
+        config = {'sections': {
+            'owned': {'title': '开发工具', 'subtitle': '最近推送 {date}'},
+            'contrib': {'title': '上游贡献', 'subtitle': '{merged} 个已合并的 PR'},
+        }}
         with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
-            rendered = update_readme(source, profile, calendar)
-        self.assertIn('<code>local/</code>', rendered)
-        self.assertIn('<code>upstream/</code>', rendered)
-        self.assertLess(rendered.index('<code>local/</code>'), rendered.index('<code>upstream/</code>'))
+            rendered = update_readme(source, profile, calendar, config=config)
+        self.assertIn('alt="开发工具 · 最近推送 2026-11-01"', rendered)
+        self.assertIn('alt="上游贡献 · 1 个已合并的 PR"', rendered)
+        self.assertLess(rendered.index('section-owned'), rendered.index('section-contrib'))
+        self.assertIn('href="https://github.com/nisconder/npm-safe"', rendered)
+        self.assertIn('href="https://github.com/Escap1ng/VisualLaTeX"', rendered)
+
+    def test_web_tools_are_not_used_again_as_fallback_repositories(self):
+        profile = dict(pinnedRepositories=['demo'], repositories=[repo('demo'), repo('other')])
+        selected = select_projects(profile, featured=['nisconder/demo'], excluded=['DEMO'])
+        self.assertEqual([p['name'] for p in selected], ['other'])
 
     def test_generated_sections_preserve_manual_content(self):
         source = 'manual badges\n<!-- BEGIN:stats -->\nold\n<!-- END:stats -->\nmanual notes'
@@ -118,6 +131,8 @@ class UpdateProfileTests(unittest.TestCase):
             digest = hashlib.sha256(b'one').hexdigest()[:10]
             self.assertIn('assets/stats-dark.svg?v=' + digest, first)
             self.assertIn('https://example.test/assets/remote.svg', first)
+            prose = '<a href="https://example.test/" title="See assets/missing.svg">assets/other.svg</a>'
+            self.assertEqual(cache_asset_urls(prose, root), prose)
             self.assertEqual(cache_asset_urls(first, root), first)
             path.write_bytes(b'two')
             self.assertNotEqual(cache_asset_urls(first, root), first)
@@ -134,8 +149,6 @@ class UpdateProfileTests(unittest.TestCase):
             'url': 'https://nisconder.pages.dev/dyn/',
             'title': 'Dynamic Signal',
             'summary': '离线测试新增工具。',
-            'cta': '开启 ↗',
-            'motif': 'prism',
         })
         profile = {
             'snapshotDate': '2026-12-12',
@@ -171,7 +184,7 @@ class UpdateProfileTests(unittest.TestCase):
         calendar = {'snapshotDate': '2026-12-12', 'totalContributions': 999}
         template = '\n\n'.join(
             f'<!-- BEGIN:{name} -->\n<!-- END:{name} -->'
-            for name in ['hero', 'portal', 'online', 'projects', 'more', 'colophon', 'stats', 'activity', 'footer']
+            for name in ['hero', 'portal', 'online', 'projects', 'more', 'stats', 'activity', 'footer']
         )
         with patch('update_profile.cache_asset_urls', side_effect=lambda value: value):
             rendered = update_readme(template, profile, calendar, config=config)
@@ -187,8 +200,9 @@ class UpdateProfileTests(unittest.TestCase):
         self.assertIn('href="https://github.com/Acme/CoolRepo/pull/12"', rendered)
         self.assertIn('关注者 42', rendered)
         self.assertIn('近一年 999 次贡献', rendered)
-        self.assertIn('常用语言：Rust · JavaScript。', rendered)
-        self.assertEqual([r['name'] for r in select_more_repositories(profile, config)], ['8086-step-lab', 'rust-helper', 'pack-receipt'])
+        self.assertIn('常用语言 Rust · JavaScript。', rendered)
+        self.assertEqual([r['name'] for r in select_more_repositories(profile, config)], ['rust-helper'])
+        self.assertEqual(rendered.count('href="https://github.com/nisconder/8086-step-lab"'), 1)
         self.assertIn('https://github.com/nisconder/rust-helper', rendered)
         # Archived/removed entries never appear as links
         self.assertNotIn('Paste X-Ray', rendered)

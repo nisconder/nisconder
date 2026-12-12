@@ -1,4 +1,4 @@
-"""Render public GitHub snapshots into restrained Emergence SVGs and bounded README sections.
+"""Render a GitHub profile with native links and locally generated traces.
 
 No network calls: fetch_github_data.py supplies the validated public data first.
 """
@@ -14,7 +14,6 @@ from emergence_theme import (
     clean_text,
     load_profile_config,
     resolve_online_tools,
-    resolve_sections,
     safe_https_url,
 )
 import generate_identity
@@ -24,11 +23,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT_LIMIT = 6
 
 
-def select_projects(profile, limit=PROJECT_LIMIT, featured=()):
+def select_projects(profile, limit=PROJECT_LIMIT, featured=(), excluded=()):
     login = profile.get('user', {}).get('login', 'nisconder')
+    excluded = {name.casefold() for name in excluded}
     eligible = {}
     for repo in profile['repositories']:
-        if repo['isFork'] or repo['isArchived'] or repo['isProfile']:
+        if repo['isFork'] or repo['isArchived'] or repo['isProfile'] or repo['name'].casefold() in excluded:
             continue
         full_name = f'{login}/{repo["name"]}'
         eligible[full_name.casefold()] = dict(repo, fullName=full_name, owner=login, relationship='owner')
@@ -53,6 +53,7 @@ def select_projects(profile, limit=PROJECT_LIMIT, featured=()):
 
 def select_more_repositories(profile, config=None):
     config = load_profile_config() if config is None else config
+    online = {tool['repo'].casefold() for tool in resolve_online_tools(config, profile) if tool['repo']}
     login = profile.get('user', {}).get('login', 'nisconder')
     shown = {
         (p.get('fullName') or f'{login}/{p["name"]}').casefold()
@@ -64,7 +65,7 @@ def select_more_repositories(profile, config=None):
         if repo.get('isFork') or repo.get('isArchived') or repo.get('isProfile'):
             continue
         full_name = f'{login}/{repo["name"]}'.casefold()
-        if full_name not in shown:
+        if full_name not in shown and repo['name'].casefold() not in online:
             eligible[repo['name'].casefold()] = repo
     more_cfg = config.get('moreProjects', {})
     limit = max(0, int(more_cfg.get('limit', 4)))
@@ -113,13 +114,15 @@ def summarize_languages(profile, limit=6):
     return ordered[:max(0, int(limit))]
 
 
-def picture(asset, alt, width='100%'):
+def picture(asset, alt, *, inline=False):
+    width = ' align="right"' if inline else ' width="100%"'
+    breakpoint = 1099 if inline else 875
     alt = html.escape(alt, quote=True)
     return f'''<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/{asset}-mobile-light.svg">
-  <source media="(max-width: 640px)" srcset="assets/{asset}-mobile-dark.svg">
+  <source media="(max-width: {breakpoint}px) and (prefers-color-scheme: light)" srcset="assets/{asset}-mobile-light.svg">
+  <source media="(max-width: {breakpoint}px)" srcset="assets/{asset}-mobile-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/{asset}-light.svg">
-  <img src="assets/{asset}-dark.svg" width="{width}" alt="{alt}">
+  <img src="assets/{asset}-dark.svg"{width} alt="{alt}">
 </picture>'''
 
 
@@ -140,190 +143,143 @@ def cache_asset_urls(readme, root=ROOT):
         content = (root / path).read_bytes()
         digest = hashlib.sha256(content).hexdigest()[:10]
         return path + '?v=' + digest
-    return re.sub(r'(?<![A-Za-z0-9_/:.-])(?P<path>assets/[A-Za-z0-9_./-]+\.svg)(?:\?v=[A-Za-z0-9]+)?', version, readme)
+    # Hash only generated image attributes. A repository description can
+    # legitimately mention a different project's assets directory.
+    return re.sub(r'(?:(?<=src=")|(?<=srcset="))(?P<path>assets/[A-Za-z0-9_.-]+\.svg)'
+                  r'(?:\?v=[A-Za-z0-9]+)?(?=")', version, readme)
 
 
-def _section_summary(sec):
-    index = sec.get('index') or ''
-    title = sec.get('title') or ''
-    if index:
-        return f'<code>{html.escape(index)}</code> — {html.escape(title)}'
-    return html.escape(title)
+def link(url, label, title=''):
+    url = html.escape(safe_https_url(url), quote=True)
+    tip = f' title="{html.escape(clean_text(title), quote=True)}"' if title else ''
+    return f'<a href="{url}"{tip}>{html.escape(clean_text(label))}</a>'
 
 
-def _render_portal(profile, config):
-    bio = clean_text(profile.get('user', {}).get('bio'))
-    tagline = (bio if config.get('useGithubBio') and bio else '') or clean_text(config.get('tagline'))
+def symbol(name):
+    return ''.join(line.strip() for line in picture('pin-' + name, '', inline=True).splitlines())
+
+
+def field(value, label, width=15):
+    # Use a monospace run for the link column. Long names retain a wrap point.
+    spaces = max(1, width - len(label))
+    return '<samp><strong>' + value + '</strong>' + '&nbsp;' * spaces + '</samp>'
+
+
+def group(key, section, entries):
+    if not entries:
+        return ''
+    label = ' · '.join(filter(None, (section['title'], section['subtitle'])))
+    head = picture('section-' + key, label)
+    return head + '\n' + '\n'.join('<p>' + entry + '</p>' for entry in entries)
+
+
+def _render_portal(config):
     links = [
-        '<a href="' + html.escape(safe_https_url(item['url']), quote=True) + '">'
-        + html.escape(clean_text(item['label'])) + '</a>'
+        link(item['url'], item['label'])
         for item in config.get('portalLinks', [])
         if clean_text(item.get('label')) and clean_text(item.get('url'))
     ]
-    parts = []
-    if links:
-        parts.append('<p><code>index</code> · ' + ' · '.join(links) + '</p>')
-    if tagline:
-        parts.append('<blockquote>\n  <p>' + html.escape(tagline) + '</p>\n</blockquote>')
-    return '\n'.join(parts)
+    return '<p>' + '&ensp; / &ensp;'.join(links) + '</p>' if links else ''
 
 
 def _render_online(profile, config, sections):
-    repos = {
-        repo['name'].casefold(): repo
-        for repo in profile.get('repositories', [])
-        if isinstance(repo, dict) and repo.get('name')
-    }
+    repos = {r['name'].casefold(): r for r in profile.get('repositories', [])}
     entries = []
     for tool in resolve_online_tools(config, profile):
-        title = html.escape(tool['title'])
-        summary = html.escape(tool['summary'])
-        url = html.escape(tool['url'], quote=True)
-        head_parts = [f'<a href="{url}"><strong>{title}</strong></a>']
-        if tool.get('repo') and tool['repo'].casefold() in repos:
-            repo_obj = repos[tool['repo'].casefold()]
-            repo_url = html.escape(safe_https_url(repo_obj['url']), quote=True)
-            head_parts.append(f'<sub><a href="{repo_url}">源码</a></sub>')
-        entries.append(
-            f'    <li>\n'
-            f'      {" · ".join(head_parts)}<br>\n'
-            f'      {summary}\n'
-            f'    </li>'
-        )
-    summary_tag = _section_summary(sections['online'])
-    if not entries:
-        return f'<details open>\n  <summary>{summary_tag}</summary>\n</details>'
-    return (
-        f'<details open>\n  <summary>{summary_tag}</summary>\n'
-        '  <ul>\n' + '\n'.join(entries) + '\n  </ul>\n</details>'
-    )
+        name = tool['title']
+        repo = repos.get((tool['repo'] or '').casefold())
+        parts = symbol('web-' + tool['id']) + field(link(tool['url'], name, tool['summary']), name)
+        if repo:
+            parts += '<samp>' + link(repo['url'], '源码', name + ' · ' + _format_meta(repo)) + '</samp>&ensp;'
+        entries.append(parts + html.escape(tool['summary']))
+    return group('online', sections['online'], entries)
 
 
 def _format_meta(project):
     lang = clean_text(project.get('language')) or '未标注'
     stars = int(project.get('stars', 0))
     forks = int(project.get('forks', 0))
-    parts = [html.escape(lang), f'{stars:,}★']
-    if forks > 0:
-        parts.append(f'{forks:,}\u00a0Fork')
-    return ' · '.join(parts)
+    kind = '最近合并' if project.get('relationship') == 'contributor' else '最近推送'
+    metrics = f'{lang} · {stars:,}★ · {forks:,} Fork · {kind} {generate_identity.event_date(project)}'
+    return ' · '.join(filter(None, [clean_text(project.get('description')), metrics]))
 
 
 def _render_project_entry(project):
     title, description = generate_projects.display_copy(project)
-    full_name = clean_text(project.get('fullName', project['name']))
-    contributed = project.get('relationship') == 'contributor'
-    label = full_name if contributed else title
-    url = html.escape(project['url'], quote=True)
     meta = _format_meta(project)
-
-    if contributed:
+    if project.get('relationship') == 'contributor':
+        label = project['fullName']
         merged = project['contribution']['mergedPullRequests']
-        owner, sep, repo_name = label.partition('/')
-        display_label = (
-            f'{html.escape(owner)}/<wbr>{html.escape(repo_name)}'
-            if sep
-            else html.escape(label)
+        tip = f'贡献者 · 已核验 {merged} 个合并 PR · {meta}'
+        pulls = ' &nbsp;'.join(
+            link(pr['url'], '#' + str(pr['number']), pr['title'])
+            for pr in project['contribution']['pullRequests']
         )
-        links = ' '.join(
-            '<a href="' + html.escape(pull['url'], quote=True) + '" title="'
-            + html.escape(pull['title'], quote=True) + '">#' + str(pull['number']) + '</a>'
-            for pull in project['contribution']['pullRequests']
-        )
-        return (
-            f'    <li>\n'
-            f'      <a href="{url}"><strong><code>{display_label}</code></strong></a> · '
-            f'<sub>贡献者 · 已核验 {merged} 个合并 PR · {meta}</sub><br>\n'
-            f'      {html.escape(description)} <sub>PR\u00a0{links}</sub>\n'
-            f'    </li>'
-        )
+        return (symbol(generate_identity.project_pin(project))
+                + field(link(project['url'], title, label + ' · ' + tip), title, 22)
+                + '<samp>' + pulls + '</samp><br>'
+                + html.escape(description))
 
-    date_str = generate_projects.updated_date(project).replace('更新 ', '').replace('-', '&#8209;')
-    return (
-        f'    <li>\n'
-        f'      <a href="{url}"><strong><code>{html.escape(label)}</code></strong></a> · '
-        f'<sub>{meta} · {date_str}</sub><br>\n'
-        f'      {html.escape(description)}\n'
-        f'    </li>'
-    )
+    count = f'{int(project.get("stars", 0)):>2,}'.replace(' ', '&nbsp;')
+    return (symbol(generate_identity.project_pin(project))
+            + field(link(project['url'], title, meta), title, 11)
+            + f'<samp>☆&nbsp;{count}</samp>&ensp;'
+            + html.escape(description))
 
 
-def _render_more(profile, config):
+def _render_more(profile, config, sections):
     more = select_more_repositories(profile, config)
     if not more:
         return ''
-    links = [
-        '<a href="' + html.escape(safe_https_url(repo['url']), quote=True) + '">'
-        + html.escape(clean_text(repo['name'])) + '</a>'
-        for repo in more
-    ]
-    return '<p><code>other/</code> · ' + ' · '.join(links) + '</p>'
+    links = [link(r['url'], r['name'], _format_meta(r)) for r in more]
+    return ('<p><strong>' + html.escape(sections['more']['title'])
+            + '</strong>&ensp;<samp>' + '&ensp;·&ensp;'.join(links) + '</samp></p>')
 
 
 def _render_footer(profile, config):
     langs = summarize_languages(profile, limit=config.get('languageLimit', 6))
     note = clean_text(config.get('footerNote'))
-    prefix = f'常用语言：{" · ".join(langs)}。' if langs else ''
-    return f'<sub>{html.escape(prefix + note)}</sub>'
+    prefix = f'常用语言 {" · ".join(langs)}。' if langs else ''
+    return '<sub>' + html.escape(prefix + note) + '</sub>'
 
 
 def update_readme(readme, profile, contributions, config=None, root=ROOT):
     config = load_profile_config() if config is None else config
     login = clean_text(profile.get('user', {}).get('login')) or 'nisconder'
-    sections = resolve_sections(config, login)
-
-    if '<!-- BEGIN:hero -->' in readme:
-        readme = replace_region(readme, 'hero', picture('emergence', login))
-    if '<!-- BEGIN:portal -->' in readme:
-        readme = replace_region(readme, 'portal', _render_portal(profile, config))
-    if '<!-- BEGIN:online -->' in readme:
-        readme = replace_region(readme, 'online', _render_online(profile, config, sections))
-
-    stats = profile['stats']
-    overview_url = f'https://github.com/{login}?tab=overview'
-    snap_date = html.escape(profile['snapshotDate']).replace('-', '&#8209;')
-    stats_line = (
-        f'<p><sub>公开仓库 {stats["publicRepositories"]} · '
-        f'自有非 Fork {stats["originalStars"]}★ / {stats["originalForks"]}\u00a0Fork · '
-        f'关注者 {profile["user"]["followers"]} · '
-        f'<a href="{html.escape(overview_url, quote=True)}">近一年 {contributions["totalContributions"]} 次贡献</a> · '
-        f'{snap_date}</sub></p>'
-    )
-    readme = replace_region(readme, 'stats', stats_line)
-    calendar = (
-        f'<a href="{html.escape(overview_url, quote=True)}">\n'
-        + picture(
-            'activity',
-            f'近一年 {contributions["totalContributions"]} 次贡献；数据日期 {contributions["snapshotDate"]}。',
-        )
-        + '\n</a>'
-    )
-    readme = replace_region(readme, 'activity', calendar)
-
+    sections = generate_identity.resolve_sections(config, profile)
     owned = [p for p in profile['projects'] if p.get('relationship') != 'contributor']
     contributed = [p for p in profile['projects'] if p.get('relationship') == 'contributor']
-    blocks = []
-    if owned:
-        blocks.append(
-            f'<details open>\n  <summary>{_section_summary(sections["owned"])}</summary>\n  <ul>\n'
-            + '\n'.join(_render_project_entry(p) for p in owned)
-            + '\n  </ul>\n</details>'
-        )
-    if contributed:
-        blocks.append(
-            f'<details open>\n  <summary>{_section_summary(sections["contrib"])}</summary>\n  <ul>\n'
-            + '\n'.join(_render_project_entry(p) for p in contributed)
-            + '\n  </ul>\n</details>'
-        )
-    readme = replace_region(readme, 'projects', '\n\n'.join(blocks) if blocks else '暂无项目')
-
-    if '<!-- BEGIN:more -->' in readme:
-        readme = replace_region(readme, 'more', _render_more(profile, config))
-    if '<!-- BEGIN:colophon -->' in readme:
-        readme = replace_region(readme, 'colophon', f'<p>{_section_summary(sections["colophon"])}</p>')
-    if '<!-- BEGIN:footer -->' in readme:
-        readme = replace_region(readme, 'footer', _render_footer(profile, config))
-
+    projects = [
+        group(key, sections[key], [_render_project_entry(p) for p in items])
+        for key, items in [('owned', owned), ('contrib', contributed)] if items
+    ]
+    stats = profile['stats']
+    overview = f'https://github.com/{login}?tab=overview'
+    repositories = f'https://github.com/{login}?tab=repositories'
+    total = f'近一年 {contributions["totalContributions"]:,} 次贡献'
+    date = html.escape(profile['snapshotDate']).replace('-', '&#8209;')
+    count = str(stats["publicRepositories"]) + ' 个公开仓库'
+    stats_line = (f'<p><samp>{link(repositories, count)} &ensp; {stats["originalStars"]}★ &ensp; '
+                  f'{stats["originalForks"]} Fork &ensp; 关注者 {profile["user"]["followers"]}</samp></p>')
+    legend = f'页首每条线代表一周，铜色标出贡献最多的周。数据更新于 {date}。'
+    source = link(f'https://github.com/{login}/{login}/blob/main/scripts/generate_identity.py', '绘图源码')
+    workflow = link(f'https://github.com/{login}/{login}/actions/workflows/update-profile.yml', '更新记录')
+    chart = picture('activity', total + '，按周排列。')
+    line = generate_identity.tagline(profile, config)
+    content = {
+        'hero': picture('traces', (login + ' — ' + line) if line else login),
+        'portal': _render_portal(config),
+        'online': _render_online(profile, config, sections),
+        'projects': '\n\n'.join(projects),
+        'more': _render_more(profile, config, sections),
+        'stats': stats_line,
+        'activity': f'<a href="{overview}">\n{chart}\n</a>',
+        'footer': ('<details>\n<summary>图例与数据来源</summary>\n'
+                   f'<p><sub>{legend} {source} · {workflow}</sub><br>{_render_footer(profile, config)}</p>\n</details>'),
+    }
+    for name, body in content.items():
+        if f'<!-- BEGIN:{name} -->' in readme:
+            readme = replace_region(readme, name, body)
     return cache_asset_urls(readme) if root == ROOT else cache_asset_urls(readme, root=root)
 
 
@@ -335,13 +291,14 @@ def main():
         raise ValueError('Profile and contributions must have the same data date')
     featured = json.loads((ROOT / 'data/featured-projects.json').read_text(encoding='utf-8'))['projects']
     config = load_profile_config(ROOT)
-    profile['projects'] = select_projects(profile, featured=featured)
+    online = [tool['repo'] for tool in resolve_online_tools(config, profile) if tool['repo']]
+    profile['projects'] = select_projects(profile, featured=featured, excluded=online)
     profile_path.write_text(json.dumps(profile, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     generate_identity.main(profile=profile, contributions=contributions, config=config)
     readme_path = ROOT / 'README.md'
     readme = update_readme(readme_path.read_text(encoding='utf-8'), profile, contributions, config=config)
     readme_path.write_text(readme, encoding='utf-8', newline='\n')
-    print('Updated archival Emergence SVGs, README sections, and asset hashes.')
+    print('Updated profile traces, README sections, and asset hashes.')
 
 
 if __name__ == '__main__':

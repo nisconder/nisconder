@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="21" viewBox="0 0 23 21" role="img" aria-labelledby="title desc">
+<title id="title">gate</title><desc id="desc"></desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
+</style><g transform="translate(1 4) scale(0.375 0.74)"><g fill="none" stroke-width="2" stroke-linejoin="round"><path stroke="#405acc" d="M22 9L25 12L31 6"/><path stroke="#007a77" d="M2 9H17M17 3V15H30L36 9L30 3H17M36 9H54"/></g><circle cx="2" cy="9" r="1.8" fill="#405acc"/><circle cx="54" cy="9" r="2" fill="#c25312"/></g></svg>

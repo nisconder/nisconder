@@ -1,80 +1,124 @@
+"""Regression tests for the profile artwork and its public data sources."""
+import copy
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from emergence_theme import PALETTES, validate_svg
-from generate_identity import activity, emergence, main as generate_identity_main, statistics
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from emergence_theme import load_profile_config, validate_svg
+from generate_identity import (
+    INKS, banner, event_date, history, main, project_pin, resolve_sections,
+    symbol, weekly_totals,
+)
+
+
+def calendar(*values):
+    return {
+        "snapshotDate": "2026-12-12",
+        "totalContributions": sum(values),
+        "weeks": [{"contributionDays": [{"contributionCount": value}]} for value in values],
+    }
+
+
+def paths(svg):
+    return list(ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}path"))
 
 
 class IdentityDataTests(unittest.TestCase):
-    def test_emergence_renders_quiet_archival_variants(self):
-        for palette in PALETTES.values():
-            for mobile in (False, True):
-                raw = emergence(palette, mobile, login='dynamic-user')
-                validate_svg(raw)
-                root = ET.fromstring(raw)
-                self.assertIn('0 0 440 ' if mobile else '0 0 1000 ', root.attrib['viewBox'])
-                texts = ' '.join(node.text or '' for node in root.iter('{http://www.w3.org/2000/svg}text'))
-                self.assertIn('dynamic-user', texts)
+    def setUp(self):
+        self.profile = {"user": {"login": "nisconder"}, "repositories": [], "projects": []}
+        self.config = load_profile_config()
 
-    def test_stats_values_and_the_metric_scope_are_visible_in_all_variants(self):
-        data = dict(snapshotDate='2026-11-08', user=dict(followers=321),
-                    stats=dict(publicRepositories=15, originalStars=1234, originalForks=12))
-        for palette in PALETTES.values():
-            for mobile in (False, True):
-                svg = statistics(palette, data, mobile)
-                validate_svg(svg)
-                root = ET.fromstring(svg)
-                texts = [node.text for node in root.iter('{http://www.w3.org/2000/svg}text')]
-                for value in ['15', '1,234', '12', '321']:
-                    self.assertIn(value, texts)
-                self.assertTrue(any('非 Fork' in value for value in texts))
-                self.assertTrue(any('2026-11-08' in value for value in texts))
+    def test_weekly_paths_and_peaks_match_on_both_sizes_and_both_themes(self):
+        data = calendar(2, 0, 9, 1)
+        data["weeks"][0]["contributionDays"].append({"contributionCount": 7})
+        data["totalContributions"] += 7
+        self.assertEqual(weekly_totals(data), [9, 0, 9, 1])
+        for mobile in (False, True):
+            for p in INKS.values():
+                hero = banner(p, self.profile, data, self.config, mobile)
+                graph = history(p, data, mobile)
+                for svg in (hero, graph):
+                    validate_svg(svg)
+                    self.assertIn('viewBox="0 0 440 ' if mobile else 'viewBox="0 0 1000 ', svg)
+                    self.assertEqual(sum(el.get("stroke") == p["peak"] for el in paths(svg)), 2)
+                self.assertEqual(len(paths(graph)), 4)
+                self.assertEqual(sum(el.get("stroke") == "url(#wire)" for el in paths(hero)), 2)
+                self.assertIn("19 次贡献", graph)
+                self.assertIn("9 次", graph)
 
-    def test_mobile_calendar_total_matches_only_the_displayed_weeks(self):
-        weeks = [dict(contributionDays=[dict(date=f'2026-01-{i+1:02}', contributionCount=1,
-                                          contributionLevel='FIRST_QUARTILE')]) for i in range(27)]
-        data = dict(snapshotDate='2026-11-08', weeks=weeks)
-        mobile = activity(PALETTES['light'], data, True)
-        desktop = activity(PALETTES['light'], data, False)
-        validate_svg(mobile)
-        validate_svg(desktop)
-        self.assertIn('26 次', mobile)
-        self.assertIn('27 次贡献', desktop)
-        self.assertIn('2026-11-08', mobile)
+    def test_changing_the_distribution_changes_the_drawing_even_at_the_same_total(self):
+        first = calendar(5, 0, 2)
+        second = calendar(0, 5, 2)
+        p = INKS["dark"]
+        self.assertNotEqual(banner(p, self.profile, first, self.config),
+                            banner(p, self.profile, second, self.config))
+        self.assertNotEqual(history(p, first), history(p, second))
+        for data in (calendar(0), calendar(0, 0), calendar(*range(53))):
+            validate_svg(banner(p, self.profile, data, self.config, True))
+            svg = history(p, data, True)
+            validate_svg(svg)
+            self.assertEqual(len(paths(svg)), len(data["weeks"]))
+            if not data["totalContributions"]:
+                self.assertFalse(any(el.get("stroke") == p["peak"] for el in paths(svg)))
 
-    def test_main_generates_archival_set_and_prunes_retired_svgs(self):
-        profile = {
-            'snapshotDate': '2026-12-12',
-            'user': {'login': 'nisconder', 'followers': 9},
-            'stats': {'publicRepositories': 22, 'originalStars': 60, 'originalForks': 3},
-        }
-        contributions = {
-            'snapshotDate': '2026-12-12',
-            'totalContributions': 2,
-            'weeks': [{'contributionDays': [{'date': '2026-12-12', 'contributionCount': 2, 'contributionLevel': 'FIRST_QUARTILE'}]}],
-        }
+    def test_login_and_bio_override_are_safe_and_bounded(self):
+        profile = {"user": {"login": "new-user", "bio": "a <b> & " + "长" * 200}}
+        config = dict(self.config, useGithubBio=True)
+        for p in INKS.values():
+            svg = banner(p, profile, calendar(5), config, True)
+            validate_svg(svg)
+            self.assertIn("new-user", svg)
+            self.assertIn("&lt;b&gt; &amp;", svg)
+            self.assertNotIn("<b>", svg)
+
+    def test_symbols_and_section_labels_use_push_or_verified_merge_as_appropriate(self):
+        project = {"name": "sample", "language": "Rust", "pushedAt": "2026-11-11T19:00:00Z"}
+        upstream = dict(project, owner="Example", fullName="Example/sample", relationship="contributor",
+                        contribution={"mergedPullRequests": 2, "pullRequests": [
+                            {"mergedAt": "2026-11-03T23:00:00Z"}, {"mergedAt": "2026-11-02T09:00:00Z"}]})
+        self.assertEqual(event_date(project), "2026-11-12")
+        self.assertEqual(event_date(upstream), "2026-11-04")
+        self.assertNotEqual(project_pin(upstream), project_pin(project))
+        with self.assertRaises(ValueError):
+            project_pin(dict(project, name="../out"))
+        self.profile["projects"] = [project, upstream]
+        config = {"sections": {"owned": {"subtitle": "{date}"}, "contrib": {"subtitle": "{merged}"}}}
+        sections = resolve_sections(config, self.profile)
+        self.assertEqual(sections["owned"]["subtitle"], "2026-11-12")
+        self.assertEqual(sections["contrib"]["subtitle"], "2")
+        for p in INKS.values():
+            large = symbol(p, "merge", upstream, False)
+            small = symbol(p, "merge", upstream, True)
+            validate_svg(large)
+            validate_svg(small)
+            self.assertIn("Rust", large)
+            self.assertIn("2026-11-04", large)
+            self.assertNotIn("2026-11-12", large)
+            self.assertNotIn("Rust", small)
+
+    def test_main_prunes_retired_and_removed_pins_without_touching_other_assets(self):
         with tempfile.TemporaryDirectory() as directory:
-            assets_dir = Path(directory)
-            (assets_dir / 'band-online-dark.svg').write_text('<svg/>', encoding='utf-8')
-            (assets_dir / 'rule-online-dark.svg').write_text('<svg/>', encoding='utf-8')
-            (assets_dir / 'glyph-tool-dark.svg').write_text('<svg/>', encoding='utf-8')
-            (assets_dir / 'projects' / 'upstream' / 'Foo').mkdir(parents=True)
-            (assets_dir / 'projects' / 'upstream' / 'Foo' / 'Bar-dark.svg').write_text('<svg/>', encoding='utf-8')
+            target = Path(directory)
+            (target / "custom.svg").write_text("<svg/>")
+            (target / "emergence-dark.svg").write_text("<svg/>")
+            (target / "projects" / "old").mkdir(parents=True)
+            (target / "projects" / "old" / "stale.svg").write_text("<svg/>")
+            config = copy.deepcopy(self.config)
+            config["onlineTools"] = [{"id": "new", "url": "https://example.test/tool"}]
+            main(self.profile, calendar(8), config, target)
+            for variant in ("dark", "light", "mobile-dark", "mobile-light"):
+                for element in ("traces", "activity", "section-online", "pin-web-new"):
+                    self.assertTrue((target / f"{element}-{variant}.svg").exists())
+            config["onlineTools"].clear()
+            main(self.profile, calendar(0), config, target)
+            self.assertFalse(any(target.glob("pin-web-new*.svg")))
+            self.assertFalse((target / "emergence-dark.svg").exists())
+            self.assertFalse((target / "projects").exists())
+            self.assertTrue((target / "custom.svg").exists())
 
-            generate_identity_main(profile=profile, contributions=contributions, assets_dir=assets_dir)
 
-            self.assertTrue((assets_dir / 'emergence-dark.svg').exists())
-            self.assertIn('own repos', (assets_dir / 'emergence-dark.svg').read_text(encoding='utf-8'))
-            self.assertTrue((assets_dir / 'activity-dark.svg').exists())
-            self.assertFalse((assets_dir / 'band-online-dark.svg').exists())
-            self.assertFalse((assets_dir / 'rule-online-dark.svg').exists())
-            self.assertFalse((assets_dir / 'glyph-tool-dark.svg').exists())
-            self.assertFalse((assets_dir / 'projects').exists())
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

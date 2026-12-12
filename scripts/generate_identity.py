@@ -1,296 +1,258 @@
-"""Quiet engineering Inspector Workspace SVGs (header buffer + activity log).
+"""Draw the profile's signal paths from the public contribution calendar.
 
-Standard library only. Reads normalized GitHub snapshot JSON without network calls.
+The artwork is generated locally with the standard library. No embedded fonts,
+external content or per-visitor requests are needed.
 """
 from __future__ import annotations
 
-from datetime import date
 import json
+import math
 from pathlib import Path
-import xml.etree.ElementTree as ET
 
 from emergence_theme import (
-    PALETTES,
-    clean_text,
-    esc,
-    fit_text,
-    load_profile_config,
-    resolve_online_tools,
-    text,
-    validate_svg,
-    wrap_svg,
+    clean_text, fit_text, load_profile_config, resolve_online_tools,
+    text, text_width, validate_svg, wrap_svg,
 )
+from generate_projects import asset_key, updated_date
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
+INKS = {
+    "dark": dict(ink="#e8f2fa", dim="#a2b7c8", guide="#273a4c", cold="#899dff",
+                 trace="#63e4d1", peak="#ffb575", base="#0d1117"),
+    "light": dict(ink="#112944", dim="#475e72", guide="#d9e3eb", cold="#405acc",
+                  trace="#007a77", peak="#c25312", base="#ffffff"),
+}
 
 
-def _latent_grain(x0, y0, w, h, p, cols, rows, split_x):
-    """Quiet stippled exposure field resolving toward the dark inspector threshold."""
-    dots = []
-    dx = split_x / cols
-    dy = h / rows
-    for ix in range(cols):
-        progress = (ix + 0.5) / cols
-        if progress < 0.16:
-            continue
-        for iy in range(rows):
-            if (ix + iy) % 2 == 1 and progress < 0.58:
-                continue
-            x = x0 + (ix + 0.5) * dx
-            y = y0 + (iy + 0.5) * dy
-            r = 0.75 + 1.05 * (progress ** 1.35)
-            use_cobalt = progress > 0.62 and (ix * 3 + iy) % 5 == 0
-            color = p["cobalt"] if use_cobalt else p["grain"]
-            opacity = 0.18 + 0.42 * progress
-            dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{color}" opacity="{opacity:.2f}"/>')
-    return "".join(dots)
+def weekly_totals(calendar):
+    return [sum(day["contributionCount"] for day in week["contributionDays"])
+            for week in calendar["weeks"]]
 
 
-def _compute_inspector_rows(profile, contributions, config):
-    online_count = len(resolve_online_tools(config, profile))
-    owned_active = [
-        r for r in (profile or {}).get("repositories", [])
-        if not r.get("isFork") and not r.get("isArchived") and not r.get("isProfile")
-    ]
-    contributed = [
-        r for r in (profile or {}).get("contributedRepositories", [])
-        if not r.get("isArchived") and r.get("contribution", {}).get("mergedPullRequests", 0) >= 1
-    ]
-    merged_prs = sum(r.get("contribution", {}).get("mergedPullRequests", 0) for r in contributed)
-    stats = (profile or {}).get("stats", {})
-    orig_stars = stats.get("originalStars", 0)
-    pub_repos = stats.get("publicRepositories", len(owned_active))
-    followers = (profile or {}).get("user", {}).get("followers", 0)
-    total_contrib = (contributions or {}).get("totalContributions", 0)
-
-    lang_counts = {}
-    for repo in owned_active:
-        lang = clean_text(repo.get("language"))
-        if lang:
-            lang_counts[lang] = lang_counts.get(lang, 0) + 1
-    top_langs = " · ".join(sorted(lang_counts, key=lambda k: (-lang_counts[k], k.casefold()))[:4]) or "—"
-
-    return [
-        ("browser", f"{online_count} local web labs"),
-        ("owned", f"{len(owned_active)} own repos / {pub_repos} public · {orig_stars}★"),
-        ("upstream", f"{len(contributed)} repos · {merged_prs} merged PRs"),
-        ("stack", top_langs),
-        ("activity", f"{total_contrib} / 365d · {followers} followers"),
-    ]
+# Custom lettering on a 30-unit em. The i shares the contact pad of the traces.
+LETTERS = {
+    "n": (22, "M2 28V8M2 16Q2 8 11 8Q20 8 20 16V28"),
+    "i": (6,  "M3 8V28"),
+    "s": (21, "M19 10Q17 8 11 8H8Q2 8 2 13Q2 17 8 17.6L13 18.3Q19 19 19 23Q19 28 13 28H9Q4 28 2 26"),
+    "c": (21, "M19 11Q17 8 12 8H10Q2 8 2 17V19Q2 28 10 28H12Q17 28 19 25"),
+    "o": (23, "M11.5 8Q2 8 2 17V19Q2 28 11.5 28Q21 28 21 19V17Q21 8 11.5 8Z"),
+    "d": (23, "M21 0V28M21 17Q21 8 12 8H11Q2 8 2 17V19Q2 28 11 28H12Q21 28 21 19"),
+    "e": (22, "M3 18H20V16Q20 8 11 8Q2 8 2 17V19Q2 28 11 28H13Q17 28 19.5 25.5"),
+    "r": (16, "M2 28V8M2 17Q2 8 12 8H14"),
+}
 
 
-def emergence(p, mobile=False, login="nisconder", profile=None, contributions=None, config=None):
-    """Restrained split-pane Inspector header blending Emergence grain with real telemetry."""
-    safe_login = clean_text(login) or "nisconder"
-    escaped_login = esc(safe_login)
-    snap = clean_text((profile or {}).get("snapshotDate")) or "live"
-    rows = _compute_inspector_rows(profile, contributions, config or {})
+def wordmark(p, login, x, baseline, width):
+    if login != "nisconder":
+        return text(x, baseline, fit_text(login, 38, width), 38, p=p, weight=700, cls="mono")
+    advance = sum(LETTERS[c][0] + 6 for c in login) - 6
+    scale = width / advance
+    parts = [f'<g transform="translate({x} {baseline - scale * 28:.2f}) scale({scale:.5f})" '
+             f'fill="none" stroke="{p["ink"]}" stroke-width="5.2" stroke-linecap="square">']
+    pos = 0
+    for c in login:
+        size, path = LETTERS[c]
+        parts.append(f'<path transform="translate({pos} 0)" d="{path}"/>')
+        if c == "i":
+            parts.append(f'<circle cx="{pos + 3}" cy="-1" r="3.4" fill="{p["peak"]}" stroke="none"/>')
+        pos += size + 6
+    return "".join(parts) + "</g>"
 
+
+def spectrum(p):
+    colors = [(0, "guide"), (20, "cold"), (39, "ink"), (55, "trace"),
+              (72, "cold"), (88, "trace"), (100, "guide")]
+    stops = "".join(f'<stop offset="{t}%" stop-color="{p[key]}"/>' for t, key in colors)
+    return ('<defs><linearGradient id="wire" gradientUnits="userSpaceOnUse" '
+            f'x1="0" x2="588">{stops}</linearGradient></defs>')
+
+
+def harness(p, totals):
+    """One path per calendar week. Brightness and the end pad encode activity."""
+    paths = [spectrum(p)]
+    highlights = []
+    peak = max(totals, default=0)
+    for i, count in enumerate(totals):
+        t = i / max(1, len(totals) - 1)
+        a = t * 2 - 1
+        level = math.sqrt(count / max(peak, 1))
+        start = 12 + (i * 13 % 7) * 8
+        end = 573 - (i * 5 % 8) * 8
+        y0 = 144 + 58 * a
+        y1 = 78 - 58 * a
+        # Reflect the two bends about the crossover. The control handles are
+        # collinear at every join, even where the strands change their order.
+        x, y = 155 + 31*a, 91 + 28*a
+        bend, crest = 216 + 2*a, 44 + 30*a
+        dx, dy = 36 - 6*a, 62 - 29*a
+        d = (f'M{start} {y0:.1f} H{85+16*a:.1f} '
+             f'C{x-21:.1f} {y0:.1f} {x-10:.1f} {y+30:.1f} {x:.1f} {y:.1f} '
+             f'S{bend-35:.1f} {crest:.1f} {bend:.1f} {crest:.1f} '
+             f'C{bend+41:.1f} {crest:.1f} {295-dx:.1f} {111-dy:.1f} 295 111 '
+             f'S{590-bend-41:.1f} {222-crest:.1f} {590-bend:.1f} {222-crest:.1f} '
+             f'C{590-bend+35:.1f} {222-crest:.1f} {590-x-10:.1f} {222-y+30:.1f} {590-x:.1f} {222-y:.1f} '
+             f'S{590-x+21:.1f} {y1:.1f} {505-16*a:.1f} {y1:.1f} H{end}')
+        top = count > 0 and count == peak
+        color = p["peak"] if top else 'url(#wire)'
+        weight = 1.55 if top else 0.89 + level * 0.47
+        alpha = 1 if top else 0.53 + level * 0.46
+        layer = highlights if top else paths
+        layer.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{weight:.2f}" opacity="{alpha:.2f}"/>')
+        if count:
+            pad = p["peak"] if top else p["trace"]
+            layer.append(f'<circle cx="{end}" cy="{y1:.1f}" r="{1+level*1.45:.2f}" fill="{pad}"/>')
+    return "\n".join(paths + highlights)
+
+
+def tagline(profile, config):
+    bio = clean_text(profile["user"].get("bio"))
+    return (bio if config.get("useGithubBio") and bio else "") or clean_text(config.get("tagline"))
+
+
+def banner(p, profile, calendar, config, mobile=False):
+    login = clean_text(profile["user"]["login"])
+    line = tagline(profile, config)
+    totals = weekly_totals(calendar)
     if mobile:
-        w, h = 440, 206
-        font_sz = min(28, max(20, round(28 * 9 / max(9, len(safe_login)))))
-        bar_h, split_y = 30, 112
-        plate = f"M264 {bar_h} H{w} V{split_y} H242 Z"
-        strata = "".join(
-            f'<path d="M254 {44 + i * 16} H{w - 14}" stroke="#e6edf3" stroke-width="0.85" opacity="0.14"/>'
-            for i in range(4)
-        )
-        kv = []
-        mobile_rows = [rows[0], rows[1], rows[2], rows[4]]
-        for idx, (key, val) in enumerate(mobile_rows):
-            y = 132 + idx * 19
-            kv.append(text(16, y, key, 11.5, "cobalt", p=p, cls="mono"))
-            kv.append(text(92, y, fit_text(val, 11.5, 330), 11.5, "ink", p=p, cls="mono"))
-        content = f'''<defs>
-<clipPath id="frame"><rect width="{w}" height="{h}" rx="8"/></clipPath>
-<clipPath id="plate-clip"><path d="{plate}"/></clipPath>
-</defs>
-<g clip-path="url(#frame)">
-<rect width="{w}" height="{h}" fill="{p['ground']}"/>
-<rect width="{w}" height="{bar_h}" fill="{p['panel']}"/>
-<path d="M0 {bar_h} H{w} M0 {split_y} H{w}" stroke="{p['rule']}" stroke-width="1"/>
-{text(14, 20, f"{safe_login} / inspector", 11.5, "muted", p=p, cls="mono")}
-{text(w - 14, 20, snap, 11, "muted", p=p, anchor="end", cls="mono")}
-{_latent_grain(0, bar_h, w, split_y - bar_h, p, cols=16, rows=5, split_x=252)}
-<path d="{plate}" fill="{p['monolith']}"/>
-<g clip-path="url(#plate-clip)">
-  <circle cx="352" cy="70" r="56" fill="{p['cobalt']}" opacity="0.18"/>
-  {strata}
-</g>
-<path d="M16 92 H{w - 16}" stroke="{p['vermilion']}" stroke-width="1.1" opacity="0.72"/>
-<circle cx="249" cy="92" r="2.6" fill="{p['vermilion']}"/>
-<text x="16" y="78" font-size="{font_sz}" font-weight="700" letter-spacing="-1.0" fill="{p['ink']}">{escaped_login}</text>
-{"".join(kv)}
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="none" stroke="{p['rule']}" stroke-width="1"/>
-</g>'''
-        return wrap_svg(w, h, f"{safe_login} — inspector", "系统检视面板与潜影曝光图。", content)
-
-    w, h = 1000, 212
-    font_sz = min(38, max(24, round(38 * 9 / max(9, len(safe_login)))))
-    bar_h, col_x = 34, 466
-    plate = f"M264 {bar_h} H{col_x} V{h} H234 Z"
-    strata = "".join(
-        f'<path d="M248 {52 + i * 24} H{col_x - 18}" stroke="#e6edf3" stroke-width="0.9" opacity="0.14"/>'
-        for i in range(7)
-    )
-    gutter = "".join(
-        text(16, 62 + i * 32, f"{i * 2:02d}", 10, "muted", p=p, cls="mono")
-        for i in range(5)
-    )
-    kv = []
-    for idx, (key, val) in enumerate(rows):
-        y = 70 + idx * 26
-        kv.append(text(col_x + 28, y, key, 12.5, "cobalt", p=p, cls="mono"))
-        kv.append(text(col_x + 114, y, fit_text(val, 12.5, 396), 12.5, "ink", p=p, cls="mono"))
-    swatches = "".join(
-        f'<rect x="{col_x + 28 + i * 18}" y="190" width="14" height="4" rx="1" fill="{c}"/>'
-        for i, c in enumerate(p["levels"])
-    )
-    content = f'''<defs>
-<clipPath id="frame"><rect width="{w}" height="{h}" rx="8"/></clipPath>
-<clipPath id="plate-clip"><path d="{plate}"/></clipPath>
-</defs>
-<g clip-path="url(#frame)">
-<rect width="{w}" height="{h}" fill="{p['ground']}"/>
-<rect width="{w}" height="{bar_h}" fill="{p['panel']}"/>
-<path d="M0 {bar_h} H{w} M{col_x} {bar_h} V{h}" stroke="{p['rule']}" stroke-width="1"/>
-{text(18, 22, f"{safe_login} / inspector", 12, "muted", p=p, cls="mono")}
-{text(w - 18, 22, f"local-first · {snap}", 11.5, "muted", p=p, anchor="end", cls="mono")}
-<g opacity="0.45">{gutter}</g>
-{_latent_grain(38, bar_h, col_x - 38, h - bar_h, p, cols=16, rows=7, split_x=214)}
-<path d="{plate}" fill="{p['monolith']}"/>
-<g clip-path="url(#plate-clip)">
-  <circle cx="366" cy="120" r="82" fill="{p['cobalt']}" opacity="0.18"/>
-  {strata}
-</g>
-<path d="M44 152 H{col_x - 18}" stroke="{p['vermilion']}" stroke-width="1.2" opacity="0.72"/>
-<circle cx="247" cy="152" r="3" fill="{p['vermilion']}"/>
-<text x="44" y="132" font-size="{font_sz}" font-weight="700" letter-spacing="-1.4" fill="{p['ink']}">{escaped_login}</text>
-{"".join(kv)}
-{swatches}
-{text(w - 22, 194, "expose hidden state", 11, "muted", p=p, anchor="end", cls="mono")}
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="none" stroke="{p['rule']}" stroke-width="1"/>
-</g>'''
-    return wrap_svg(w, h, f"{safe_login} — inspector", "系统检视面板与潜影曝光图。", content)
-
-
-def statistics(p, data, mobile=False):
-    values = [
-        (data["stats"]["publicRepositories"], "公开仓库", "cobalt"),
-        (data["stats"]["originalStars"], "自有 Stars", "vermilion"),
-        (data["stats"]["originalForks"], "自有 Forks", "cobalt"),
-        (data["user"]["followers"], "关注者", "vermilion"),
-    ]
-    if mobile:
-        w, h = 440, 108
-        content = [
-            f'<path d="M0 46h{w}" stroke="{p["rule"]}" stroke-width="1"/>',
-            f'<path d="M214 4v36M214 52v34" stroke="{p["rule"]}" stroke-width="1"/>',
-        ]
-        for index, (value, label, accent) in enumerate(values):
-            x = 2 if index % 2 == 0 else 230
-            y = 22 if index < 2 else 70
-            content.append(f'<circle cx="{x + 4}" cy="{y - 7}" r="3" fill="{p[accent]}"/>')
-            content.append(text(x + 14, y, f"{value:,}", 20, p=p, weight=700, cls="mono"))
-            content.append(text(x + 14, y + 16, label, 12, "muted", p=p))
-        content.append(text(2, 100, f'非 Fork 自有仓库 · {data["snapshotDate"]}', 11.5, "muted", p=p, cls="mono"))
-        return wrap_svg(
-            w,
-            h,
-            "GitHub 公开数据",
-            f'公开仓库 {values[0][0]}，自有非 Fork Stars {values[1][0]}、Forks {values[2][0]}，关注者 {values[3][0]}。更新 {data["snapshotDate"]}。',
-            "".join(content),
-        )
-
-    w, h = 1000, 64
-    content = []
-    for index, (value, label, accent) in enumerate(values):
-        x = index * 184
-        if index > 0:
-            content.append(f'<path d="M{x - 24} 8v44" stroke="{p["rule"]}" stroke-width="1"/>')
-        content.append(f'<rect x="{x}" y="8" width="14" height="3" fill="{p[accent]}"/>')
-        content.append(text(x, 34, f"{value:,}", 23, p=p, weight=700, cls="mono"))
-        content.append(text(x, 52, label, 13, "muted", p=p))
-    content.append(text(w, 30, "自有非 Fork 仓库", 12.5, "muted", p=p, anchor="end"))
-    content.append(text(w, 50, data["snapshotDate"], 12.5, "muted", p=p, anchor="end", cls="mono"))
-    return wrap_svg(
-        w,
-        h,
-        "GitHub 公开数据",
-        f'公开仓库 {values[0][0]}，自有非 Fork Stars {values[1][0]}、Forks {values[2][0]}，关注者 {values[3][0]}。更新 {data["snapshotDate"]}。',
-        "".join(content),
-    )
-
-
-def activity(p, data, mobile=False):
-    weeks = data["weeks"][-26:] if mobile else data["weeks"]
-    count = sum(d["contributionCount"] for week in weeks for d in week["contributionDays"])
-    level_keys = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
-
-    if mobile:
-        w, h = 440, 154
-        bar_h = 28
-        pitch, radius, row_pitch = 15.6, 4.0, 12.0
-        x0 = (w - (len(weeks) - 1) * pitch) / 2
-        y0 = 46
-        legend_x = w - 78
-        content = [
-            f'<rect width="{w}" height="{h}" rx="8" fill="{p["ground"]}"/>',
-            f'<rect width="{w}" height="{bar_h}" fill="{p["panel"]}"/>',
-            f'<path d="M0 {bar_h} H{w}" stroke="{p["rule"]}" stroke-width="1"/>',
-            text(14, 19, f"activity.log · 26w · {count} 次", 11.5, "muted", p=p, cls="mono"),
-        ]
-        for idx, color in enumerate(p["levels"]):
-            content.append(f'<circle cx="{legend_x + idx * 14}" cy="14" r="3.4" fill="{color}"/>')
-        closing = (
-            f'<path d="M14 {h - 14} H{w - 14}" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<path d="M{w - 72} {h - 14} H{w - 14}" stroke="{p["vermilion"]}" stroke-width="1.2" opacity="0.72"/>'
-        )
-        footer_y, footer_x, footer_size = h - 4, w - 14, 10
+        width, height, margin = 440, 135, 3
+        word_w, baseline, size, line_y = 188, 61, 16, 96
+        origin, scale_x, scale_y = 205, 0.405, 0.59
     else:
-        w, h = 1000, 168
-        bar_h = 30
-        pitch, radius, row_pitch = 18.0, 4.3, 13.0
-        x0 = (w - (len(weeks) - 1) * pitch) / 2
-        y0 = 50
-        legend_x = w - 96
-        content = [
-            f'<rect width="{w}" height="{h}" rx="8" fill="{p["ground"]}"/>',
-            f'<rect width="{w}" height="{bar_h}" fill="{p["panel"]}"/>',
-            f'<path d="M0 {bar_h} H{w}" stroke="{p["rule"]}" stroke-width="1"/>',
-            text(18, 20, f"activity.log · 52w · {count} 次贡献", 12, "muted", p=p, cls="mono"),
-        ]
-        for idx, color in enumerate(p["levels"]):
-            content.append(f'<circle cx="{legend_x + idx * 15}" cy="15" r="3.6" fill="{color}"/>')
-        closing = (
-            f'<path d="M18 {h - 16} H{w - 18}" stroke="{p["rule"]}" stroke-width="1"/>'
-            f'<path d="M{w - 132} {h - 16} H{w - 18}" stroke="{p["vermilion"]}" stroke-width="1.2" opacity="0.72"/>'
-            f'<circle cx="{w - 132}" cy="{h - 16}" r="2.2" fill="{p["cobalt"]}"/>'
-        )
-        footer_y, footer_x, footer_size = h - 5, w - 18, 10.5
+        width, height, margin = 1000, 222, 3
+        word_w, baseline, size, line_y = 310, 111, 20, 162
+        origin, scale_x, scale_y = 372, 1.08, 1
+    graphic = (f'<g transform="translate({origin} 0) scale({scale_x} {scale_y})">'
+               + harness(p, totals) + '</g>')
+    label = wordmark(p, login, margin, baseline, word_w)
+    label += text(margin, line_y, fit_text(line, size, origin-margin-2), size, "dim", p=p)
+    alt = f'{line} {len(totals)} 周贡献记录，每周一条线，峰值为 {max(totals, default=0)} 次。'
+    return wrap_svg(width, height, login, alt, graphic + label)
 
-    for col, week in enumerate(weeks):
-        for day in week["contributionDays"]:
-            weekday = (date.fromisoformat(day["date"]).weekday() + 1) % 7
-            level = level_keys.index(day["contributionLevel"])
-            cx = x0 + col * pitch
-            cy = y0 + weekday * row_pitch
-            content.append(
-                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{radius}" fill="{p["levels"][level]}">'
-                f'<title>{day["date"]}: {day["contributionCount"]} contributions</title></circle>'
-            )
 
-    content.append(closing)
-    content.append(text(footer_x, footer_y, data["snapshotDate"], footer_size, "muted", p=p, anchor="end", cls="mono"))
-    content.append(f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="none" stroke="{p["rule"]}" stroke-width="1"/>')
-    return wrap_svg(
-        w,
-        h,
-        "年度贡献记录",
-        f'数据日期 {data["snapshotDate"]}，图中显示 {count} 次贡献。',
-        "".join(content),
-    )
+def history(p, calendar, mobile=False):
+    """Give the decorative bundle a quantitative, chronological key."""
+    totals = weekly_totals(calendar)
+    width, height = (440, 85) if mobile else (1000, 93)
+    peak = max(totals, default=0)
+    step = (width - 10) / max(len(totals), 1)
+    label = f'近一年 {sum(totals):,} 次贡献'
+    detail = f'单周最高 {peak:,} 次' if peak else '每周贡献'
+    size = 15 if mobile else 17
+    body = [text(1, 19, label, size, "ink", p=p, weight=600),
+            text(width-2, 19, detail, size-1, "peak", p=p, anchor="end")]
+    for i, count in enumerate(totals):
+        x = 5 + (i + 0.5) * step
+        y = height - 6 - count / max(1, peak) * (height - 38)
+        color = p["peak"] if peak and count == peak else p["trace"] if count else p["guide"]
+        body.append(f'<path d="M{x:.2f} {height-6}V{y:.2f}" stroke="{color}" stroke-width="1.5"/>'
+                    f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2.3" fill="{color}"/>')
+    start, end = calendar.get("periodStart"), calendar.get("periodEnd")
+    if start and end:
+        height += 21
+        body += [text(1, height-5, start, 13, "dim", p=p, cls="mono"),
+                 text(width-1, height-5, end, 13, "dim", p=p, cls="mono", anchor="end")]
+    return wrap_svg(width, height, "每周贡献", f'{calendar["snapshotDate"]} · {label}', "".join(body))
+
+
+# Each miniature diagram has the same two terminals. Geometry represents the
+# operation (step, reveal a gap, compare, gate, cross, fan out, choose, merge).
+SYMBOLS = {
+    "step": ("M2 12H15V8H27V4H40V12H54", "M15 14H40"),
+    "gap": ("M2 9H20M36 9H54M28 3V15", "M22 5H19V13H22M34 5H37V13H34"),
+    "diff": ("M2 9H12L18 3H38L44 9H54", "M12 9L18 15H38L44 9M25 9H31"),
+    "gate": ("M2 9H17M17 3V15H30L36 9L30 3H17M36 9H54", "M22 9L25 12L31 6"),
+    "bridge": ("M2 9H10C20 9 19 15 28 15S36 9 46 9H54", "M2 9H10C20 9 19 3 28 3S36 9 46 9H54M15 9H41"),
+    "port": ("M2 9H54", "M12 9L18 3H42M12 9L18 15H42M36 6V12"),
+    "branch": ("M2 9H13L19 3H34L40 9H54", "M13 9L19 15H29M29 12V17"),
+    "merge": ("M2 9H54", "M10 3H25L31 9M10 15H25L31 9"),
+    "bus": ("M2 9H54", "M12 4H44M12 14H44"),
+}
+
+
+def project_pin(project):
+    # asset_key validates both parts. A GitHub owner cannot contain a dot.
+    key = asset_key(project)
+    if project.get("relationship") == "contributor":
+        _, owner, name = key.split("/")
+        return "up-" + owner + "." + name
+    return "repo-" + project["name"]
+
+
+def event_date(project):
+    if project.get("relationship") == "contributor":
+        dates = [pr.get("mergedAt") for pr in project["contribution"]["pullRequests"]]
+        project = {"pushedAt": max(filter(None, dates), default=None)}
+    return updated_date(project).removeprefix("更新 ")
+
+
+def symbol(p, key, project, mobile):
+    primary, secondary = SYMBOLS[key]
+    size = 23 if mobile else 78
+    height = 21
+    y = 12 if key == "step" else 9
+    body = (f'<g transform="translate({1 if mobile else 55} {4 if mobile else 2}) scale({(size-2)/56:.3f} {0.74 if mobile else 1})">'
+            f'<g fill="none" stroke-width="{2 if mobile else 1.4}" stroke-linejoin="round">'
+            f'<path stroke="{p["cold"]}" d="{secondary}"/>'
+            f'<path stroke="{p["trace"]}" d="{primary}"/></g>'
+            f'<circle cx="2" cy="{y}" r="1.8" fill="{p["cold"]}"/>'
+            f'<circle cx="54" cy="{y}" r="2" fill="{p["peak"]}"/></g>')
+    label = ""
+    width = size
+    if not mobile:
+        width = 386
+        lang = clean_text(project.get("language")) or "—"
+        stamp = event_date(project)
+        label = f"{lang} · {stamp}"
+        leads = (f'<path d="M2 5H26L32 {y+2}H58M10 17H26L32 {y+2}'
+                 f'M128 {y+2}H154L160 5H180M154 {y+2}L160 17H172" '
+                 f'fill="none" stroke="{p["guide"]}" stroke-width="1.2"/>')
+        body = leads + body
+        body += text(203, 15, fit_text(lang, 13, 94), 13, "dim", p=p, cls="mono")
+        body += text(width-1, 15, stamp, 13, "dim", p=p, cls="mono", anchor="end")
+    return wrap_svg(width, height, label or key, "", body)
+
+
+def resolve_sections(config, profile):
+    projects = profile.get("projects", [])
+    latest = max((event_date(item) for item in projects
+                  if item.get("relationship") != "contributor" and item.get("pushedAt")), default="—")
+    merged = sum(item["contribution"]["mergedPullRequests"] for item in projects
+                 if item.get("relationship") == "contributor")
+    defaults = {"online": "在线工具", "owned": "开发工具", "contrib": "上游贡献", "more": "更多"}
+    sections = {}
+    for key, title in defaults.items():
+        info = config.get("sections", {}).get(key, {})
+        detail = clean_text(info.get("subtitle")).replace("{date}", latest).replace("{merged}", str(merged))
+        sections[key] = {"title": clean_text(info.get("title")) or title, "subtitle": detail}
+    return sections
+
+
+def section(p, info, mobile):
+    width, height = (440, 36) if mobile else (1000, 40)
+    size = 18 if mobile else 20
+    secondary = 14 if mobile else 16
+    heading = fit_text(info["title"], size, width * 0.4)
+    detail = fit_text(info["subtitle"], secondary, width * 0.4)
+    start = int(text_width(heading, size)) + 20
+    end = width - int(text_width(detail, secondary)) - 20
+    mid = height // 2
+    line = (f'<path d="M{start} {mid}H{end}" stroke="{p["guide"]}" stroke-width="1.3"/>'
+            f'<circle cx="{start}" cy="{mid}" r="2.5" fill="{p["trace"]}"/>'
+            f'<circle cx="{end}" cy="{mid}" r="2.5" fill="{p["guide"]}"/>')
+    return wrap_svg(width, height, heading, detail,
+                    text(0, mid+7, heading, size, "ink", p=p, weight=650)
+                    + line + text(width-1, mid+6, detail, secondary, "dim", anchor="end", p=p))
+
+
+def item_pins(profile, config):
+    repos = {r["name"].casefold(): r for r in profile.get("repositories", [])}
+    for tool in resolve_online_tools(config, profile):
+        repo = repos.get((tool["repo"] or "").casefold(), {})
+        yield "web-" + tool["id"], config.get("symbols", {}).get(tool["repo"], "bus"), repo
+    for item in profile.get("projects", []):
+        key = "merge" if item.get("relationship") == "contributor" else config.get("symbols", {}).get(item["name"], "bus")
+        yield project_pin(item), key, item
 
 
 def main(profile=None, contributions=None, config=None, assets_dir=None):
@@ -308,27 +270,31 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
     target_dir = Path(assets_dir) if assets_dir is not None else ASSETS
     assert sum(d["contributionCount"] for w in data["weeks"] for d in w["contributionDays"]) == data["totalContributions"]
     target_dir.mkdir(parents=True, exist_ok=True)
-    login = clean_text(profile.get("user", {}).get("login")) or "nisconder"
 
     written = set()
     total_written = 0
-    for mode, p in PALETTES.items():
+    pins = {name: (key, repo) for name, key, repo in item_pins(profile, config)}
+    sections = resolve_sections(config, profile)
+    for mode, p in INKS.items():
         for mobile in (False, True):
             suffix = ("mobile-" if mobile else "") + mode
             svgs = [
-                ("emergence", emergence(p, mobile, login=login, profile=profile, contributions=data, config=config)),
-                ("activity", activity(p, data, mobile)),
+                ("traces", banner(p, profile, data, config, mobile)),
+                ("activity", history(p, data, mobile)),
             ]
+            svgs.extend((f"section-{key}", section(p, sections[key], mobile))
+                        for key in ("online", "owned", "contrib"))
+            svgs.extend((f"pin-{name}", symbol(p, key, repo, mobile))
+                        for name, (key, repo) in pins.items())
             for name, svg in svgs:
                 validate_svg(svg)
-                ET.fromstring(svg)
                 dest = target_dir / f"{name}-{suffix}.svg"
                 dest.write_text(svg, encoding="utf-8", newline="\n")
                 written.add(dest.name)
                 total_written += 1
 
     # Prune retired SVG series from earlier layouts.
-    for prefix in ("band-", "online-", "stats-", "rule-", "glyph-"):
+    for prefix in ("emergence-", "section-", "pin-", "band-", "online-", "stats-", "rule-", "glyph-"):
         for stale in target_dir.glob(f"{prefix}*.svg"):
             if stale.name not in written:
                 stale.unlink()
@@ -341,7 +307,7 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
                 directory.rmdir()
         if not any(projects_dir.iterdir()):
             projects_dir.rmdir()
-    print(f"Generated {total_written} inspector Emergence SVGs.")
+    print(f"Generated {total_written} profile SVGs.")
 
 
 if __name__ == "__main__":

@@ -206,27 +206,6 @@ def load_profile_config(root=ROOT):
     return json.loads((Path(root) / "data/profile-config.json").read_text(encoding="utf-8-sig"))
 
 
-def resolve_sections(config, login="nisconder"):
-    safe_login = clean_text(login) or "nisconder"
-    raw = config.get("sections", {})
-    defaults = {
-        "online": ("browser/", "网页工具（全在浏览器本地运行）", "", "cobalt"),
-        "owned": ("local/", "本机工具与项目", "", "vermilion"),
-        "contrib": ("upstream/", "上游修复与协作", "", "cobalt"),
-        "colophon": ("telemetry/", "公开统计与近一年活动", "", "vermilion"),
-    }
-    resolved = {}
-    for slug, (idx, title, subtitle, accent) in defaults.items():
-        entry = raw.get(slug, {})
-        resolved[slug] = {
-            "index": clean_text(entry.get("index", idx)),
-            "title": clean_text(entry.get("title", title)),
-            "subtitle": clean_text(entry.get("subtitle", subtitle).replace("{login}", safe_login)),
-            "accent": entry.get("accent", accent) if entry.get("accent") in {"cobalt", "vermilion"} else accent,
-        }
-    return resolved
-
-
 def resolve_online_tools(config, profile=None):
     repos = {
         repo["name"].casefold(): repo
@@ -258,8 +237,5 @@ def resolve_online_tools(config, profile=None):
             "url": url,
             "title": clean_text(entry.get("title")) or tool_id,
             "summary": summary or "浏览器本地运行工具。",
-            "cta": clean_text(entry.get("cta")) or "浏览器打开 ↗",
-            "motif": clean_text(entry.get("motif")) or tool_id,
-            "flip": bool(entry["flip"]) if "flip" in entry else (len(tools) % 2 == 1),
         })
     return tools

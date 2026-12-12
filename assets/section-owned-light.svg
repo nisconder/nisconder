@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="40" viewBox="0 0 1000 40" role="img" aria-labelledby="title desc">
+<title id="title">开发工具</title><desc id="desc">最近推送 2026-12-10</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+@media(prefers-reduced-motion:reduce){.kinetic,.kinetic *{animation:none!important}}
+</style><text x="0" y="27" font-size="20" fill="#112944" font-weight="650">开发工具</text><path d="M104 20H801" stroke="#d9e3eb" stroke-width="1.3"/><circle cx="104" cy="20" r="2.5" fill="#007a77"/><circle cx="801" cy="20" r="2.5" fill="#d9e3eb"/><text x="999" y="26" font-size="16" fill="#475e72" text-anchor="end">最近推送 2026-12-10</text></svg>

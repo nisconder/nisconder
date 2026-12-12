@@ -1,13 +1,13 @@
 {
-  "tagline": "做些能看清现场状态的小工具：查隐形字符、拆 npm 包、看端口谁在听、追编译宏，也写系统实验笔记。",
+  "tagline": "写工具，记录系统实验。",
   "useGithubBio": false,
   "portalLinks": [
     {
-      "label": "个人网站",
+      "label": "个人站",
       "url": "https://nisconder.pages.dev/"
     },
     {
-      "label": "软件目录",
+      "label": "软件",
       "url": "https://nisconder.pages.dev/software/"
     },
     {
@@ -15,35 +15,36 @@
       "url": "https://nisconder.pages.dev/articles/"
     },
     {
-      "label": "ICS / 8086",
+      "label": "8086 实验",
       "url": "https://nisconder.pages.dev/series/ics-8086/"
     }
   ],
   "sections": {
     "online": {
-      "index": "browser/",
-      "title": "网页工具（全在浏览器本地运行）",
-      "subtitle": "",
-      "accent": "cobalt"
+      "title": "在线工具",
+      "subtitle": "在浏览器本地运行"
     },
     "owned": {
-      "index": "local/",
-      "title": "本机工具与项目",
-      "subtitle": "",
-      "accent": "vermilion"
+      "title": "开发工具",
+      "subtitle": "最近推送 {date}"
     },
     "contrib": {
-      "index": "upstream/",
-      "title": "上游修复与协作",
-      "subtitle": "",
-      "accent": "cobalt"
+      "title": "上游贡献",
+      "subtitle": "{merged} 个已合并的 PR"
     },
-    "colophon": {
-      "index": "telemetry/",
-      "title": "公开统计与近一年活动",
-      "subtitle": "",
-      "accent": "vermilion"
+    "more": {
+      "title": "更多",
+      "subtitle": ""
     }
+  },
+  "symbols": {
+    "8086-step-lab": "step",
+    "paste-xray": "gap",
+    "pack-receipt": "diff",
+    "npm-safe": "gate",
+    "Bifrost": "bridge",
+    "portdoc": "port",
+    "ccwhy": "branch"
   },
   "onlineTools": [
     {
@@ -51,9 +52,7 @@
       "repo": "8086-step-lab",
       "url": "https://nisconder.github.io/8086-step-lab/?demo=stack-order",
       "title": "8086 Step Lab",
-      "summary": "单步执行并回退 16 位汇编，把寄存器、标志位与栈顺序的每步变化摊开看。",
-      "cta": "打开试用",
-      "motif": "strata",
+      "summary": "单步执行与回退",
       "descriptionSha256": "9aa1cd70ad32f32779ccb8c9dc24a365fc7c3e0b6e6d3ff896c75af91047f61f"
     },
     {
@@ -61,9 +60,7 @@
       "repo": "paste-xray",
       "url": "https://nisconder.github.io/paste-xray/",
       "title": "Paste X-Ray",
-      "summary": "粘贴一段文本，当场照出零宽字符、双向控制符、异常空白和隐藏 HTML。",
-      "cta": "打开试用",
-      "motif": "slit",
+      "summary": "定位隐形字符",
       "descriptionSha256": "a2a6cf3114c1134de87a9c883be0483f19c96bd64573897ca5c0bdc49faffa27"
     },
     {
@@ -71,21 +68,17 @@
       "repo": "pack-receipt",
       "url": "https://nisconder.github.io/pack-receipt/",
       "title": "Pack Receipt",
-      "summary": "在浏览器里拆开两个 npm tarball，逐文件核对目录树与增删差异。",
-      "cta": "打开试用",
-      "motif": "delta",
+      "summary": "比较 npm 包内容",
       "descriptionSha256": "8656c9355ea138f554f3ae8c8bd26d69519c809484145ed9a466245ff7916597"
     }
   ],
   "moreProjects": {
     "preferred": [
       "npm-safe-forDSH",
-      "git-auto-updater",
-      "jcli-toolkit",
-      "8086-step-lab"
+      "git-auto-updater"
     ],
-    "limit": 4
+    "limit": 2
   },
   "languageLimit": 5,
-  "footerNote": "每 6 小时同步一次 GitHub 公开数据；Stars / Forks 仅计自有非 Fork 仓库。"
+  "footerNote": "每 6 小时同步，星标与 Fork 只计本人非 Fork 仓库。"
 }

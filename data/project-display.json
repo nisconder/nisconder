@@ -11,12 +11,12 @@
   },
   "Bifrost": {
     "title": "Bifrost",
-    "summary": "Windows 本机用 MCP / A2A 连接 Codex 与 Antigravity，互相派工并回收结果。",
+    "summary": "Codex ↔ Antigravity",
     "descriptionSha256": "10111b70f0728c1adea8d94c6eca04066d61bab36eedc41a01b396ef66541721"
   },
   "ccwhy": {
     "title": "ccwhy",
-    "summary": "翻出 C/C++ 头文件在构建数据库里的候选编译参数，对照语言标准与宏定义差异。",
+    "summary": "对比 C/C++ 宏定义",
     "descriptionSha256": "109cfb3b4b5a6c41cfa73ac4f2c358842073dc66571395c7959e8ce35aef9a4e"
   },
   "nisconder.github.io": {
@@ -26,7 +26,7 @@
   },
   "npm-safe": {
     "title": "npm-safe",
-    "summary": "安装 npm 包前先做本地静态与脚本扫描，标出可疑安装钩子、外联与文件行为。",
+    "summary": "扫描 npm 安装脚本",
     "descriptionSha256": "3c35ab9581b86c68b5edf2d2d4f6febbeed841e564e3b75e11d9ceb887d53325"
   },
   "npm-safe-forDSH": {
@@ -46,17 +46,17 @@
   },
   "portdoc": {
     "title": "portdoc",
-    "summary": "对照 Windows 与 WSL 里的 localhost、IPv4 与 IPv6，查出本机端口究竟由谁监听。",
+    "summary": "Win/WSL 端口占用",
     "descriptionSha256": "f6f3339fb11d59c6ca9c8c3df1429d320cdff736d62865d4939ae9ab87a75931"
   },
   "Escap1ng/VisualLaTeX": {
     "title": "VisualLaTeX",
-    "summary": "多文件 LaTeX 可视化编辑与本机 PDF 编译（修复导入转义、XeLaTeX 路径限制及回归）。",
+    "summary": "修复导入与 XeLaTeX 编译路径",
     "descriptionSha256": "dbbffd00d214f0c69711311948be56d548ecc9cc3340b82fe6c9ed911d486967"
   },
   "InfiniteScope/Keep-Vibe-Brot-Away": {
     "title": "Keep-Vibe-Brot-Away",
-    "summary": "把 Coding Agent 回合聚合成工作单元与证据洞察（实现 WorkUnit/Insight 切片及文档边界）。",
+    "summary": "聚合多轮操作，生成工作摘要",
     "descriptionSha256": "3b08f96685a2783fd76732f9ac6fd6b5fc71cc7d9ff3d7750b72c5177408683f"
   }
 }
