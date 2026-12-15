@@ -56,10 +56,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=dc772a0056">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=ebbd2eec5d">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=cbcb4a9346">
-  <img src="assets/activity-dark.svg?v=38551434b6" width="100%" alt="近一年 880 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=b59fc1a4c2">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=2fda83ebf7">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=c801cfd94c">
+  <img src="assets/activity-dark.svg?v=a696cdbbcd" width="100%" alt="近一年 880 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -67,6 +67,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，铜色标出贡献最多的周。数据更新于 2026&#8209;12&#8209;14。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · TypeScript · Python · C# · Java。每 6 小时同步，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，铜色标出贡献最多的周。数据更新于 2026&#8209;12&#8209;15。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · TypeScript · Python · C# · Java。每 6 小时同步，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->
