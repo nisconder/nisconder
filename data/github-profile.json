@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-12-18",
+  "snapshotDate": "2026-12-19",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -97,10 +97,34 @@
       "isProfile": false
     },
     {
+      "name": "kvba-adapters",
+      "description": "KVBA 外部 Agent 接入，包括 Claude Code、Codex notify、opencode 和 Trae 兼容钩子。",
+      "url": "https://github.com/nisconder/kvba-adapters",
+      "stars": 1,
+      "forks": 0,
+      "language": "JavaScript",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-18T14:03:43Z",
+      "isProfile": false
+    },
+    {
+      "name": "kvba-android",
+      "description": "KVBA 安卓简报阅读器，支持手机本地解密、离线阅读、提醒和本机 RSS。",
+      "url": "https://github.com/nisconder/kvba-android",
+      "stars": 1,
+      "forks": 0,
+      "language": "Kotlin",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-18T14:03:27Z",
+      "isProfile": false
+    },
+    {
       "name": "kvba-pages-lab",
       "description": "KVBA encrypted feed demo with fictional data",
       "url": "https://github.com/nisconder/kvba-pages-lab",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "language": "HTML",
       "isFork": false,
@@ -153,7 +177,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-18T11:39:07Z",
+      "pushedAt": "2026-12-18T16:56:57Z",
       "isProfile": false
     },
     {
@@ -165,7 +189,19 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-17T07:54:38Z",
+      "pushedAt": "2026-12-18T14:38:04Z",
+      "isProfile": false
+    },
+    {
+      "name": "npm-safe-desktop",
+      "description": "Check npm packages and public GitHub repositories before installing. Review evidence, compare risks and copy a pinned command in the npm-safe desktop app.",
+      "url": "https://github.com/nisconder/npm-safe-desktop",
+      "stars": 1,
+      "forks": 0,
+      "language": "JavaScript",
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-12-18T14:38:49Z",
       "isProfile": false
     },
     {
@@ -267,7 +303,6 @@
   ],
   "pinnedRepositories": [
     "npm-safe",
-    "portdoc",
     "Bifrost"
   ],
   "contributedRepositories": [
@@ -325,13 +360,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-09T13:48:55Z",
+      "pushedAt": "2026-12-18T14:23:59Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 4,
+        "mergedPullRequests": 5,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -357,6 +392,12 @@
             "title": "重构项目文档并明确当前能力边界",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7",
             "mergedAt": "2026-11-08T09:06:52Z"
+          },
+          {
+            "number": 11,
+            "title": "按项目生成精选简报，支持安卓离线阅读并拆分外部适配器",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11",
+            "mergedAt": "2026-12-18T14:24:00Z"
           }
         ]
       }
@@ -364,17 +405,17 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 9,
+    "totalMatches": 10,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 9,
+    "checkedPullRequests": 10,
     "truncated": false
   },
   "stats": {
-    "publicRepositories": 21,
-    "originalRepositories": 16,
-    "totalStars": 51,
-    "originalStars": 47,
+    "publicRepositories": 24,
+    "originalRepositories": 19,
+    "totalStars": 55,
+    "originalStars": 51,
     "totalForks": 1,
     "originalForks": 1
   },
@@ -388,7 +429,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-17T07:54:38Z",
+      "pushedAt": "2026-12-18T14:38:04Z",
       "isProfile": false,
       "fullName": "nisconder/npm-safe",
       "owner": "nisconder",
@@ -493,13 +534,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-11-09T13:48:55Z",
+      "pushedAt": "2026-12-18T14:23:59Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 4,
+        "mergedPullRequests": 5,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -525,6 +566,12 @@
             "title": "重构项目文档并明确当前能力边界",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7",
             "mergedAt": "2026-11-08T09:06:52Z"
+          },
+          {
+            "number": 11,
+            "title": "按项目生成精选简报，支持安卓离线阅读并拆分外部适配器",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11",
+            "mergedAt": "2026-12-18T14:24:00Z"
           }
         ]
       }
