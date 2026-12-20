@@ -1,9 +1,9 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=8e9258c353">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=cce7cdd833">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=c89a9b3cb9">
-  <img src="assets/traces-dark.svg?v=e64cf1d0b7" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=c51199a049">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=62af7fedf4">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=51df2e6cb3">
+  <img src="assets/traces-dark.svg?v=ef2b3ae0e7" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -36,13 +36,13 @@
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-mobile-light.svg?v=7e43a51d1d"><source media="(max-width: 1099px)" srcset="assets/pin-repo-ccwhy-mobile-dark.svg?v=98f4439415"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-light.svg?v=7ba4488aff"><img src="assets/pin-repo-ccwhy-dark.svg?v=463dd5cc32" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/ccwhy" title="Explain recorded C and C++ compile flags and compare candidate build contexts for a header. · JavaScript · 1★ · 0 Fork · 最近推送 2026-12-02">ccwhy</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;1</samp>&ensp;对比 C/C++ 宏定义</p>
 
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-contrib-mobile-light.svg?v=792c90a62e">
-  <source media="(max-width: 875px)" srcset="assets/section-contrib-mobile-dark.svg?v=275551f911">
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-contrib-light.svg?v=37da5e8852">
-  <img src="assets/section-contrib-dark.svg?v=c9cd75d469" width="100%" alt="上游贡献 · 9 个已合并的 PR">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-contrib-mobile-light.svg?v=a486b5ae0c">
+  <source media="(max-width: 875px)" srcset="assets/section-contrib-mobile-dark.svg?v=9dc42131ef">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-contrib-light.svg?v=35a3fd3cd9">
+  <img src="assets/section-contrib-dark.svg?v=aed6197e74" width="100%" alt="上游贡献 · 10 个已合并的 PR">
 </picture>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-light.svg?v=6dd058540f"><img src="assets/pin-up-Escap1ng.VisualLaTeX-dark.svg?v=78449f1989" align="right" alt=""></picture><samp><strong><a href="https://github.com/Escap1ng/VisualLaTeX" title="Escap1ng/VisualLaTeX · 贡献者 · 已核验 4 个合并 PR · Visual LaTeX editor with multi-file projects and click-to-edit formulas and references. Editing is fully offline; PDF preview and export use a loopback-only local service with Tectonic/XeLaTeX and Ghostscript. · JavaScript · 5★ · 2 Fork · 最近合并 2026-12-03">VisualLaTeX</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/Escap1ng/VisualLaTeX/pull/1" title="修复 LaTeX 导入数据丢失与 HTML 注入，补充回归测试">#1</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/2" title="扩展可视化编辑、多文件工作区及 LaTeX / PostScript PDF 编译">#2</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/3" title="Fix Studio editing, project import, and compilation regressions">#3</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/4" title="修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题">#4</a></samp><br>修复导入与 XeLaTeX 编译路径</p>
-<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-light.svg?v=a5101c4f6f"><img src="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-dark.svg?v=9ae9dcd6b5" align="right" alt=""></picture><samp><strong><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away" title="InfiniteScope/Keep-Vibe-Brot-Away · 贡献者 · 已核验 5 个合并 PR · 在你沉浸于VibeCoding时拷问你，找回你的项目自信。Question yourself while you&#x27;re immersed in VibeCoding, and regain your Project-Confidence. Keep away from Vibe-Brain-Rotting! · Rust · 3★ · 1 Fork · 最近合并 2026-12-18">Keep-Vibe-Brot-Away</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/2" title="修复事件链路与发布一致性">#2</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/5" title="实现 WorkUnit 聚合与证据化 Insight 纵向切片">#5</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/6" title="修复认知快照持久化与 Insight 展示一致性">#6</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7" title="重构项目文档并明确当前能力边界">#7</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11" title="按项目生成精选简报，支持安卓离线阅读并拆分外部适配器">#11</a></samp><br>聚合多轮操作，生成工作摘要</p>
+<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-light.svg?v=6ccb2b78f6"><img src="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-dark.svg?v=f96d34e393" align="right" alt=""></picture><samp><strong><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away" title="InfiniteScope/Keep-Vibe-Brot-Away · 贡献者 · 已核验 6 个合并 PR · 在你沉浸于VibeCoding时拷问你，找回你的项目自信。Question yourself while you&#x27;re immersed in VibeCoding, and regain your Project-Confidence. Keep away from Vibe-Brain-Rotting! · Rust · 3★ · 1 Fork · 最近合并 2026-12-20">Keep-Vibe-Brot-Away</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/2" title="修复事件链路与发布一致性">#2</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/5" title="实现 WorkUnit 聚合与证据化 Insight 纵向切片">#5</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/6" title="修复认知快照持久化与 Insight 展示一致性">#6</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7" title="重构项目文档并明确当前能力边界">#7</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11" title="按项目生成精选简报，支持安卓离线阅读并拆分外部适配器">#11</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12" title="[合入后审阅] 从业务流程、设计取舍和检查记录接手项目">#12</a></samp><br>聚合多轮操作，生成工作摘要</p>
 <!-- END:projects -->
 
 <!-- BEGIN:more -->
@@ -56,10 +56,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=95e30176b9">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=fb22290139">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=5ad6cf240d">
-  <img src="assets/activity-dark.svg?v=8aee4f6933" width="100%" alt="近一年 972 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=6b07a18cd3">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=608dc698e3">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=1d3fcfa3ce">
+  <img src="assets/activity-dark.svg?v=107fc09db7" width="100%" alt="近一年 973 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->

@@ -102,10 +102,10 @@
       "url": "https://github.com/nisconder/kvba-adapters",
       "stars": 1,
       "forks": 0,
-      "language": "JavaScript",
+      "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-20T04:57:50Z",
+      "pushedAt": "2026-12-20T05:07:11Z",
       "isProfile": false
     },
     {
@@ -117,7 +117,7 @@
       "language": "Kotlin",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-20T04:59:11Z",
+      "pushedAt": "2026-12-20T05:07:41Z",
       "isProfile": false
     },
     {
@@ -177,7 +177,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-19T15:56:40Z",
+      "pushedAt": "2026-12-20T08:21:26Z",
       "isProfile": false
     },
     {
@@ -360,13 +360,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-20T04:58:25Z",
+      "pushedAt": "2026-12-20T07:17:09Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 5,
+        "mergedPullRequests": 6,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -398,6 +398,12 @@
             "title": "按项目生成精选简报，支持安卓离线阅读并拆分外部适配器",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11",
             "mergedAt": "2026-12-18T14:24:00Z"
+          },
+          {
+            "number": 12,
+            "title": "[合入后审阅] 从业务流程、设计取舍和检查记录接手项目",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12",
+            "mergedAt": "2026-12-20T07:17:09Z"
           }
         ]
       }
@@ -405,10 +411,10 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 10,
+    "totalMatches": 11,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 10,
+    "checkedPullRequests": 11,
     "truncated": false
   },
   "stats": {
@@ -534,13 +540,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-20T04:58:25Z",
+      "pushedAt": "2026-12-20T07:17:09Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 5,
+        "mergedPullRequests": 6,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -572,6 +578,12 @@
             "title": "按项目生成精选简报，支持安卓离线阅读并拆分外部适配器",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11",
             "mergedAt": "2026-12-18T14:24:00Z"
+          },
+          {
+            "number": 12,
+            "title": "[合入后审阅] 从业务流程、设计取舍和检查记录接手项目",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12",
+            "mergedAt": "2026-12-20T07:17:09Z"
           }
         ]
       }
