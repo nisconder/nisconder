@@ -50,16 +50,16 @@
 <!-- END:more -->
 
 <!-- BEGIN:stats -->
-<p><samp><a href="https://github.com/nisconder?tab=repositories">24 个公开仓库</a> &ensp; 51★ &ensp; 1 Fork &ensp; 关注者 5</samp></p>
+<p><samp><a href="https://github.com/nisconder?tab=repositories">24 个公开仓库</a> &ensp; 53★ &ensp; 1 Fork &ensp; 关注者 5</samp></p>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=888c0a00c9">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=682d992a52">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=0c06daefde">
-  <img src="assets/activity-dark.svg?v=7ea8960e88" width="100%" alt="近一年 973 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=05b2d1d983">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=a97e16e3f2">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=96786dd53a">
+  <img src="assets/activity-dark.svg?v=1010a22139" width="100%" alt="近一年 973 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -67,6 +67,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，铜色标出贡献最多的周。数据更新于 2026&#8209;12&#8209;23。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · TypeScript · Python · C# · Java。每 6 小时同步，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，铜色标出贡献最多的周。数据更新于 2026&#8209;12&#8209;24。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · TypeScript · Python · C# · Java。每 6 小时同步，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->

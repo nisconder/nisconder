@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-12-23",
+  "snapshotDate": "2026-12-24",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -112,7 +112,7 @@
       "name": "kvba-android",
       "description": "KVBA 安卓简报阅读器，支持手机本地解密、离线阅读、提醒和本机 RSS。",
       "url": "https://github.com/nisconder/kvba-android",
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "language": "Kotlin",
       "isFork": false,
@@ -172,12 +172,12 @@
       "name": "nisconder.github.io",
       "description": "",
       "url": "https://github.com/nisconder/nisconder.github.io",
-      "stars": 3,
+      "stars": 4,
       "forks": 0,
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-20T08:21:26Z",
+      "pushedAt": "2026-12-23T16:43:04Z",
       "isProfile": false
     },
     {
@@ -420,8 +420,8 @@
   "stats": {
     "publicRepositories": 24,
     "originalRepositories": 19,
-    "totalStars": 55,
-    "originalStars": 51,
+    "totalStars": 57,
+    "originalStars": 53,
     "totalForks": 1,
     "originalForks": 1
   },
