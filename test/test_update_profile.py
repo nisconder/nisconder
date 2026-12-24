@@ -24,6 +24,25 @@ def repo(name, pushed='2026-11-01T00:00:00Z', **flags):
 
 
 class UpdateProfileTests(unittest.TestCase):
+    def test_preferred_repositories_are_unique_and_fall_back_to_eligible_projects(self):
+        profile = dict(user={'login': 'Me'}, pinnedRepositories=['ONE', 'two'],
+                       repositories=[repo('one', stars=1), repo('Two', stars=3),
+                                     repo('three', stars=2), repo('four', stars=5)])
+        selected = select_projects(profile, 3, featured=['ME/One', 'me/three', 'me/ONE'])
+        self.assertEqual([r['name'] for r in selected], ['one', 'three', 'Two'])
+        profile['projects'] = selected[:1]
+        config = {'moreProjects': {'preferred': ['ONE', 'Me/TWO', 'two', 'gone'], 'limit': 2}}
+        self.assertEqual([r['name'] for r in select_more_repositories(profile, config)], ['Two', 'four'])
+
+    def test_repeated_asset_references_are_hashed_once_per_render(self):
+        source = '<source srcset="assets/logo.svg"><img src="assets/logo.svg?v=old">'
+        with patch.object(Path, 'read_bytes', side_effect=[b'one', b'two']) as read:
+            first = cache_asset_urls(source)
+            self.assertEqual(read.call_count, 1)
+            self.assertEqual(first.count('?v=' + hashlib.sha256(b'one').hexdigest()[:10]), 2)
+            self.assertNotEqual(cache_asset_urls(first), first)
+            self.assertEqual(read.call_count, 2)
+
     def test_hero_selects_static_assets_before_animated_ones_for_reduced_motion(self):
         hero = picture("traces", "nisconder")
         self.assertEqual(hero.count("(prefers-reduced-motion: reduce)"), 4)
