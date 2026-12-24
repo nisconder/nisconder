@@ -68,11 +68,57 @@ def spectrum(p):
             f'x1="0" x2="588">{stops}</linearGradient></defs>')
 
 
-def harness(p, totals):
+# All strokes share a 100-unit path and reach the contact at 60% of a cycle.
+# Hide the overlay in the markup so static renderers keep the original drawing.
+SIGNAL_CSS = """
+@media (prefers-reduced-motion:no-preference) {
+  .signal path, .signal circle {animation:travel 6s linear infinite; animation-delay:var(--phase)}
+  .signal circle {animation-name:arrival}
+  .recent {--phase:-.6s}
+  .peak {--phase:-3.6s}
+  .trail {--start:8px; --end:-92px; stroke-dasharray:8 120}
+  @keyframes travel {
+    0% {stroke-dashoffset:var(--start,0px); opacity:0}
+    4% {opacity:1}
+    60% {stroke-dashoffset:var(--end,-100px); opacity:1}
+    63%,100% {stroke-dashoffset:var(--end,-100px); opacity:0}
+  }
+  @keyframes arrival {
+    0%,59% {r:3px; opacity:0}
+    61% {r:4px; opacity:1}
+    75%,100% {r:var(--rim); opacity:0}
+  }
+}
+""".strip()
+
+
+def signal(p, d, end, y, top):
+    """A short dash and a round leading contact follow the exact weekly path."""
+    role, color = ("peak", p["peak"]) if top else ("recent", p["trace"])
+    # Both layouts have room for 580 units before the right edge.
+    rim = min(12, 580 - end)
+    line = f'<path d="{d}" pathLength="100" opacity="0"'
+    return (
+        f'<g class="kinetic signal {role}" aria-hidden="true" fill="none" '
+        f'stroke="{color}" stroke-linecap="round" stroke-dasharray="0 120">'
+        f'{line} class="trail" stroke="{p["base"]}" stroke-width="5.5"/>'
+        f'{line} class="trail" stroke-width="3"/>'
+        f'{line} stroke-width="8"/>'
+        f'{line} stroke="{p["base"]}" stroke-width="3.5"/>'
+        f'<circle cx="{end}" cy="{y:.1f}" r="3" style="--rim:{rim}px" stroke-width="1.6" '
+        f'stroke-dasharray="none" opacity="0"/></g>'
+    )
+
+
+def harness(p, totals, *, motion=True):
     """One path per calendar week. Brightness and the end pad encode activity."""
     paths = [spectrum(p)]
     highlights = []
+    signals = []
     peak = max(totals, default=0)
+    # If several weeks tie, animate only the newest peak. Never double a pulse.
+    recent = next((i for i in reversed(range(len(totals))) if totals[i]), None)
+    peak_week = max((i for i, count in enumerate(totals) if count == peak), default=None)
     for i, count in enumerate(totals):
         t = i / max(1, len(totals) - 1)
         a = t * 2 - 1
@@ -102,7 +148,9 @@ def harness(p, totals):
         if count:
             pad = p["peak"] if top else p["trace"]
             layer.append(f'<circle cx="{end}" cy="{y1:.1f}" r="{1+level*1.45:.2f}" fill="{pad}"/>')
-    return "\n".join(paths + highlights)
+            if motion and i in (recent, peak_week):
+                signals.append(signal(p, d, end, y1, top))
+    return "\n".join(paths + highlights + signals)
 
 
 def tagline(profile, config):
@@ -110,7 +158,7 @@ def tagline(profile, config):
     return (bio if config.get("useGithubBio") and bio else "") or clean_text(config.get("tagline"))
 
 
-def banner(p, profile, calendar, config, mobile=False):
+def banner(p, profile, calendar, config, mobile=False, *, motion=True):
     login = clean_text(profile["user"]["login"])
     line = tagline(profile, config)
     totals = weekly_totals(calendar)
@@ -123,11 +171,12 @@ def banner(p, profile, calendar, config, mobile=False):
         word_w, baseline, size, line_y = 310, 111, 20, 162
         origin, scale_x, scale_y = 372, 1.08, 1
     graphic = (f'<g transform="translate({origin} 0) scale({scale_x} {scale_y})">'
-               + harness(p, totals) + '</g>')
+               + harness(p, totals, motion=motion) + '</g>')
     label = wordmark(p, login, margin, baseline, word_w)
     label += text(margin, line_y, fit_text(line, size, origin-margin-2), size, "dim", p=p)
     alt = f'{line} {len(totals)} 周贡献记录，每周一条线，峰值为 {max(totals, default=0)} 次。'
-    return wrap_svg(width, height, login, alt, graphic + label)
+    css = SIGNAL_CSS if motion and any(totals) else ""
+    return wrap_svg(width, height, login, alt, graphic + label, css=css)
 
 
 def history(p, calendar, mobile=False):
@@ -280,6 +329,7 @@ def main(profile=None, contributions=None, config=None, assets_dir=None):
             suffix = ("mobile-" if mobile else "") + mode
             svgs = [
                 ("traces", banner(p, profile, data, config, mobile)),
+                ("traces-still", banner(p, profile, data, config, mobile, motion=False)),
                 ("activity", history(p, data, mobile)),
             ]
             svgs.extend((f"section-{key}", section(p, sections[key], mobile))

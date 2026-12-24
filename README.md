@@ -1,9 +1,13 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=c51199a049">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=62af7fedf4">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=51df2e6cb3">
-  <img src="assets/traces-dark.svg?v=ef2b3ae0e7" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=c51199a049">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=62af7fedf4">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=51df2e6cb3">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=ef2b3ae0e7">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=f760de3c27">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=10e17d9564">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=503ee28aa7">
+  <img src="assets/traces-dark.svg?v=758f3a7091" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -67,6 +71,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，铜色标出贡献最多的周。数据更新于 2026&#8209;12&#8209;24。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · TypeScript · Python · C# · Java。每 6 小时同步，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;24。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · TypeScript · Python · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->

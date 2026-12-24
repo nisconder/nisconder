@@ -80,5 +80,5 @@
     "limit": 2
   },
   "languageLimit": 5,
-  "footerNote": "每 6 小时同步，星标与 Fork 只计本人非 Fork 仓库。"
+  "footerNote": "计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。"
 }

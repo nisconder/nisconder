@@ -64,6 +64,38 @@ class IdentityDataTests(unittest.TestCase):
             if not data["totalContributions"]:
                 self.assertFalse(any(el.get("stroke") == p["peak"] for el in paths(svg)))
 
+    def test_signals_follow_only_the_latest_active_week_and_newest_peak(self):
+        for mobile in (False, True):
+            for p in INKS.values():
+                svg = banner(p, self.profile, calendar(9, 2, 9, 1, 0), self.config, mobile)
+                validate_svg(svg)
+                self.assertIn("prefers-reduced-motion:no-preference", svg)
+                root = ET.fromstring(svg)
+                peaks = [line for line in paths(svg) if line.get("stroke") == p["peak"]]
+                others = [line for line in paths(svg) if line.get("stroke") == "url(#wire)"]
+                signals = root.findall('.//{*}g[@aria-hidden="true"]')
+                self.assertEqual(len(signals), 2)
+                for role, color, week in (("peak", p["peak"], peaks[1]),
+                                          ("recent", p["trace"], others[1])):
+                    group = next(g for g in signals if role in g.get("class").split())
+                    self.assertIn("kinetic", group.get("class").split())
+                    self.assertEqual(group.get("stroke"), color)
+                    self.assertEqual({path.get("d") for path in group.findall("{*}path")},
+                                     {week.get("d")})
+                    self.assertTrue(all(el.get("opacity") == "0" for el in group))
+                self.assertNotIn("@keyframes", history(p, calendar(9, 2, 9, 1, 0), mobile))
+
+    def test_same_week_pulses_once_and_empty_calendar_stays_static(self):
+        p = INKS["dark"]
+        for counts in [(4,), (2, 4, 0), (4, 4, 0)]:
+            svg = banner(p, self.profile, calendar(*counts), self.config)
+            self.assertEqual(svg.count('class="kinetic signal peak"'), 1)
+            self.assertNotIn('class="kinetic signal recent"', svg)
+        for counts in [(), (0,), (0, 0)]:
+            svg = banner(p, self.profile, calendar(*counts), self.config)
+            self.assertNotIn("kinetic signal", svg)
+            self.assertNotIn("@keyframes", svg)
+
     def test_login_and_bio_override_are_safe_and_bounded(self):
         profile = {"user": {"login": "new-user", "bio": "a <b> & " + "长" * 200}}
         config = dict(self.config, useGithubBio=True)
@@ -110,8 +142,12 @@ class IdentityDataTests(unittest.TestCase):
             config["onlineTools"] = [{"id": "new", "url": "https://example.test/tool"}]
             main(self.profile, calendar(8), config, target)
             for variant in ("dark", "light", "mobile-dark", "mobile-light"):
-                for element in ("traces", "activity", "section-online", "pin-web-new"):
+                for element in ("traces", "traces-still", "activity", "section-online", "pin-web-new"):
                     self.assertTrue((target / f"{element}-{variant}.svg").exists())
+                still = (target / f"traces-still-{variant}.svg").read_text(encoding="utf-8")
+                self.assertNotIn("@keyframes", still)
+                self.assertNotIn("kinetic signal", still)
+                self.assertIn("峰值为 8 次", still)
             config["onlineTools"].clear()
             main(self.profile, calendar(0), config, target)
             self.assertFalse(any(target.glob("pin-web-new*.svg")))

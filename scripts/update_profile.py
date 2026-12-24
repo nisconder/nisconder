@@ -118,12 +118,23 @@ def picture(asset, alt, *, inline=False):
     width = ' align="right"' if inline else ' width="100%"'
     breakpoint = 1099 if inline else 875
     alt = html.escape(alt, quote=True)
-    return f'''<picture>
-  <source media="(max-width: {breakpoint}px) and (prefers-color-scheme: light)" srcset="assets/{asset}-mobile-light.svg">
-  <source media="(max-width: {breakpoint}px)" srcset="assets/{asset}-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/{asset}-light.svg">
-  <img src="assets/{asset}-dark.svg"{width} alt="{alt}">
-</picture>'''
+    small, light = f'(max-width: {breakpoint}px)', '(prefers-color-scheme: light)'
+    variants = [(f'{small} and {light}', 'mobile-light'), (small, 'mobile-dark'),
+                (light, 'light'), ('', 'dark')]
+    sources = ['<picture>']
+    # An embedded SVG may not inherit the page's motion preference. Let the
+    # outer picture select an entirely static file before the usual sources.
+    if asset == 'traces':
+        for query, variant in variants:
+            media = '(prefers-reduced-motion: reduce)' + (f' and {query}' if query else '')
+            sources.append(f'  <source media="{media}" srcset="assets/{asset}-still-{variant}.svg">')
+    for media, variant in variants:
+        url = f'assets/{asset}-{variant}.svg'
+        if media:
+            sources.append(f'  <source media="{media}" srcset="{url}">')
+        else:
+            sources.append(f'  <img src="{url}"{width} alt="{alt}">')
+    return '\n'.join([*sources, '</picture>'])
 
 
 def replace_region(readme, name, body):
@@ -261,7 +272,9 @@ def update_readme(readme, profile, contributions, config=None, root=ROOT):
     count = str(stats["publicRepositories"]) + ' 个公开仓库'
     stats_line = (f'<p><samp>{link(repositories, count)} &ensp; {stats["originalStars"]}★ &ensp; '
                   f'{stats["originalForks"]} Fork &ensp; 关注者 {profile["user"]["followers"]}</samp></p>')
-    legend = f'页首每条线代表一周，铜色标出贡献最多的周。数据更新于 {date}。'
+    legend = ('页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。'
+              '青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。'
+              f'数据更新于 {date}。')
     source = link(f'https://github.com/{login}/{login}/blob/main/scripts/generate_identity.py', '绘图源码')
     workflow = link(f'https://github.com/{login}/{login}/actions/workflows/update-profile.yml', '更新记录')
     chart = picture('activity', total + '，按周排列。')

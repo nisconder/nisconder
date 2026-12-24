@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from emergence_theme import load_profile_config
 from update_profile import (
     cache_asset_urls,
+    picture,
     replace_region,
     select_more_repositories,
     select_projects,
@@ -23,6 +24,15 @@ def repo(name, pushed='2026-11-01T00:00:00Z', **flags):
 
 
 class UpdateProfileTests(unittest.TestCase):
+    def test_hero_selects_static_assets_before_animated_ones_for_reduced_motion(self):
+        hero = picture("traces", "nisconder")
+        self.assertEqual(hero.count("(prefers-reduced-motion: reduce)"), 4)
+        for variant in ("mobile-light", "mobile-dark", "light", "dark"):
+            still = hero.index(f"traces-still-{variant}.svg")
+            self.assertLess(still, hero.index("traces-mobile-light.svg"))
+            self.assertIn(f"traces-{variant}.svg", hero)
+        self.assertNotIn("prefers-reduced-motion", picture("activity", "每周贡献"))
+
     def test_pins_are_preserved_and_new_projects_fill_the_remaining_slots(self):
         profile = dict(pinnedRepositories=['old-pin', 'fork', 'old-pin', 'archived', 'missing'], repositories=[
             repo('old-pin', '2020-01-01T00:00:00Z'), repo('new-project', '2026-11-08T00:00:00Z'),
