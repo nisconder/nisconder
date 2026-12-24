@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+from itertools import chain
 from pathlib import Path
 import re
 
@@ -23,6 +24,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT_LIMIT = 6
 
 
+def _ordered_keys(eligible, *priorities):
+    """Keep the first occurrence across preference lists and the sorted fallback."""
+    return list(dict.fromkeys(key for key in chain(*priorities) if key in eligible))
+
+
 def select_projects(profile, limit=PROJECT_LIMIT, featured=(), excluded=()):
     login = profile.get('user', {}).get('login', 'nisconder')
     excluded = {name.casefold() for name in excluded}
@@ -36,18 +42,10 @@ def select_projects(profile, limit=PROJECT_LIMIT, featured=(), excluded=()):
         if repo['isArchived'] or repo.get('contribution', {}).get('mergedPullRequests', 0) < 1:
             continue
         eligible[repo['fullName'].casefold()] = repo.copy()
-    selected = []
-    for full_name in featured:
-        key = full_name.casefold()
-        if key in eligible and key not in selected:
-            selected.append(key)
-    for name in profile['pinnedRepositories']:
-        key = f'{login}/{name}'.casefold()
-        if key in eligible and key not in selected:
-            selected.append(key)
+    pins = (f'{login}/{name}'.casefold() for name in profile['pinnedRepositories'])
     recent = sorted(eligible)
     recent.sort(key=lambda key: eligible[key]['pushedAt'] or '', reverse=True)
-    selected.extend(key for key in recent if key not in selected)
+    selected = _ordered_keys(eligible, (name.casefold() for name in featured), pins, recent)
     return [eligible[key].copy() for key in selected[:limit]]
 
 
@@ -71,18 +69,13 @@ def select_more_repositories(profile, config=None):
     limit = max(0, int(more_cfg.get('limit', 4)))
     if limit == 0 or not eligible:
         return []
-    selected = []
-    for entry in more_cfg.get('preferred', []):
-        name = entry.split('/', 1)[-1] if '/' in entry else entry
-        key = name.casefold()
-        if key in eligible and key not in selected:
-            selected.append(key)
-    remaining = sorted(
-        (k for k in eligible if k not in selected),
+    preferred = (entry.split('/', 1)[-1].casefold() for entry in more_cfg.get('preferred', []))
+    ranked = sorted(
+        eligible,
         key=lambda k: (eligible[k].get('stars', 0), eligible[k].get('pushedAt') or ''),
         reverse=True,
     )
-    selected.extend(remaining)
+    selected = _ordered_keys(eligible, preferred, ranked)
     return [eligible[key] for key in selected[:limit]]
 
 
@@ -101,12 +94,9 @@ def summarize_languages(profile, limit=6):
         lang = clean_text(repo.get('language'))
         if not lang:
             continue
-        entry = stats.setdefault(lang, {'count': 0, 'stars': 0, 'pushedAt': ''})
+        entry = stats.setdefault(lang, {'count': 0, 'stars': 0})
         entry['count'] += 1
         entry['stars'] += int(repo.get('stars', 0))
-        pushed = repo.get('pushedAt') or ''
-        if pushed > entry['pushedAt']:
-            entry['pushedAt'] = pushed
     ordered = sorted(
         stats,
         key=lambda lang: (-stats[lang]['count'], -stats[lang]['stars'], lang.casefold()),
@@ -149,11 +139,14 @@ def replace_region(readme, name, body):
 
 
 def cache_asset_urls(readme, root=ROOT):
+    versions = {}
+
     def version(match):
         path = match.group('path')
-        content = (root / path).read_bytes()
-        digest = hashlib.sha256(content).hexdigest()[:10]
-        return path + '?v=' + digest
+        if path not in versions:
+            versions[path] = hashlib.sha256((root / path).read_bytes()).hexdigest()[:10]
+        return path + '?v=' + versions[path]
+
     # Hash only generated image attributes. A repository description can
     # legitimately mention a different project's assets directory.
     return re.sub(r'(?:(?<=src=")|(?<=srcset="))(?P<path>assets/[A-Za-z0-9_.-]+\.svg)'
