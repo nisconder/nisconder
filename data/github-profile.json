@@ -177,7 +177,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-23T16:43:04Z",
+      "pushedAt": "2026-12-24T09:05:36Z",
       "isProfile": false
     },
     {
@@ -189,7 +189,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-19T15:36:46Z",
+      "pushedAt": "2026-12-24T07:54:45Z",
       "isProfile": false
     },
     {
@@ -210,10 +210,10 @@
       "url": "https://github.com/nisconder/npm-safe-forDSH",
       "stars": 5,
       "forks": 0,
-      "language": "TypeScript",
+      "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-03T16:24:23Z",
+      "pushedAt": "2026-12-24T12:03:40Z",
       "isProfile": false
     },
     {
@@ -360,13 +360,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-20T07:17:09Z",
+      "pushedAt": "2026-12-24T12:36:47Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 6,
+        "mergedPullRequests": 7,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -404,6 +404,12 @@
             "title": "[合入后审阅] 从业务流程、设计取舍和检查记录接手项目",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12",
             "mergedAt": "2026-12-20T07:17:09Z"
+          },
+          {
+            "number": 13,
+            "title": "修复接手页与检查证据，保障跨进程写入和提示词强杀恢复",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/13",
+            "mergedAt": "2026-12-24T12:35:31Z"
           }
         ]
       }
@@ -411,10 +417,10 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 11,
+    "totalMatches": 12,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 11,
+    "checkedPullRequests": 12,
     "truncated": false
   },
   "stats": {
@@ -435,7 +441,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-19T15:36:46Z",
+      "pushedAt": "2026-12-24T07:54:45Z",
       "isProfile": false,
       "fullName": "nisconder/npm-safe",
       "owner": "nisconder",
@@ -540,13 +546,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-20T07:17:09Z",
+      "pushedAt": "2026-12-24T12:36:47Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 6,
+        "mergedPullRequests": 7,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -584,6 +590,12 @@
             "title": "[合入后审阅] 从业务流程、设计取舍和检查记录接手项目",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12",
             "mergedAt": "2026-12-20T07:17:09Z"
+          },
+          {
+            "number": 13,
+            "title": "修复接手页与检查证据，保障跨进程写入和提示词强杀恢复",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/13",
+            "mergedAt": "2026-12-24T12:35:31Z"
           }
         ]
       }

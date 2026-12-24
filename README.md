@@ -1,13 +1,13 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=c51199a049">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=62af7fedf4">
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=51df2e6cb3">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=ef2b3ae0e7">
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=f760de3c27">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=10e17d9564">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=503ee28aa7">
-  <img src="assets/traces-dark.svg?v=758f3a7091" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=a5c82823f1">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=e1a28d55d5">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=668eaacb8b">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=07a30b44d4">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=9444d266d1">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=0dcade3386">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=ab18cb19ac">
+  <img src="assets/traces-dark.svg?v=fb233a2ee7" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -29,28 +29,28 @@
 
 <!-- BEGIN:projects -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=8dce480242">
-  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=bab0187fd2">
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=4f6058ff41">
-  <img src="assets/section-owned-dark.svg?v=b8dd90d082" width="100%" alt="开发工具 · 最近推送 2026-12-19">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=f9d7d924e3">
+  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=38f204dbde">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=442c4a59eb">
+  <img src="assets/section-owned-dark.svg?v=331d92445e" width="100%" alt="开发工具 · 最近推送 2026-12-24">
 </picture>
-<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=71c42bc976"><img src="assets/pin-repo-npm-safe-dark.svg?v=540538856f" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-19">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
+<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=5d54a30e6c"><img src="assets/pin-repo-npm-safe-dark.svg?v=97af46196b" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-24">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-mobile-light.svg?v=c9b423e635"><source media="(max-width: 1099px)" srcset="assets/pin-repo-Bifrost-mobile-dark.svg?v=bf388003d6"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-light.svg?v=ed1ad6a7bb"><img src="assets/pin-repo-Bifrost-dark.svg?v=21b69d8941" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/Bifrost" title="Native Windows collaboration between Codex and Antigravity over MCP and A2A. · C# · 3★ · 0 Fork · 最近推送 2026-12-14">Bifrost</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;3</samp>&ensp;Codex ↔ Antigravity</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-mobile-light.svg?v=a61bb542cf"><source media="(max-width: 1099px)" srcset="assets/pin-repo-portdoc-mobile-dark.svg?v=f43e964840"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-light.svg?v=c5aa5fbc9c"><img src="assets/pin-repo-portdoc-dark.svg?v=b43eb9d16f" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/portdoc" title="Compare localhost, IPv4 and IPv6 across Windows and WSL. Identify listening projects and Docker Compose services. · JavaScript · 4★ · 0 Fork · 最近推送 2026-12-01">portdoc</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;4</samp>&ensp;Win/WSL 端口占用</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-mobile-light.svg?v=7e43a51d1d"><source media="(max-width: 1099px)" srcset="assets/pin-repo-ccwhy-mobile-dark.svg?v=98f4439415"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-light.svg?v=7ba4488aff"><img src="assets/pin-repo-ccwhy-dark.svg?v=463dd5cc32" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/ccwhy" title="Explain recorded C and C++ compile flags and compare candidate build contexts for a header. · JavaScript · 1★ · 0 Fork · 最近推送 2026-12-02">ccwhy</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;1</samp>&ensp;对比 C/C++ 宏定义</p>
 
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-contrib-mobile-light.svg?v=a486b5ae0c">
-  <source media="(max-width: 875px)" srcset="assets/section-contrib-mobile-dark.svg?v=9dc42131ef">
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-contrib-light.svg?v=35a3fd3cd9">
-  <img src="assets/section-contrib-dark.svg?v=aed6197e74" width="100%" alt="上游贡献 · 10 个已合并的 PR">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-contrib-mobile-light.svg?v=18f2c3f882">
+  <source media="(max-width: 875px)" srcset="assets/section-contrib-mobile-dark.svg?v=f412718044">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-contrib-light.svg?v=6ca38e336e">
+  <img src="assets/section-contrib-dark.svg?v=344facc199" width="100%" alt="上游贡献 · 11 个已合并的 PR">
 </picture>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-light.svg?v=6dd058540f"><img src="assets/pin-up-Escap1ng.VisualLaTeX-dark.svg?v=78449f1989" align="right" alt=""></picture><samp><strong><a href="https://github.com/Escap1ng/VisualLaTeX" title="Escap1ng/VisualLaTeX · 贡献者 · 已核验 4 个合并 PR · Visual LaTeX editor with multi-file projects and click-to-edit formulas and references. Editing is fully offline; PDF preview and export use a loopback-only local service with Tectonic/XeLaTeX and Ghostscript. · JavaScript · 5★ · 2 Fork · 最近合并 2026-12-03">VisualLaTeX</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/Escap1ng/VisualLaTeX/pull/1" title="修复 LaTeX 导入数据丢失与 HTML 注入，补充回归测试">#1</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/2" title="扩展可视化编辑、多文件工作区及 LaTeX / PostScript PDF 编译">#2</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/3" title="Fix Studio editing, project import, and compilation regressions">#3</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/4" title="修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题">#4</a></samp><br>修复导入与 XeLaTeX 编译路径</p>
-<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-light.svg?v=6ccb2b78f6"><img src="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-dark.svg?v=f96d34e393" align="right" alt=""></picture><samp><strong><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away" title="InfiniteScope/Keep-Vibe-Brot-Away · 贡献者 · 已核验 6 个合并 PR · 在你沉浸于VibeCoding时拷问你，找回你的项目自信。Question yourself while you&#x27;re immersed in VibeCoding, and regain your Project-Confidence. Keep away from Vibe-Brain-Rotting! · Rust · 3★ · 1 Fork · 最近合并 2026-12-20">Keep-Vibe-Brot-Away</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/2" title="修复事件链路与发布一致性">#2</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/5" title="实现 WorkUnit 聚合与证据化 Insight 纵向切片">#5</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/6" title="修复认知快照持久化与 Insight 展示一致性">#6</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7" title="重构项目文档并明确当前能力边界">#7</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11" title="按项目生成精选简报，支持安卓离线阅读并拆分外部适配器">#11</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12" title="[合入后审阅] 从业务流程、设计取舍和检查记录接手项目">#12</a></samp><br>聚合多轮操作，生成工作摘要</p>
+<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-light.svg?v=557091fce8"><img src="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-dark.svg?v=b25aecdf0d" align="right" alt=""></picture><samp><strong><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away" title="InfiniteScope/Keep-Vibe-Brot-Away · 贡献者 · 已核验 7 个合并 PR · 在你沉浸于VibeCoding时拷问你，找回你的项目自信。Question yourself while you&#x27;re immersed in VibeCoding, and regain your Project-Confidence. Keep away from Vibe-Brain-Rotting! · Rust · 3★ · 1 Fork · 最近合并 2026-12-24">Keep-Vibe-Brot-Away</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/2" title="修复事件链路与发布一致性">#2</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/5" title="实现 WorkUnit 聚合与证据化 Insight 纵向切片">#5</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/6" title="修复认知快照持久化与 Insight 展示一致性">#6</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7" title="重构项目文档并明确当前能力边界">#7</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11" title="按项目生成精选简报，支持安卓离线阅读并拆分外部适配器">#11</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12" title="[合入后审阅] 从业务流程、设计取舍和检查记录接手项目">#12</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/13" title="修复接手页与检查证据，保障跨进程写入和提示词强杀恢复">#13</a></samp><br>聚合多轮操作，生成工作摘要</p>
 <!-- END:projects -->
 
 <!-- BEGIN:more -->
-<p><strong>更多</strong>&ensp;<samp><a href="https://github.com/nisconder/npm-safe-forDSH" title="DeepSeek Harness plugin that checks npm packages before install — 22 supply-chain rules, deep tarball scans, CI gates, local-first. · TypeScript · 5★ · 0 Fork · 最近推送 2026-12-04">npm-safe-forDSH</a>&ensp;·&ensp;<a href="https://github.com/nisconder/git-auto-updater" title="把上游仓库改动自动同步到本地的小工具 · Python · 4★ · 0 Fork · 最近推送 2026-12-03">git-auto-updater</a></samp></p>
+<p><strong>更多</strong>&ensp;<samp><a href="https://github.com/nisconder/npm-safe-forDSH" title="DeepSeek Harness plugin that checks npm packages before install — 22 supply-chain rules, deep tarball scans, CI gates, local-first. · JavaScript · 5★ · 0 Fork · 最近推送 2026-12-24">npm-safe-forDSH</a>&ensp;·&ensp;<a href="https://github.com/nisconder/git-auto-updater" title="把上游仓库改动自动同步到本地的小工具 · Python · 4★ · 0 Fork · 最近推送 2026-12-03">git-auto-updater</a></samp></p>
 <!-- END:more -->
 
 <!-- BEGIN:stats -->
@@ -60,10 +60,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=05b2d1d983">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=a97e16e3f2">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=96786dd53a">
-  <img src="assets/activity-dark.svg?v=1010a22139" width="100%" alt="近一年 973 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=a6dcfddb3a">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=71d2d56b65">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=1d57e14bc0">
+  <img src="assets/activity-dark.svg?v=8fb5eaa9b8" width="100%" alt="近一年 1,055 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -71,6 +71,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;24。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · TypeScript · Python · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;24。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->
