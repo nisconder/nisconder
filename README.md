@@ -1,13 +1,13 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=3568931338">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=df2fe10ff1">
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=af393b84d3">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=e3681c7eaf">
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=63d5a39d5b">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=bf56822bfe">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=6ed49a4640">
-  <img src="assets/traces-dark.svg?v=a8759c43a8" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=d337a1d10f">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=44529324d2">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=b9759bedae">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=62a59b5f8a">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=fe050e0f8e">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=1a449c4a1e">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=7c409a4e56">
+  <img src="assets/traces-dark.svg?v=b92cc4cbc3" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -60,10 +60,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=54803de5b4">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=bc318ff4ea">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=b02e501bd2">
-  <img src="assets/activity-dark.svg?v=afa7731824" width="100%" alt="近一年 1,123 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=3d304f394b">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=9ad7e34b4c">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=4cb10177b0">
+  <img src="assets/activity-dark.svg?v=3236239c81" width="100%" alt="近一年 1,124 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -71,6 +71,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;24。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;25。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->
