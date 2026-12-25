@@ -60,10 +60,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=921f0d085b">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=6774e95a68">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=fa2dffea16">
-  <img src="assets/activity-dark.svg?v=d8adfd19c5" width="100%" alt="近一年 1,194 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=175a261123">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=d6df7c9873">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=f87547f086">
+  <img src="assets/activity-dark.svg?v=d094aefc30" width="100%" alt="近一年 1,194 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -71,6 +71,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;25。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;26。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->
