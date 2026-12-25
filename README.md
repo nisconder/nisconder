@@ -1,13 +1,13 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=d337a1d10f">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=44529324d2">
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=b9759bedae">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=62a59b5f8a">
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=fe050e0f8e">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=1a449c4a1e">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=7c409a4e56">
-  <img src="assets/traces-dark.svg?v=b92cc4cbc3" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=b9ef090d8b">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=87e8537ae4">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=b767f08077">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=3c72c0b479">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=46c9777c3e">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=8c348b8f6b">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=4a830333d8">
+  <img src="assets/traces-dark.svg?v=525ef2fee5" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -29,12 +29,12 @@
 
 <!-- BEGIN:projects -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=f9d7d924e3">
-  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=38f204dbde">
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=442c4a59eb">
-  <img src="assets/section-owned-dark.svg?v=331d92445e" width="100%" alt="开发工具 · 最近推送 2026-12-24">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=4e41c4d0ad">
+  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=a9ad839294">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=d496446fd4">
+  <img src="assets/section-owned-dark.svg?v=8942f07c53" width="100%" alt="开发工具 · 最近推送 2026-12-25">
 </picture>
-<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=5d54a30e6c"><img src="assets/pin-repo-npm-safe-dark.svg?v=97af46196b" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-24">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
+<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=e45ba47bbd"><img src="assets/pin-repo-npm-safe-dark.svg?v=4424c2c51a" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-25">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-mobile-light.svg?v=c9b423e635"><source media="(max-width: 1099px)" srcset="assets/pin-repo-Bifrost-mobile-dark.svg?v=bf388003d6"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-light.svg?v=326e187064"><img src="assets/pin-repo-Bifrost-dark.svg?v=5ec1c6cb2e" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/Bifrost" title="Native Windows collaboration between Codex and Antigravity over MCP and A2A. · C# · 3★ · 0 Fork · 最近推送 2026-12-24">Bifrost</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;3</samp>&ensp;Codex ↔ Antigravity</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-mobile-light.svg?v=a61bb542cf"><source media="(max-width: 1099px)" srcset="assets/pin-repo-portdoc-mobile-dark.svg?v=f43e964840"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-light.svg?v=bf9c830c11"><img src="assets/pin-repo-portdoc-dark.svg?v=874352e5c8" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/portdoc" title="Compare localhost, IPv4 and IPv6 across Windows and WSL. Identify listening projects and Docker Compose services. · JavaScript · 4★ · 0 Fork · 最近推送 2026-12-24">portdoc</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;4</samp>&ensp;Win/WSL 端口占用</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-mobile-light.svg?v=7e43a51d1d"><source media="(max-width: 1099px)" srcset="assets/pin-repo-ccwhy-mobile-dark.svg?v=98f4439415"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-light.svg?v=48a3878079"><img src="assets/pin-repo-ccwhy-dark.svg?v=b91f764748" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/ccwhy" title="Explain recorded C and C++ compile flags and compare candidate build contexts for a header. · JavaScript · 1★ · 0 Fork · 最近推送 2026-12-24">ccwhy</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;1</samp>&ensp;对比 C/C++ 宏定义</p>
@@ -50,7 +50,7 @@
 <!-- END:projects -->
 
 <!-- BEGIN:more -->
-<p><strong>更多</strong>&ensp;<samp><a href="https://github.com/nisconder/npm-safe-forDSH" title="DeepSeek Harness plugin that checks npm packages before install — 22 supply-chain rules, deep tarball scans, CI gates, local-first. · JavaScript · 5★ · 0 Fork · 最近推送 2026-12-24">npm-safe-forDSH</a>&ensp;·&ensp;<a href="https://github.com/nisconder/git-auto-updater" title="把上游仓库改动自动同步到本地的小工具 · Python · 4★ · 0 Fork · 最近推送 2026-12-24">git-auto-updater</a></samp></p>
+<p><strong>更多</strong>&ensp;<samp><a href="https://github.com/nisconder/npm-safe-forDSH" title="DeepSeek Harness plugin that checks npm packages before install — 22 supply-chain rules, deep tarball scans, CI gates, local-first. · JavaScript · 5★ · 0 Fork · 最近推送 2026-12-25">npm-safe-forDSH</a>&ensp;·&ensp;<a href="https://github.com/nisconder/git-auto-updater" title="把上游仓库改动自动同步到本地的小工具 · Python · 4★ · 0 Fork · 最近推送 2026-12-24">git-auto-updater</a></samp></p>
 <!-- END:more -->
 
 <!-- BEGIN:stats -->
@@ -60,10 +60,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=3d304f394b">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=9ad7e34b4c">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=4cb10177b0">
-  <img src="assets/activity-dark.svg?v=3236239c81" width="100%" alt="近一年 1,124 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=921f0d085b">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=6774e95a68">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=fa2dffea16">
+  <img src="assets/activity-dark.svg?v=d8adfd19c5" width="100%" alt="近一年 1,194 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
