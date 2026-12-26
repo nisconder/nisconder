@@ -360,13 +360,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-24T15:32:06Z",
+      "pushedAt": "2026-12-26T03:51:26Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 7,
+        "mergedPullRequests": 8,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -410,6 +410,12 @@
             "title": "修复接手页与检查证据，保障跨进程写入和提示词强杀恢复",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/13",
             "mergedAt": "2026-12-24T12:35:31Z"
+          },
+          {
+            "number": 14,
+            "title": "移除「来一道题」，保护待保存事件和卡片草稿，明确接手页检查范围",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/14",
+            "mergedAt": "2026-12-26T03:51:26Z"
           }
         ]
       }
@@ -417,10 +423,10 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 12,
+    "totalMatches": 13,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 12,
+    "checkedPullRequests": 13,
     "truncated": false
   },
   "stats": {
@@ -546,13 +552,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-24T15:32:06Z",
+      "pushedAt": "2026-12-26T03:51:26Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 7,
+        "mergedPullRequests": 8,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -596,6 +602,12 @@
             "title": "修复接手页与检查证据，保障跨进程写入和提示词强杀恢复",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/13",
             "mergedAt": "2026-12-24T12:35:31Z"
+          },
+          {
+            "number": 14,
+            "title": "移除「来一道题」，保护待保存事件和卡片草稿，明确接手页检查范围",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/14",
+            "mergedAt": "2026-12-26T03:51:26Z"
           }
         ]
       }
