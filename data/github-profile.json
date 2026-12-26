@@ -45,7 +45,7 @@
       "language": "C#",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-24T15:03:45Z",
+      "pushedAt": "2026-12-26T09:57:33Z",
       "isProfile": false
     },
     {
@@ -177,7 +177,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-25T16:40:35Z",
+      "pushedAt": "2026-12-26T08:47:20Z",
       "isProfile": false
     },
     {
@@ -189,7 +189,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-25T02:00:06Z",
+      "pushedAt": "2026-12-26T08:23:34Z",
       "isProfile": false
     },
     {
@@ -201,7 +201,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-25T11:14:49Z",
+      "pushedAt": "2026-12-26T08:23:44Z",
       "isProfile": false
     },
     {
@@ -297,7 +297,7 @@
       "language": null,
       "isFork": true,
       "isArchived": false,
-      "pushedAt": "2026-12-03T13:25:40Z",
+      "pushedAt": "2026-12-26T06:03:33Z",
       "isProfile": false
     }
   ],
@@ -315,13 +315,13 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-03T14:39:53Z",
+      "pushedAt": "2026-12-26T08:10:20Z",
       "isProfile": false,
       "fullName": "Escap1ng/VisualLaTeX",
       "owner": "Escap1ng",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 4,
+        "mergedPullRequests": 5,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -347,6 +347,12 @@
             "title": "修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题",
             "url": "https://github.com/Escap1ng/VisualLaTeX/pull/4",
             "mergedAt": "2026-12-03T14:39:53Z"
+          },
+          {
+            "number": 5,
+            "title": "支持在 PDF 上直接编辑 LaTeX，按源码区间写回并校验排版",
+            "url": "https://github.com/Escap1ng/VisualLaTeX/pull/5",
+            "mergedAt": "2026-12-26T08:10:21Z"
           }
         ]
       }
@@ -423,10 +429,10 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 13,
+    "totalMatches": 14,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 13,
+    "checkedPullRequests": 14,
     "truncated": false
   },
   "stats": {
@@ -447,7 +453,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-25T02:00:06Z",
+      "pushedAt": "2026-12-26T08:23:34Z",
       "isProfile": false,
       "fullName": "nisconder/npm-safe",
       "owner": "nisconder",
@@ -462,7 +468,7 @@
       "language": "C#",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-24T15:03:45Z",
+      "pushedAt": "2026-12-26T09:57:33Z",
       "isProfile": false,
       "fullName": "nisconder/Bifrost",
       "owner": "nisconder",
@@ -507,13 +513,13 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-03T14:39:53Z",
+      "pushedAt": "2026-12-26T08:10:20Z",
       "isProfile": false,
       "fullName": "Escap1ng/VisualLaTeX",
       "owner": "Escap1ng",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 4,
+        "mergedPullRequests": 5,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -539,6 +545,12 @@
             "title": "修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题",
             "url": "https://github.com/Escap1ng/VisualLaTeX/pull/4",
             "mergedAt": "2026-12-03T14:39:53Z"
+          },
+          {
+            "number": 5,
+            "title": "支持在 PDF 上直接编辑 LaTeX，按源码区间写回并校验排版",
+            "url": "https://github.com/Escap1ng/VisualLaTeX/pull/5",
+            "mergedAt": "2026-12-26T08:10:21Z"
           }
         ]
       }
