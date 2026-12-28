@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-12-28",
+  "snapshotDate": "2026-12-29",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -45,7 +45,7 @@
       "language": "C#",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-26T09:57:33Z",
+      "pushedAt": "2026-12-28T10:58:45Z",
       "isProfile": false
     },
     {
@@ -177,7 +177,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-28T04:06:33Z",
+      "pushedAt": "2026-12-28T12:43:02Z",
       "isProfile": false
     },
     {
@@ -189,7 +189,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-26T08:23:34Z",
+      "pushedAt": "2026-12-28T10:59:15Z",
       "isProfile": false
     },
     {
@@ -201,7 +201,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-26T08:23:44Z",
+      "pushedAt": "2026-12-28T10:59:30Z",
       "isProfile": false
     },
     {
@@ -213,7 +213,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-25T02:18:10Z",
+      "pushedAt": "2026-12-28T10:59:45Z",
       "isProfile": false
     },
     {
@@ -366,13 +366,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-26T03:51:26Z",
+      "pushedAt": "2026-12-28T10:59:00Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 8,
+        "mergedPullRequests": 9,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -422,6 +422,12 @@
             "title": "移除「来一道题」，保护待保存事件和卡片草稿，明确接手页检查范围",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/14",
             "mergedAt": "2026-12-26T03:51:26Z"
+          },
+          {
+            "number": 15,
+            "title": "接手页从失败检查直达核对方法，简报区分手机和本地记录",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/15",
+            "mergedAt": "2026-12-28T10:56:50Z"
           }
         ]
       }
@@ -429,10 +435,10 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 14,
+    "totalMatches": 15,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 14,
+    "checkedPullRequests": 15,
     "truncated": false
   },
   "stats": {
@@ -453,7 +459,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-26T08:23:34Z",
+      "pushedAt": "2026-12-28T10:59:15Z",
       "isProfile": false,
       "fullName": "nisconder/npm-safe",
       "owner": "nisconder",
@@ -468,7 +474,7 @@
       "language": "C#",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-26T09:57:33Z",
+      "pushedAt": "2026-12-28T10:58:45Z",
       "isProfile": false,
       "fullName": "nisconder/Bifrost",
       "owner": "nisconder",
@@ -564,13 +570,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-26T03:51:26Z",
+      "pushedAt": "2026-12-28T10:59:00Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 8,
+        "mergedPullRequests": 9,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -620,6 +626,12 @@
             "title": "移除「来一道题」，保护待保存事件和卡片草稿，明确接手页检查范围",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/14",
             "mergedAt": "2026-12-26T03:51:26Z"
+          },
+          {
+            "number": 15,
+            "title": "接手页从失败检查直达核对方法，简报区分手机和本地记录",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/15",
+            "mergedAt": "2026-12-28T10:56:50Z"
           }
         ]
       }

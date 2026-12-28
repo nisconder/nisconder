@@ -1,18 +1,13 @@
 {
-  "snapshotDate": "2026-12-28",
+  "snapshotDate": "2026-12-29",
   "timezone": "Asia/Shanghai",
   "source": "GitHub GraphQL contributionCalendar",
-  "periodStart": "2025-12-29",
-  "periodEnd": "2026-12-28",
-  "totalContributions": 1426,
+  "periodStart": "2025-12-30",
+  "periodEnd": "2026-12-29",
+  "totalContributions": 1464,
   "weeks": [
     {
       "contributionDays": [
-        {
-          "date": "2025-12-29",
-          "contributionCount": 0,
-          "contributionLevel": "NONE"
-        },
         {
           "date": "2025-12-30",
           "contributionCount": 0,
@@ -2024,7 +2019,7 @@
         },
         {
           "date": "2026-12-26",
-          "contributionCount": 227,
+          "contributionCount": 248,
           "contributionLevel": "FOURTH_QUARTILE"
         }
       ]
@@ -2038,6 +2033,11 @@
         },
         {
           "date": "2026-12-28",
+          "contributionCount": 17,
+          "contributionLevel": "SECOND_QUARTILE"
+        },
+        {
+          "date": "2026-12-29",
           "contributionCount": 0,
           "contributionLevel": "NONE"
         }
