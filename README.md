@@ -29,12 +29,12 @@
 
 <!-- BEGIN:projects -->
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=8b63cb7658">
-  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=015f2d4dab">
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=7d600fd4ef">
-  <img src="assets/section-owned-dark.svg?v=dd3ae3f310" width="100%" alt="开发工具 · 最近推送 2026-12-28">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-owned-mobile-light.svg?v=c6e0286362">
+  <source media="(max-width: 875px)" srcset="assets/section-owned-mobile-dark.svg?v=c76b755ba8">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-owned-light.svg?v=61f1678bd3">
+  <img src="assets/section-owned-dark.svg?v=fe8ca1b02c" width="100%" alt="开发工具 · 最近推送 2026-12-29">
 </picture>
-<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=d666435879"><img src="assets/pin-repo-npm-safe-dark.svg?v=fce90da049" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-28">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
+<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-mobile-light.svg?v=6984088b0f"><source media="(max-width: 1099px)" srcset="assets/pin-repo-npm-safe-mobile-dark.svg?v=10554ca2ed"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-npm-safe-light.svg?v=a7ff6a4ce2"><img src="assets/pin-repo-npm-safe-dark.svg?v=72fc04016c" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/npm-safe" title="Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills. · TypeScript · 10★ · 1 Fork · 最近推送 2026-12-29">npm-safe</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;10</samp>&ensp;扫描 npm 安装脚本</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-mobile-light.svg?v=c9b423e635"><source media="(max-width: 1099px)" srcset="assets/pin-repo-Bifrost-mobile-dark.svg?v=bf388003d6"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-Bifrost-light.svg?v=984dc19ac9"><img src="assets/pin-repo-Bifrost-dark.svg?v=3115846bbc" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/Bifrost" title="Native Windows collaboration between Codex and Antigravity over MCP and A2A. · C# · 3★ · 0 Fork · 最近推送 2026-12-28">Bifrost</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;3</samp>&ensp;Codex ↔ Antigravity</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-mobile-light.svg?v=a61bb542cf"><source media="(max-width: 1099px)" srcset="assets/pin-repo-portdoc-mobile-dark.svg?v=f43e964840"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-portdoc-light.svg?v=bf9c830c11"><img src="assets/pin-repo-portdoc-dark.svg?v=874352e5c8" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/portdoc" title="Compare localhost, IPv4 and IPv6 across Windows and WSL. Identify listening projects and Docker Compose services. · JavaScript · 4★ · 0 Fork · 最近推送 2026-12-24">portdoc</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;4</samp>&ensp;Win/WSL 端口占用</p>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-mobile-light.svg?v=7e43a51d1d"><source media="(max-width: 1099px)" srcset="assets/pin-repo-ccwhy-mobile-dark.svg?v=98f4439415"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-light.svg?v=48a3878079"><img src="assets/pin-repo-ccwhy-dark.svg?v=b91f764748" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/ccwhy" title="Explain recorded C and C++ compile flags and compare candidate build contexts for a header. · JavaScript · 1★ · 0 Fork · 最近推送 2026-12-24">ccwhy</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;1</samp>&ensp;对比 C/C++ 宏定义</p>
@@ -50,7 +50,7 @@
 <!-- END:projects -->
 
 <!-- BEGIN:more -->
-<p><strong>更多</strong>&ensp;<samp><a href="https://github.com/nisconder/npm-safe-forDSH" title="DeepSeek Harness plugin that checks npm packages before install — 22 supply-chain rules, deep tarball scans, CI gates, local-first. · JavaScript · 5★ · 0 Fork · 最近推送 2026-12-28">npm-safe-forDSH</a>&ensp;·&ensp;<a href="https://github.com/nisconder/git-auto-updater" title="把上游仓库改动自动同步到本地的小工具 · Python · 4★ · 0 Fork · 最近推送 2026-12-24">git-auto-updater</a></samp></p>
+<p><strong>更多</strong>&ensp;<samp><a href="https://github.com/nisconder/npm-safe-forDSH" title="DeepSeek Harness plugin that checks npm packages before install — 22 supply-chain rules, deep tarball scans, CI gates, local-first. · JavaScript · 5★ · 0 Fork · 最近推送 2026-12-29">npm-safe-forDSH</a>&ensp;·&ensp;<a href="https://github.com/nisconder/git-auto-updater" title="把上游仓库改动自动同步到本地的小工具 · Python · 4★ · 0 Fork · 最近推送 2026-12-24">git-auto-updater</a></samp></p>
 <!-- END:more -->
 
 <!-- BEGIN:stats -->
@@ -60,10 +60,10 @@
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=91717593ca">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=95eb90ea65">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=07c367f75e">
-  <img src="assets/activity-dark.svg?v=86d6add59b" width="100%" alt="近一年 1,464 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=dc8642959a">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=bb2a1e70ff">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=4b5223ce6d">
+  <img src="assets/activity-dark.svg?v=eff9b97b18" width="100%" alt="近一年 1,464 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -71,6 +71,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;29。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;30。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->
