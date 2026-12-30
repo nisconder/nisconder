@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-12-30",
+  "snapshotDate": "2026-12-31",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -177,14 +177,14 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-29T19:14:05Z",
+      "pushedAt": "2026-12-30T16:16:35Z",
       "isProfile": false
     },
     {
       "name": "npm-safe",
       "description": "Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills.",
       "url": "https://github.com/nisconder/npm-safe",
-      "stars": 10,
+      "stars": 9,
       "forks": 1,
       "language": "TypeScript",
       "isFork": false,
@@ -208,7 +208,7 @@
       "name": "npm-safe-forDSH",
       "description": "DeepSeek Harness plugin that checks npm packages before install — 22 supply-chain rules, deep tarball scans, CI gates, local-first.",
       "url": "https://github.com/nisconder/npm-safe-forDSH",
-      "stars": 5,
+      "stars": 4,
       "forks": 0,
       "language": "JavaScript",
       "isFork": false,
@@ -444,8 +444,8 @@
   "stats": {
     "publicRepositories": 24,
     "originalRepositories": 19,
-    "totalStars": 57,
-    "originalStars": 53,
+    "totalStars": 55,
+    "originalStars": 51,
     "totalForks": 1,
     "originalForks": 1
   },
@@ -454,7 +454,7 @@
       "name": "npm-safe",
       "description": "Local-first npm supply-chain security scanner: static + optional LLM analysis, CLI/CI gates, desktop app, and AI-agent skills.",
       "url": "https://github.com/nisconder/npm-safe",
-      "stars": 10,
+      "stars": 9,
       "forks": 1,
       "language": "TypeScript",
       "isFork": false,
