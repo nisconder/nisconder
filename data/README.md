@@ -53,6 +53,13 @@ Only edit README prose outside `BEGIN` / `END` markers. Marked sections and loca
 SVG image versions are generated. The version is a content hash so changed
 images get a new URL without changing URLs for unchanged assets.
 
+Run `python -m unittest discover -s test -p test_generated_profile.py` for an
+offline lint check. It renders a temporary copy from local snapshots, then
+compares README, project selection and SVGs without changing the checkout.
+Run `python scripts/update_profile.py` and review the diff to refresh them.
+The full test suite includes this check. The refresh workflow runs it **after**
+rendering, so run it locally before committing to catch manual edits.
+
 `project-display.json` holds reviewed Chinese titles and summaries for known
 projects. A summary is used only while its `descriptionSha256` matches the
 current normalized GitHub description. A changed description automatically
