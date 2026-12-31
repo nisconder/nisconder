@@ -1,13 +1,13 @@
 <!-- BEGIN:hero -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=6214358b70">
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=ba50aa236e">
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=5587b1b011">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=219b6d3a6f">
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=752b54be7d">
-  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=92bc12622b">
-  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=b4f9f1707c">
-  <img src="assets/traces-dark.svg?v=61fc3d7aff" width="100%" alt="nisconder — 写工具，记录系统实验。">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-still-mobile-light.svg?v=6d07e84055">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 875px)" srcset="assets/traces-still-mobile-dark.svg?v=2fce809af3">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/traces-still-light.svg?v=9191e09e82">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/traces-still-dark.svg?v=de140e4b71">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/traces-mobile-light.svg?v=23499aebd0">
+  <source media="(max-width: 875px)" srcset="assets/traces-mobile-dark.svg?v=d435602870">
+  <source media="(prefers-color-scheme: light)" srcset="assets/traces-light.svg?v=5169fd1167">
+  <img src="assets/traces-dark.svg?v=9889e8fac8" width="100%" alt="nisconder — 写工具，记录系统实验。">
 </picture>
 <!-- END:hero -->
 
@@ -40,13 +40,13 @@
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-mobile-light.svg?v=7e43a51d1d"><source media="(max-width: 1099px)" srcset="assets/pin-repo-ccwhy-mobile-dark.svg?v=98f4439415"><source media="(prefers-color-scheme: light)" srcset="assets/pin-repo-ccwhy-light.svg?v=48a3878079"><img src="assets/pin-repo-ccwhy-dark.svg?v=b91f764748" align="right" alt=""></picture><samp><strong><a href="https://github.com/nisconder/ccwhy" title="Explain recorded C and C++ compile flags and compare candidate build contexts for a header. · JavaScript · 1★ · 0 Fork · 最近推送 2026-12-24">ccwhy</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp>☆&nbsp;&nbsp;1</samp>&ensp;对比 C/C++ 宏定义</p>
 
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-contrib-mobile-light.svg?v=678769e7fc">
-  <source media="(max-width: 875px)" srcset="assets/section-contrib-mobile-dark.svg?v=c381fd6d3a">
-  <source media="(prefers-color-scheme: light)" srcset="assets/section-contrib-light.svg?v=3d45dd56eb">
-  <img src="assets/section-contrib-dark.svg?v=cfe24c6ce1" width="100%" alt="上游贡献 · 14 个已合并的 PR">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/section-contrib-mobile-light.svg?v=4f558f7a96">
+  <source media="(max-width: 875px)" srcset="assets/section-contrib-mobile-dark.svg?v=fcbcf7353b">
+  <source media="(prefers-color-scheme: light)" srcset="assets/section-contrib-light.svg?v=5a68d95a3c">
+  <img src="assets/section-contrib-dark.svg?v=0391c7184b" width="100%" alt="上游贡献 · 15 个已合并的 PR">
 </picture>
 <p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-Escap1ng.VisualLaTeX-light.svg?v=036eec53e4"><img src="assets/pin-up-Escap1ng.VisualLaTeX-dark.svg?v=7a01a3ad3a" align="right" alt=""></picture><samp><strong><a href="https://github.com/Escap1ng/VisualLaTeX" title="Escap1ng/VisualLaTeX · 贡献者 · 已核验 5 个合并 PR · Visual LaTeX editor with multi-file projects and click-to-edit formulas and references. Editing is fully offline; PDF preview and export use a loopback-only local service with Tectonic/XeLaTeX and Ghostscript. · JavaScript · 5★ · 2 Fork · 最近合并 2026-12-26">VisualLaTeX</a></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/Escap1ng/VisualLaTeX/pull/1" title="修复 LaTeX 导入数据丢失与 HTML 注入，补充回归测试">#1</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/2" title="扩展可视化编辑、多文件工作区及 LaTeX / PostScript PDF 编译">#2</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/3" title="Fix Studio editing, project import, and compilation regressions">#3</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/4" title="修复 XeLaTeX 在严格读取模式下拒绝主文件路径的问题">#4</a> &nbsp;<a href="https://github.com/Escap1ng/VisualLaTeX/pull/5" title="支持在 PDF 上直接编辑 LaTeX，按源码区间写回并校验排版">#5</a></samp><br>修复导入与 XeLaTeX 编译路径</p>
-<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-light.svg?v=4ded520d3e"><img src="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-dark.svg?v=f907f2d7c9" align="right" alt=""></picture><samp><strong><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away" title="InfiniteScope/Keep-Vibe-Brot-Away · 贡献者 · 已核验 9 个合并 PR · 在你沉浸于VibeCoding时拷问你，找回你的项目自信。Question yourself while you&#x27;re immersed in VibeCoding, and regain your Project-Confidence. Keep away from Vibe-Brain-Rotting! · Rust · 3★ · 1 Fork · 最近合并 2026-12-28">Keep-Vibe-Brot-Away</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/2" title="修复事件链路与发布一致性">#2</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/5" title="实现 WorkUnit 聚合与证据化 Insight 纵向切片">#5</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/6" title="修复认知快照持久化与 Insight 展示一致性">#6</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7" title="重构项目文档并明确当前能力边界">#7</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11" title="按项目生成精选简报，支持安卓离线阅读并拆分外部适配器">#11</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12" title="[合入后审阅] 从业务流程、设计取舍和检查记录接手项目">#12</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/13" title="修复接手页与检查证据，保障跨进程写入和提示词强杀恢复">#13</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/14" title="移除「来一道题」，保护待保存事件和卡片草稿，明确接手页检查范围">#14</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/15" title="接手页从失败检查直达核对方法，简报区分手机和本地记录">#15</a></samp><br>聚合多轮操作，生成工作摘要</p>
+<p><picture><source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-light.svg?v=b9914f5bc6"><source media="(max-width: 1099px)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-mobile-dark.svg?v=54b93208c4"><source media="(prefers-color-scheme: light)" srcset="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-light.svg?v=53013ab8be"><img src="assets/pin-up-InfiniteScope.Keep-Vibe-Brot-Away-dark.svg?v=c6125ba0c8" align="right" alt=""></picture><samp><strong><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away" title="InfiniteScope/Keep-Vibe-Brot-Away · 贡献者 · 已核验 10 个合并 PR · 在你沉浸于VibeCoding时拷问你，找回你的项目自信。Question yourself while you&#x27;re immersed in VibeCoding, and regain your Project-Confidence. Keep away from Vibe-Brain-Rotting! · Rust · 3★ · 1 Fork · 最近合并 2026-12-31">Keep-Vibe-Brot-Away</a></strong>&nbsp;&nbsp;&nbsp;</samp><samp><a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/2" title="修复事件链路与发布一致性">#2</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/5" title="实现 WorkUnit 聚合与证据化 Insight 纵向切片">#5</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/6" title="修复认知快照持久化与 Insight 展示一致性">#6</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/7" title="重构项目文档并明确当前能力边界">#7</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/11" title="按项目生成精选简报，支持安卓离线阅读并拆分外部适配器">#11</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/12" title="[合入后审阅] 从业务流程、设计取舍和检查记录接手项目">#12</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/13" title="修复接手页与检查证据，保障跨进程写入和提示词强杀恢复">#13</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/14" title="移除「来一道题」，保护待保存事件和卡片草稿，明确接手页检查范围">#14</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/15" title="接手页从失败检查直达核对方法，简报区分手机和本地记录">#15</a> &nbsp;<a href="https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/16" title="ci: 校验桌面版本与 Tauri 命令注册，补充项目协作规则">#16</a></samp><br>聚合多轮操作，生成工作摘要</p>
 <!-- END:projects -->
 
 <!-- BEGIN:more -->
@@ -54,16 +54,16 @@
 <!-- END:more -->
 
 <!-- BEGIN:stats -->
-<p><samp><a href="https://github.com/nisconder?tab=repositories">24 个公开仓库</a> &ensp; 51★ &ensp; 1 Fork &ensp; 关注者 5</samp></p>
+<p><samp><a href="https://github.com/nisconder?tab=repositories">25 个公开仓库</a> &ensp; 51★ &ensp; 1 Fork &ensp; 关注者 5</samp></p>
 <!-- END:stats -->
 
 <!-- BEGIN:activity -->
 <a href="https://github.com/nisconder?tab=overview">
 <picture>
-  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=5825a8fbc5">
-  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=cc270069ea">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=036ebc9ecb">
-  <img src="assets/activity-dark.svg?v=662588ebde" width="100%" alt="近一年 1,482 次贡献，按周排列。">
+  <source media="(max-width: 875px) and (prefers-color-scheme: light)" srcset="assets/activity-mobile-light.svg?v=bfff41bd9e">
+  <source media="(max-width: 875px)" srcset="assets/activity-mobile-dark.svg?v=a0c3901213">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg?v=1872dbeec9">
+  <img src="assets/activity-dark.svg?v=8bfe6c1747" width="100%" alt="近一年 1,490 次贡献，按周排列。">
 </picture>
 </a>
 <!-- END:activity -->
@@ -71,6 +71,6 @@
 <!-- BEGIN:footer -->
 <details>
 <summary>图例与数据来源</summary>
-<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2026&#8209;12&#8209;31。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
+<p><sub>页首每条线代表一周，端点越大，贡献越多。铜色线标出贡献最多的一周。青色光点沿最近有贡献的周线移动，两周重合时只显示铜色光点。数据更新于 2027&#8209;01&#8209;01。 <a href="https://github.com/nisconder/nisconder/blob/main/scripts/generate_identity.py">绘图源码</a> · <a href="https://github.com/nisconder/nisconder/actions/workflows/update-profile.yml">更新记录</a></sub><br><sub>常用语言 JavaScript · Python · TypeScript · C# · Java。计划每 6 小时同步一次，星标与 Fork 只计本人非 Fork 仓库。</sub></p>
 </details>
 <!-- END:footer -->

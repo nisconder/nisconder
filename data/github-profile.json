@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-12-31",
+  "snapshotDate": "2027-01-01",
   "timezone": "Asia/Shanghai",
   "source": "GitHub REST and GraphQL APIs",
   "user": {
@@ -69,7 +69,7 @@
       "language": "Python",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:48Z",
+      "pushedAt": "2026-12-31T14:56:59Z",
       "isProfile": false
     },
     {
@@ -93,7 +93,7 @@
       "language": "Java",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:48Z",
+      "pushedAt": "2026-12-31T14:57:41Z",
       "isProfile": false
     },
     {
@@ -117,7 +117,7 @@
       "language": "Kotlin",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:12Z",
+      "pushedAt": "2026-12-31T14:56:54Z",
       "isProfile": false
     },
     {
@@ -177,7 +177,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:56:19Z",
+      "pushedAt": "2026-12-31T18:53:04Z",
       "isProfile": false
     },
     {
@@ -189,7 +189,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:13Z",
+      "pushedAt": "2026-12-31T14:58:49Z",
       "isProfile": false
     },
     {
@@ -201,7 +201,7 @@
       "language": "JavaScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:13Z",
+      "pushedAt": "2026-12-31T14:57:36Z",
       "isProfile": false
     },
     {
@@ -262,6 +262,18 @@
       "isFork": false,
       "isArchived": false,
       "pushedAt": "2026-12-24T15:05:23Z",
+      "isProfile": false
+    },
+    {
+      "name": "Savalet",
+      "description": "A lightweight, local-first personal knowledge hub that helps AI agents understand you better through shared knowledge, memory, and preferences via MCP and CLI. 轻量、本地优先的个人知识管家。Savalet 知侍把笔记、论文和偏好整理在本机，让 Codex、OpenCode 等 AI 助手通过 MCP 或 CLI 查阅同一份资料，沿用你确认过的偏好。",
+      "url": "https://github.com/nisconder/Savalet",
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "isFork": true,
+      "isArchived": false,
+      "pushedAt": "2026-12-31T16:36:33Z",
       "isProfile": false
     },
     {
@@ -366,13 +378,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:13Z",
+      "pushedAt": "2026-12-31T14:59:25Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 9,
+        "mergedPullRequests": 10,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -428,6 +440,12 @@
             "title": "接手页从失败检查直达核对方法，简报区分手机和本地记录",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/15",
             "mergedAt": "2026-12-28T10:56:50Z"
+          },
+          {
+            "number": 16,
+            "title": "ci: 校验桌面版本与 Tauri 命令注册，补充项目协作规则",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/16",
+            "mergedAt": "2026-12-31T14:59:26Z"
           }
         ]
       }
@@ -435,14 +453,14 @@
   ],
   "contributionSearch": {
     "query": "author:nisconder type:pr is:merged is:public -user:nisconder",
-    "totalMatches": 15,
+    "totalMatches": 16,
     "pullRequestLimit": 300,
     "repositoryLimit": 20,
-    "checkedPullRequests": 15,
+    "checkedPullRequests": 16,
     "truncated": false
   },
   "stats": {
-    "publicRepositories": 24,
+    "publicRepositories": 25,
     "originalRepositories": 19,
     "totalStars": 55,
     "originalStars": 51,
@@ -459,7 +477,7 @@
       "language": "TypeScript",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:13Z",
+      "pushedAt": "2026-12-31T14:58:49Z",
       "isProfile": false,
       "fullName": "nisconder/npm-safe",
       "owner": "nisconder",
@@ -570,13 +588,13 @@
       "language": "Rust",
       "isFork": false,
       "isArchived": false,
-      "pushedAt": "2026-12-31T14:54:13Z",
+      "pushedAt": "2026-12-31T14:59:25Z",
       "isProfile": false,
       "fullName": "InfiniteScope/Keep-Vibe-Brot-Away",
       "owner": "InfiniteScope",
       "relationship": "contributor",
       "contribution": {
-        "mergedPullRequests": 9,
+        "mergedPullRequests": 10,
         "countScope": "verified search sample",
         "pullRequests": [
           {
@@ -632,6 +650,12 @@
             "title": "接手页从失败检查直达核对方法，简报区分手机和本地记录",
             "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/15",
             "mergedAt": "2026-12-28T10:56:50Z"
+          },
+          {
+            "number": 16,
+            "title": "ci: 校验桌面版本与 Tauri 命令注册，补充项目协作规则",
+            "url": "https://github.com/InfiniteScope/Keep-Vibe-Brot-Away/pull/16",
+            "mergedAt": "2026-12-31T14:59:26Z"
           }
         ]
       }
